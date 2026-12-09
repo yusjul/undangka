@@ -87,20 +87,26 @@ export default async function handler(req, res) {
   const absOgImg = /^https?:\/\//i.test(rawOg) ? rawOg : `${origin}/${rawOg.replace(/^\/+/, '')}`;
   const canonicalUrl = `${origin}/u/${encodeURIComponent(client.slug)}`;
 
+  const rawTpl = String(client.templateUrl || '/templates/adat-jawa/index.html').trim();
+  const cleanTpl = rawTpl.replace(/^(\.\.\/|\.\/)+/, '').replace(/^\/+/, '');
+  const baseTpl = /^https?:\/\//i.test(rawTpl) ? rawTpl : `/${cleanTpl}`;
+
   // Forward ?to=Nama+Tamu and optional ?music=... into template iframe
   const forwardQs = new URLSearchParams();
   for (const [k, v] of urlObj.searchParams.entries()) {
     if (k !== 'slug') forwardQs.set(k, v);
   }
-  if (client.musicUrl && !forwardQs.has('music')) {
-    const absMusic = /^https?:\/\//i.test(client.musicUrl)
-      ? client.musicUrl
-      : `${origin}/${String(client.musicUrl).replace(/^\/+/, '')}`;
+  const matchedTheme = (Array.isArray(cms.themes) ? cms.themes : []).find(
+    (t) => t && String(t.previewUrl || '').replace(/^\/+/, '') === cleanTpl
+  );
+  const rawMusic = client.musicUrl || (matchedTheme && matchedTheme.musicUrl) || '';
+  if (rawMusic && !forwardQs.has('music')) {
+    const absMusic = /^https?:\/\//i.test(rawMusic)
+      ? rawMusic
+      : `${origin}/${String(rawMusic).replace(/^\/+/, '')}`;
     forwardQs.set('music', absMusic);
   }
 
-  const rawTpl = String(client.templateUrl || '/templates/adat-jawa/index.html').trim();
-  const baseTpl = /^https?:\/\//i.test(rawTpl) ? rawTpl : `/${rawTpl.replace(/^\/+/, '')}`;
   const qsStr = forwardQs.toString();
   const iframeSrc = qsStr ? `${baseTpl}${baseTpl.includes('?') ? '&' : '?'}${qsStr}` : baseTpl;
 

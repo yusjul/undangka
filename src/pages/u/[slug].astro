@@ -28,15 +28,27 @@ const pageDesc =
   client.ogDescription ||
   `Tanpa mengurangi rasa hormat, kami mengundang Bapak/Ibu/Saudara/i untuk hadir di acara pernikahan ${client.coupleName} (${client.eventDate}).`;
 const pageImage = client.ogImage || '/og-default.jpg';
+
+const rawTpl = String(client.templateUrl || '').trim();
+const cleanTpl = rawTpl.replace(/^(\.\.\/|\.\/)+/, '').replace(/^\/+/, '');
+const resolvedTplSrc = rawTpl
+  ? (/^https?:\/\//i.test(rawTpl) ? rawTpl : `../../${cleanTpl}`)
+  : '';
+
+const matchedTheme = (Array.isArray(cmsData.themes) ? cmsData.themes : []).find(
+  (t) => t && String(t.previewUrl || '').replace(/^\/+/, '') === cleanTpl
+);
+const defaultMusicUrl = client.musicUrl || (matchedTheme && matchedTheme.musicUrl) || '';
 ---
 <BaseLayout title={pageTitle} description={pageDesc} ogImage={pageImage} ogType="article">
-  {client.templateUrl ? (
+  {resolvedTplSrc ? (
     <div style="position:fixed;inset:0;width:100%;height:100vh;background:#05050a;">
       <iframe
         id="clientTemplateFrame"
-        src={client.templateUrl}
+        src={resolvedTplSrc}
         title={pageTitle}
-        style="width:100%;height:100%;border:none;"
+        allow="autoplay; clipboard-write; fullscreen"
+        style="width:100%;height:100%;border:none;display:block;"
       ></iframe>
     </div>
   ) : (
@@ -82,7 +94,7 @@ const pageImage = client.ogImage || '/og-default.jpg';
     </main>
   )}
 
-  <script is:inline define:vars={{ clientData: client }}>
+  <script is:inline define:vars={{ clientData: client, cleanTplPath: cleanTpl, fallbackMusic: defaultMusicUrl }}>
     window.UNDANGANTA_CLIENT = clientData;
     const params = new URLSearchParams(window.location.search);
     const toGuest = params.get("to");
@@ -91,16 +103,20 @@ const pageImage = client.ogImage || '/og-default.jpg';
       guestEl.textContent = toGuest;
     }
     const frame = document.getElementById("clientTemplateFrame");
-    if (frame) {
-      const baseSrc = frame.getAttribute("src") || "";
+    if (frame && cleanTplPath) {
+      const appRoot = window.location.pathname.replace(/\/u\/[^/]+(\/index\.html|\/)?$/i, "/");
+      const baseSrc = /^https?:\/\//i.test(clientData.templateUrl || "")
+        ? clientData.templateUrl
+        : `${window.location.origin}${appRoot}${cleanTplPath}`;
       const forwardParams = new URLSearchParams(window.location.search);
-      if (clientData && clientData.musicUrl && !forwardParams.has("music")) {
-        forwardParams.set("music", clientData.musicUrl);
+      const rawMusic = (clientData && clientData.musicUrl) || fallbackMusic || "";
+      if (rawMusic && !forwardParams.has("music")) {
+        const cleanMusic = String(rawMusic).replace(/^(\.\.\/|\.\/)+/, "").replace(/^\/+/, "");
+        const absMusic = /^https?:\/\//i.test(rawMusic) ? rawMusic : `${window.location.origin}${appRoot}${cleanMusic}`;
+        forwardParams.set("music", absMusic);
       }
       const qs = forwardParams.toString();
-      if (qs) {
-        frame.setAttribute("src", baseSrc + (baseSrc.includes("?") ? "&" : "?") + qs);
-      }
+      frame.setAttribute("src", qs ? `${baseSrc}${baseSrc.includes("?") ? "&" : "?"}${qs}` : baseSrc);
     }
   </script>
 </BaseLayout>
