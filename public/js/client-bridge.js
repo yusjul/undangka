@@ -580,7 +580,7 @@
     function getSelectedStatus() {
       if (attendSelect) return attendSelect.value || "Hadir";
       if (pillsWrap) {
-        const activeBtn = pillsWrap.querySelector("button.active, button[aria-pressed='true']");
+        const activeBtn = pillsWrap.querySelector("button.is-selected, button.active, button[aria-pressed='true']");
         if (activeBtn) {
           return (
             activeBtn.getAttribute("data-status") ||
@@ -618,15 +618,19 @@
           const badgeBg =
             w.status === "Tidak Hadir"
               ? "rgba(239,68,68,0.16)"
-              : w.status === "Masih Ragu"
-                ? "rgba(245,158,11,0.16)"
-                : "rgba(34,197,94,0.16)";
+              : w.status === "Doa Restu"
+                ? "rgba(168,85,247,0.18)"
+                : w.status === "Masih Ragu"
+                  ? "rgba(245,158,11,0.16)"
+                  : "rgba(34,197,94,0.16)";
           const badgeCol =
             w.status === "Tidak Hadir"
               ? isDark ? "#fca5a5" : "#991b1b"
-              : w.status === "Masih Ragu"
-                ? isDark ? "#fde68a" : "#92400e"
-                : isDark ? "#86efac" : "#166534";
+              : w.status === "Doa Restu"
+                ? isDark ? "#e9d5ff" : "#6b21a8"
+                : w.status === "Masih Ragu"
+                  ? isDark ? "#fde68a" : "#92400e"
+                  : isDark ? "#86efac" : "#166534";
           return `
             <article style="padding:14px 16px;border-radius:14px;background:${bg};border:1px solid ${border};margin-bottom:10px;text-align:left;color:${textCol};">
               <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px;">

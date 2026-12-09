@@ -78,8 +78,9 @@ function cleanText(raw, maxLen) {
 
 function normalizeStatus(raw) {
   const s = String(raw || '').trim().toLowerCase();
+  if (s.includes('doa') || s.includes('restu')) return 'Doa Restu';
   if (s.includes('tidak') || s.includes('berhalangan') || s.includes('maaf')) return 'Tidak Hadir';
-  if (s.includes('ragu') || s.includes('insya')) return 'Masih Ragu';
+  if (s.includes('ragu')) return 'Masih Ragu';
   return 'Hadir';
 }
 

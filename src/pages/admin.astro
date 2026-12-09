@@ -1964,14 +1964,16 @@ import UndangkaLogo from '../components/UndangkaLogo.astro';
           const json = await res.json().catch(() => ({}));
           const list = Array.isArray(json.wishes) ? json.wishes : [];
           const hadir = list.filter((w) => w.status === "Hadir").length;
+          const doa = list.filter((w) => w.status === "Doa Restu").length;
           const tidak = list.filter((w) => w.status === "Tidak Hadir").length;
           const ragu = list.filter((w) => w.status === "Masih Ragu").length;
 
           stats.innerHTML = `
             <span class="adm-stat-chip">Total: ${list.length}</span>
             <span class="adm-stat-chip">Hadir: ${hadir}</span>
+            <span class="adm-stat-chip">Doa Restu: ${doa}</span>
             <span class="adm-stat-chip">Tidak Hadir: ${tidak}</span>
-            <span class="adm-stat-chip">Ragu: ${ragu}</span>
+            ${ragu ? `<span class="adm-stat-chip">Ragu: ${ragu}</span>` : ""}
           `;
 
           if (!list.length) {
