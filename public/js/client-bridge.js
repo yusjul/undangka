@@ -236,6 +236,30 @@
       }
       if (changed) node.nodeValue = text;
     });
+
+    // Also replace demo couple names inside placeholder, alt, title & aria-label attributes
+    const attrTargets = root.querySelectorAll("input[placeholder], textarea[placeholder], img[alt], [title], [aria-label]");
+    const attrNames = ["placeholder", "alt", "title", "aria-label"];
+    attrTargets.forEach((el) => {
+      attrNames.forEach((attr) => {
+        const raw = el.getAttribute(attr);
+        if (!raw) return;
+        let next = raw;
+        let changed = false;
+        for (const { from, to, exact } of valid) {
+          if (exact) {
+            if (next.trim() === from) {
+              next = next.replace(from, to);
+              changed = true;
+            }
+          } else if (next.includes(from)) {
+            next = next.split(from).join(to);
+            changed = true;
+          }
+        }
+        if (changed) el.setAttribute(attr, next);
+      });
+    });
   }
 
   function parseClientNames(client) {
