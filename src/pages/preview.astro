@@ -316,7 +316,6 @@ import cmsData from '../data/cms.json';
           <span class="pv-hide-sm">Katalog</span>
         </a>
         <div class="pv-theme-info">
-          <span class="pv-code" id="pvCode">[PREVIEW]</span>
           <strong class="pv-title-text" id="pvTitleText">Live Preview</strong>
         </div>
       </div>
@@ -461,8 +460,7 @@ import cmsData from '../data/cms.json';
 
       function loadTheme(theme) {
         if (!theme) return;
-        document.title = `Live Preview — ${theme.title} | Undangka`;
-        if (codeEl) codeEl.textContent = `[${theme.id || "PREVIEW"}]`;
+        document.title = `${theme.title} — Live Preview`;
         if (titleEl) titleEl.textContent = theme.title || "Live Preview";
         if (orderBtn) orderBtn.href = buildWaUrl(theme);
 

@@ -519,8 +519,8 @@
     const orderBtn = document.getElementById("previewModalOrderBtn");
 
     if (!modal) return;
-    codeEl.textContent = `[${theme.id || "PREVIEW"}]`;
-    titleEl.textContent = theme.title || "Preview Tema";
+    if (codeEl) codeEl.textContent = `[${theme.id || "PREVIEW"}]`;
+    if (titleEl) titleEl.textContent = theme.title || "Preview Tema";
 
     const waMsg = `Halo Admin Undangka, saya sudah lihat live preview dan ingin memesan tema *${theme.title}*.`;
     orderBtn.setAttribute("href", buildWhatsAppUrl(waMsg));
