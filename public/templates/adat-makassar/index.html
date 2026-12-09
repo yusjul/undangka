@@ -1,0 +1,3512 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>The Royal Makassar Wedding — Karaeng Reza &amp; Daeng Nadia</title>
+  <meta name="description"
+    content="Undangan Pernikahan Adat Makassar — Karaeng Reza & Daeng Nadia. Minggu, 20 Desember 2026 di Kota Makassar." />
+  <meta property="og:title" content="The Royal Makassar Wedding — Karaeng Reza & Daeng Nadia" />
+  <meta property="og:description"
+    content="Tabe' Kipammopporang Mama'. Dengan penuh hormat kami mengundang Bapak/Ibu/Karaeng/Daeng pada perayaan pernikahan kami." />
+  <meta property="og:image" content="assets/makassar-cover-bg.jpg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+
+  <style>
+    :root {
+      --silk-ivory: #FDF9F0;
+      --champagne-bg: #FAF3E4;
+      --champagne-card: #F7E9CE;
+      --champagne-soft: #F4E6CA;
+      --frosted-silk: rgba(255, 253, 248, 0.94);
+      --gold-prada: #E5B869;
+      --gold-antique: #C88D2E;
+      --gold-muted: #9E6B20;
+      --terracotta: #7A261A;
+      --terracotta-deep: #5E1B11;
+      --terracotta-soft: #8A3020;
+      --teakwood: #4A1C12;
+      --ink-body: #6B4E31;
+      --ink-subtle: #8A6D4B;
+      --cream-text: #FFF4D6;
+      --cream-muted: #F3DEC0;
+      --shadow-silk: 0 14px 34px rgba(74, 28, 18, 0.085);
+      --shadow-silk-lg: 0 18px 42px rgba(74, 28, 18, 0.12);
+      --shadow-terracotta: 0 10px 26px rgba(122, 38, 26, 0.24);
+      --shadow-photo: 0 18px 38px rgba(74, 28, 18, 0.18);
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--champagne-bg);
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--champagne-bg);
+      color: var(--teakwood);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body.locked {
+      overflow: hidden;
+      height: 100vh;
+    }
+
+    button {
+      font: inherit;
+      border: none;
+      background: none;
+      cursor: pointer;
+      color: inherit;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* Crisp Apple SF Symbols Vector Styling */
+    .sf-icon {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+      display: inline-block;
+      vertical-align: middle;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.75;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .sf-icon-sm {
+      width: 12px;
+      height: 12px;
+    }
+
+    .sf-icon-lg {
+      width: 16px;
+      height: 16px;
+    }
+
+    .sf-icon-fill {
+      fill: currentColor;
+      stroke: none;
+    }
+
+    /* =========================================================================
+       RISING BULAENG GOLD DUST CANVAS (DISTINCT FROM FALLING PETALS)
+       ========================================================================= */
+    #bulaengDustCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 65;
+    }
+
+    /* =========================================================================
+       DESKTOP SPLIT-SCREEN EDITORIAL STAGE (ALA INVEET.ID — ASYMMETRIC MAKASSAR)
+       ========================================================================= */
+    .inv-layout {
+      display: flex;
+      min-height: 100vh;
+      width: 100%;
+      background: var(--champagne-bg);
+    }
+
+    .desktop-showcase {
+      display: none;
+    }
+
+    @media (min-width: 900px) {
+      .desktop-showcase {
+        display: flex;
+        flex: 1;
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        overflow: hidden;
+        align-items: center;
+        justify-content: center;
+        padding: 44px 48px;
+        background: var(--champagne-bg);
+      }
+
+      .desktop-bg-img {
+        position: absolute;
+        inset: -5%;
+        width: 110%;
+        height: 110%;
+        object-fit: cover;
+        animation: champagneBreathe 16s ease-in-out infinite alternate;
+        will-change: transform;
+      }
+
+      .desktop-silk-wash {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(135deg, rgba(250, 243, 228, 0.56) 0%, rgba(250, 243, 228, 0.36) 50%, rgba(247, 233, 206, 0.62) 100%);
+      }
+
+      .desktop-grid {
+        position: relative;
+        z-index: 3;
+        width: 100%;
+        max-width: 880px;
+        display: grid;
+        grid-template-columns: 310px 1fr;
+        gap: 44px;
+        align-items: center;
+      }
+
+      .desktop-portrait-wrap {
+        position: relative;
+      }
+
+      .desktop-portrait {
+        width: 100%;
+        height: 468px;
+        object-fit: cover;
+        object-position: center top;
+        border-radius: 26px;
+        box-shadow: var(--shadow-photo);
+        display: block;
+      }
+
+      .desktop-floating-bosara {
+        position: absolute;
+        right: -34px;
+        bottom: -24px;
+        width: 174px;
+        height: auto;
+        filter: drop-shadow(0 12px 22px rgba(74, 28, 18, 0.16));
+        animation: kipasFloatSlow 6s ease-in-out infinite alternate;
+        pointer-events: none;
+      }
+
+      .desktop-editorial-col {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .desktop-palace-img {
+        width: 264px;
+        max-width: 100%;
+        height: auto;
+        margin-bottom: 14px;
+        filter: drop-shadow(0 10px 20px rgba(74, 28, 18, 0.1));
+        animation: palaceFloat 8s ease-in-out infinite alternate;
+      }
+
+      .desktop-eyebrow {
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.24em;
+        color: var(--terracotta-soft);
+        text-transform: uppercase;
+      }
+
+      .desktop-hairline {
+        width: 58px;
+        height: 1px;
+        background: rgba(200, 141, 46, 0.5);
+        margin: 12px 0 14px;
+      }
+
+      .desktop-names {
+        font-family: var(--font-serif);
+        font-size: clamp(36px, 3.3vw, 48px);
+        font-style: italic;
+        font-weight: 700;
+        line-height: 1.08;
+        color: var(--teakwood);
+      }
+
+      .desktop-date {
+        margin-top: 12px;
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--terracotta-soft);
+        letter-spacing: 0.03em;
+      }
+
+      .desktop-quote-card {
+        margin-top: 20px;
+        padding: 18px 22px;
+        border-radius: 20px;
+        background: var(--frosted-silk);
+        box-shadow: var(--shadow-silk);
+        font-size: 12px;
+        line-height: 1.65;
+        color: var(--ink-body);
+        max-width: 440px;
+      }
+
+      .desktop-actions {
+        margin-top: 22px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+    }
+
+    /* =========================================================================
+       MOBILE STAGE (RIGHT PANE ON DESKTOP, FULL SCREEN ON MOBILE)
+       ========================================================================= */
+    .mobile-stage {
+      width: 100%;
+      max-width: 450px;
+      margin: 0 auto;
+      position: relative;
+      background: var(--silk-ivory);
+      box-shadow: -12px 0 42px rgba(74, 28, 18, 0.12);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    @media (min-width: 900px) {
+      .mobile-stage {
+        margin: 0;
+        flex: 0 0 436px;
+        max-width: 436px;
+      }
+    }
+
+    /* =========================================================================
+       SHARED BUTTON & TYPOGRAPHY SYSTEM (ZERO STIFF BORDERS)
+       ========================================================================= */
+    .btn-terracotta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 13px;
+      background: var(--terracotta);
+      color: var(--cream-text);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      box-shadow: var(--shadow-terracotta);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), background 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .btn-terracotta:hover {
+      background: var(--terracotta-deep);
+      transform: translateY(-2px);
+      box-shadow: 0 14px 28px rgba(122, 38, 26, 0.3);
+    }
+
+    .btn-gold {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 13px;
+      background: var(--gold-prada);
+      color: var(--teakwood);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      box-shadow: 0 8px 20px rgba(200, 141, 46, 0.24);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), filter 0.25s ease;
+    }
+
+    .btn-gold:hover {
+      filter: brightness(1.04);
+      transform: translateY(-2px);
+    }
+
+    .btn-silk {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 16px;
+      border-radius: 13px;
+      background: var(--frosted-silk);
+      color: var(--terracotta);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      box-shadow: var(--shadow-silk);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), background 0.25s ease;
+    }
+
+    .btn-silk:hover {
+      background: #FFFFFF;
+      transform: translateY(-2px);
+    }
+
+    .btn-tonal {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 11px 16px;
+      border-radius: 13px;
+      background: #EFE0C2;
+      color: var(--teakwood);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: transform 0.25s ease, background 0.25s ease;
+    }
+
+    .btn-tonal:hover {
+      background: #E8D3AE;
+      transform: translateY(-2px);
+    }
+
+    .eyebrow-open {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--terracotta-soft);
+    }
+
+    .hairline-gold {
+      width: 40px;
+      height: 1px;
+      background: rgba(200, 141, 46, 0.45);
+      margin-top: 6px;
+    }
+
+    /* =========================================================================
+       SCREEN 01 — COVER OVERLAY: GERBANG KEMBAR BALLA LOMPOA (SPLIT CURTAIN)
+       ========================================================================= */
+    .cover-gate {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      display: flex;
+      justify-content: center;
+      overflow: hidden;
+      pointer-events: auto;
+      transition: opacity 0.9s ease 0.45s, visibility 0.9s ease 0.45s;
+    }
+
+    @media (min-width: 900px) {
+      .cover-gate {
+        left: auto;
+        width: 436px;
+      }
+    }
+
+    .cover-gate.is-opening {
+      pointer-events: none;
+    }
+
+    .cover-gate.is-opened {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    /* Split Vertical Silk Curtain Panels (Gerbang Kembar) */
+    .gate-door {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 50.5%;
+      overflow: hidden;
+      background: var(--champagne-bg);
+      transition: transform 1.15s cubic-bezier(0.76, 0, 0.24, 1);
+      will-change: transform;
+      z-index: 1;
+    }
+
+    .gate-door-left {
+      left: 0;
+      box-shadow: inset -12px 0 28px rgba(74, 28, 18, 0.08);
+    }
+
+    .gate-door-right {
+      right: 0;
+      box-shadow: inset 12px 0 28px rgba(74, 28, 18, 0.08);
+    }
+
+    .gate-door img {
+      position: absolute;
+      top: 0;
+      height: 100%;
+      width: 200%;
+      object-fit: cover;
+    }
+
+    .gate-door-left img {
+      left: 0;
+    }
+
+    .gate-door-right img {
+      right: 0;
+    }
+
+    .gate-door::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(250, 243, 228, 0.44);
+    }
+
+    .cover-gate.is-opening .gate-door-left {
+      transform: translateX(-106%);
+    }
+
+    .cover-gate.is-opening .gate-door-right {
+      transform: translateX(106%);
+    }
+
+    .cover-content {
+      position: relative;
+      z-index: 4;
+      width: 100%;
+      max-width: 450px;
+      height: 100%;
+      padding: 24px 20px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: opacity 0.65s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .cover-gate.is-opening .cover-content {
+      opacity: 0;
+      transform: scale(1.04);
+    }
+
+    .cover-top-bar {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .cover-seal-left {
+      padding-top: 6px;
+    }
+
+    .cover-audio-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--terracotta);
+      color: var(--cream-text);
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      box-shadow: var(--shadow-terracotta);
+      transition: transform 0.2s ease;
+    }
+
+    .cover-audio-pill:hover {
+      transform: scale(1.03);
+    }
+
+    .cover-header-block {
+      text-align: center;
+      margin-top: 12px;
+    }
+
+    .cover-names {
+      margin-top: 6px;
+      font-family: var(--font-serif);
+      font-size: clamp(27px, 7vw, 33px);
+      font-style: italic;
+      font-weight: 700;
+      line-height: 1.12;
+      color: var(--teakwood);
+    }
+
+    .cover-date {
+      margin-top: 8px;
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      color: var(--ink-body);
+      text-transform: uppercase;
+    }
+
+    .cover-center-hairline {
+      width: 78px;
+      height: 1px;
+      background: rgba(200, 141, 46, 0.45);
+      margin: 12px auto 0;
+    }
+
+    .cover-visual-stack {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin: 8px 0;
+      min-height: 0;
+    }
+
+    .cover-couple-frame {
+      width: min(56%, 208px);
+      aspect-ratio: 3 / 3.85;
+      border-radius: 108px 108px 22px 22px;
+      padding: 6px;
+      background: linear-gradient(155deg, #FFFDF8 0%, var(--gold-prada) 52%, var(--gold-antique) 100%);
+      box-shadow: 0 22px 46px rgba(74, 28, 18, 0.22);
+      overflow: hidden;
+      animation: palaceRiseIdle 6.5s ease-in-out infinite alternate;
+      transition: transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .cover-couple-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 16%;
+      border-radius: 102px 102px 16px 16px;
+      display: block;
+    }
+
+    .cover-gate.is-opening .cover-couple-frame {
+      transform: translateY(-32px) scale(1.08);
+    }
+
+    /* Bottom Asymmetric Frosted Silk Guest Bar + Right-Docked Vertical Terracotta Seal Button */
+    .cover-guest-dock {
+      display: grid;
+      grid-template-columns: 1fr 104px;
+      gap: 14px;
+      align-items: center;
+      padding: 16px 16px 16px 20px;
+      border-radius: 24px;
+      background: var(--frosted-silk);
+      box-shadow: var(--shadow-silk-lg);
+      backdrop-filter: blur(14px);
+    }
+
+    .cover-guest-label {
+      font-size: 8.5px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--terracotta-soft);
+    }
+
+    .cover-guest-name {
+      margin-top: 6px;
+      font-family: var(--font-serif);
+      font-size: 21px;
+      font-style: italic;
+      font-weight: 700;
+      line-height: 1.18;
+      color: var(--teakwood);
+    }
+
+    .cover-guest-sub {
+      margin-top: 6px;
+      font-size: 10px;
+      color: var(--ink-subtle);
+    }
+
+    .cover-open-seal-btn {
+      height: 108px;
+      border-radius: 18px;
+      background: var(--terracotta);
+      color: var(--cream-text);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 10px 8px;
+      text-align: center;
+      box-shadow: var(--shadow-terracotta);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), background 0.25s ease;
+    }
+
+    .cover-open-seal-btn:hover {
+      background: var(--terracotta-deep);
+      transform: translateY(-3px) scale(1.02);
+    }
+
+    .cover-seal-circle {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--gold-prada);
+      color: var(--teakwood);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cover-open-seal-btn span {
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      line-height: 1.3;
+      text-transform: uppercase;
+    }
+
+    /* =========================================================================
+       SECTIONS BASE & BACKGROUNDS
+       ========================================================================= */
+    .inv-section {
+      position: relative;
+      padding: 46px 22px 54px;
+      overflow: hidden;
+    }
+
+    .bg-champagne-arch {
+      background: var(--champagne-bg);
+    }
+
+    .bg-champagne-arch::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: url('assets/makassar-cover-bg.jpg') center top / cover no-repeat;
+      opacity: 0.56;
+      pointer-events: none;
+    }
+
+    .bg-silk-ivory {
+      background: var(--silk-ivory);
+    }
+
+    .bg-silk-ivory::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: url('assets/makassar-ivory-bg.jpg') center top / cover no-repeat;
+      opacity: 0.85;
+      pointer-events: none;
+    }
+
+    .sec-inner {
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Scroll Reveal Motion Classes (Zig-Zag & Diagonal Editorial) */
+    .reveal-up {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal-left {
+      opacity: 0;
+      transform: translateX(-34px) translateY(12px);
+      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal-right {
+      opacity: 0;
+      transform: translateX(34px) translateY(12px);
+      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal-up.is-visible,
+    .reveal-left.is-visible,
+    .reveal-right.is-visible {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+
+    /* =========================================================================
+       SECTION 01 — EDITORIAL OVERLAP & VERTICAL COUNTDOWN TOWER
+       ========================================================================= */
+    .hero-top-header {
+      margin-bottom: 18px;
+    }
+
+    .hero-title {
+      margin-top: 4px;
+      font-family: var(--font-serif);
+      font-size: 27px;
+      font-style: italic;
+      font-weight: 700;
+      color: var(--teakwood);
+    }
+
+    .hero-asymmetric-grid {
+      display: grid;
+      grid-template-columns: 1fr 76px;
+      gap: 14px;
+      align-items: stretch;
+    }
+
+    .hero-photo-wrap {
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: var(--shadow-photo);
+      position: relative;
+      min-height: 396px;
+    }
+
+    .hero-photo-wrap img {
+      width: 100%;
+      height: 100%;
+      min-height: 396px;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+      transition: transform 0.6s ease;
+    }
+
+    .countdown-tower {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .cd-box {
+      flex: 1;
+      border-radius: 18px;
+      background: var(--frosted-silk);
+      box-shadow: var(--shadow-silk);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 6px;
+      transition: transform 0.3s ease;
+    }
+
+    .cd-box.is-accent {
+      background: var(--terracotta);
+      box-shadow: var(--shadow-terracotta);
+    }
+
+    .cd-num {
+      font-family: var(--font-serif);
+      font-size: 28px;
+      font-weight: 700;
+      line-height: 1;
+      color: var(--terracotta);
+    }
+
+    .cd-box.is-accent .cd-num {
+      color: var(--cream-text);
+    }
+
+    .cd-label {
+      margin-top: 5px;
+      font-size: 8px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--gold-muted);
+      text-transform: uppercase;
+    }
+
+    .cd-box.is-accent .cd-label {
+      color: var(--gold-prada);
+    }
+
+    .hero-quote-sheet {
+      margin-top: 20px;
+      padding: 24px 22px;
+      border-radius: 24px;
+      background: var(--frosted-silk);
+      box-shadow: var(--shadow-silk-lg);
+    }
+
+    .lontara-motto {
+      margin-top: 8px;
+      font-family: var(--font-serif);
+      font-size: 19px;
+      font-style: italic;
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--teakwood);
+    }
+
+    .arrum-verse {
+      margin-top: 10px;
+      font-size: 11.5px;
+      line-height: 1.65;
+      color: var(--ink-body);
+    }
+
+    .hero-actions-row {
+      margin-top: 20px;
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 10px;
+    }
+
+    /* =========================================================================
+       SECTION 02 — ZIG-ZAG HORIZONTAL PROFIL MEMPELAI
+       ========================================================================= */
+    .greeting-banner {
+      padding: 22px 20px;
+      border-radius: 22px;
+      background: var(--terracotta);
+      color: var(--cream-text);
+      text-align: center;
+      box-shadow: var(--shadow-terracotta);
+    }
+
+    .basmalah-ar {
+      font-size: 17px;
+      font-weight: 600;
+      color: #F9E4AA;
+      margin-bottom: 6px;
+    }
+
+    .greeting-makassar {
+      font-family: var(--font-serif);
+      font-size: 18px;
+      font-style: italic;
+      font-weight: 700;
+      color: var(--cream-text);
+    }
+
+    .greeting-sub {
+      margin-top: 8px;
+      font-size: 11px;
+      line-height: 1.55;
+      color: var(--cream-muted);
+    }
+
+    .couple-split-card {
+      margin-top: 20px;
+      padding: 18px;
+      border-radius: 24px;
+      background: var(--frosted-silk);
+      box-shadow: var(--shadow-silk);
+      display: grid;
+      grid-template-columns: 122px 1fr;
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    .couple-split-card.is-bride {
+      background: rgba(247, 233, 206, 0.94);
+      grid-template-columns: 1fr 122px;
+    }
+
+    .couple-split-photo {
+      width: 122px;
+      height: 220px;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 10px 24px rgba(74, 28, 18, 0.14);
+    }
+
+    .couple-split-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .couple-split-photo.crop-groom img,
+    .couple-split-photo.crop-bride img {
+      object-position: center 14%;
+      transform: none;
+    }
+
+    .couple-split-bio {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .couple-nick {
+      margin-top: 8px;
+      font-family: var(--font-serif);
+      font-size: 24px;
+      font-style: italic;
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--teakwood);
+    }
+
+    .couple-fullname {
+      margin-top: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1.4;
+      color: var(--terracotta-soft);
+    }
+
+    .couple-parents {
+      margin-top: 8px;
+      font-size: 10.5px;
+      line-height: 1.5;
+      color: var(--ink-body);
+    }
+
+    .couple-ig-btn {
+      margin-top: 14px;
+      width: 100%;
+      justify-content: space-between;
+      padding: 9px 12px;
+      font-size: 9.5px;
+      letter-spacing: 0.04em;
+      text-transform: none;
+    }
+
+    .couple-ig-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .editorial-divider {
+      margin: 20px 0 4px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      justify-content: center;
+    }
+
+    .editorial-divider span.line {
+      flex: 1;
+      height: 1px;
+      background: rgba(200, 141, 46, 0.42);
+    }
+
+    .editorial-divider span.label {
+      font-family: var(--font-serif);
+      font-size: 13.5px;
+      font-style: italic;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--terracotta-soft);
+      white-space: nowrap;
+    }
+
+    /* =========================================================================
+       SECTION 03 — TIMELINE VERTIKAL 3 SESI ADAT & KIPAS RADIAL UNFURL
+       ========================================================================= */
+    .events-asymmetric-head {
+      display: grid;
+      grid-template-columns: 1fr 164px;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+
+    .events-title {
+      margin-top: 4px;
+      font-family: var(--font-serif);
+      font-size: 28px;
+      font-style: italic;
+      font-weight: 700;
+      line-height: 1.12;
+      color: var(--teakwood);
+    }
+
+    .events-sub {
+      margin-top: 8px;
+      font-size: 10.5px;
+      color: var(--ink-subtle);
+    }
+
+    .events-bosara-stage {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform-origin: center bottom;
+      will-change: transform;
+    }
+
+    .events-bosara-stage img {
+      width: 164px;
+      height: auto;
+      display: block;
+      filter: drop-shadow(0 10px 18px rgba(74, 28, 18, 0.12));
+    }
+
+    .timeline-wrap {
+      position: relative;
+      padding-left: 38px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .timeline-spine-bg {
+      position: absolute;
+      left: 12px;
+      top: 16px;
+      bottom: 16px;
+      width: 2px;
+      background: rgba(200, 141, 46, 0.22);
+      border-radius: 2px;
+    }
+
+    .timeline-spine-fill {
+      position: absolute;
+      left: 12px;
+      top: 16px;
+      width: 2px;
+      height: 0%;
+      background: linear-gradient(180deg, var(--terracotta), var(--gold-antique));
+      border-radius: 2px;
+      transition: height 0.35s ease-out;
+    }
+
+    .timeline-item {
+      position: relative;
+    }
+
+    .timeline-node {
+      position: absolute;
+      left: -38px;
+      top: 16px;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--terracotta);
+      color: var(--cream-text);
+      font-size: 9.5px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 5px 14px rgba(122, 38, 26, 0.28);
+      z-index: 2;
+    }
+
+    .event-card {
+      padding: 18px;
+      border-radius: 22px;
+      background: var(--frosted-silk);
+      box-shadow: var(--shadow-silk);
+    }
+
+    .event-card.is-champagne {
+      background: rgba(247, 233, 206, 0.94);
+    }
+
+    .event-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .event-name {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-style: italic;
+      font-weight: 700;
+      color: var(--teakwood);
+    }
+
+    .event-time-pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--champagne-soft);
+      color: var(--terracotta);
+      font-size: 9px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .event-card.is-champagne .event-time-pill {
+      background: var(--terracotta);
+      color: var(--cream-text);
+    }
+
+    .event-date {
+      margin-top: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--terracotta-soft);
+    }
+
+    .event-venue {
+      margin-top: 6px;
+      font-size: 11px;
+      line-height: 1.5;
+      color: var(--ink-body);
+    }
+
+    .event-card-foot {
+      margin-top: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .event-note-text {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--ink-subtle);
+    }
+
+    .event-foot-2btn {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      width: 100%;
+    }
+
+    /* =========================================================================
+       SECTION 04 — GALERI KOLASE ASIMETRIS & 2-KOLOM LONTARA CINTA
+       ========================================================================= */
+    .gallery-head-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .gallery-title {
+      margin-top: 4px;
+      font-family: var(--font-serif);
+      font-size: 24px;
+      font-style: italic;
+      font-weight: 700;
+      color: var(--teakwood);
+    }
+
+    .gallery-collage {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .gal-tall-card {
+      border-radius: 20px;
+      overflow: hidden;
+      height: 274px;
+      box-shadow: var(--shadow-photo);
+      cursor: pointer;
+    }
+
+    .gal-tall-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .gal-tall-card:hover img {
+      transform: scale(1.06);
+    }
+
+    .gal-right-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .gal-soft-tile {
+      flex: 1;
+      border-radius: 18px;
+      background: var(--frosted-silk);
+      box-shadow: var(--shadow-silk);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      cursor: pointer;
+      overflow: hidden;
+    }
+
+    .gal-soft-tile.is-champagne {
+      background: rgba(247, 233, 206, 0.92);
+    }
+
+    .gal-soft-tile img {
+      max-width: 100%;
+      max-height: 104px;
+      object-fit: contain;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .gal-soft-tile:hover img {
+      transform: scale(1.08);
+    }
+
+    .panorama-ribbon {
+      margin-top: 16px;
+      padding: 18px 18px;
+      border-radius: 20px;
+      background: var(--terracotta);
+      color: var(--cream-text);
+      text-align: center;
+      box-shadow: var(--shadow-terracotta);
+    }
+
+    .panorama-eyebrow {
+      font-size: 8.5px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      color: #F9E4AA;
+    }
+
+    .panorama-quote {
+      margin-top: 6px;
+      font-family: var(--font-serif);
+      font-size: 17px;
+      font-style: italic;
+      font-weight: 700;
+      color: var(--cream-text);
+    }
+
+    /* Dedicated Terracotta-Gold Love Story Section */
+    .bg-terracotta-story {
+      background: linear-gradient(165deg, #6E2216 0%, #50160D 100%);
+      color: var(--cream-text);
+    }
+
+    .story-section-head {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .story-section-head .eyebrow-open {
+      color: var(--gold-prada);
+    }
+
+    .story-section-title {
+      margin-top: 6px;
+      font-family: var(--font-serif);
+      font-size: 32px;
+      font-style: italic;
+      font-weight: 700;
+      color: var(--cream-text);
+      line-height: 1.12;
+    }
+
+    .story-section-sub {
+      margin-top: 8px;
+      font-size: 11.5px;
+      line-height: 1.6;
+      color: var(--cream-muted);
+    }
+
+    .lontara-story-track {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding-left: 22px;
+    }
+
+    .lontara-story-track::before {
+      content: "";
+      position: absolute;
+      left: 6px;
+      top: 14px;
+      bottom: 14px;
+      width: 2px;
+      background: linear-gradient(180deg, rgba(229, 184, 105, 0.9), rgba(229, 184, 105, 0.25));
+      border-radius: 2px;
+    }
+
+    .lontara-story-card {
+      position: relative;
+      padding: 18px 18px;
+      border-radius: 22px;
+      background: rgba(255, 253, 248, 0.95);
+      color: var(--teakwood);
+      box-shadow: 0 14px 30px rgba(26, 8, 5, 0.28);
+    }
+
+    .lontara-story-card::before {
+      content: "";
+      position: absolute;
+      left: -21px;
+      top: 22px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--gold-prada);
+      border: 2.5px solid #5E1B11;
+      box-shadow: 0 0 0 3px rgba(229, 184, 105, 0.35);
+    }
+
+    .lontara-story-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #F7E9CE;
+      color: var(--terracotta);
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .story-col-title {
+      margin-top: 10px;
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-style: italic;
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--teakwood);
+    }
+
+    .story-col-body {
+      margin-top: 6px;
+      font-size: 11.5px;
+      line-height: 1.62;
+      color: var(--ink-body);
+    }
+
+    /* =========================================================================
+       SECTION 05 — PASSOLO' DIGITAL (ALTERNATING COPY BUTTONS) & KADO FISIK
+       ========================================================================= */
+    .gift-head-row {
+      display: grid;
+      grid-template-columns: 116px 1fr;
+      gap: 14px;
+      align-items: center;
+      margin-bottom: 22px;
+    }
+
+    .gift-bosara-crest {
+      width: 116px;
+      height: auto;
+      display: block;
+      filter: drop-shadow(0 8px 16px rgba(74, 28, 18, 0.1));
+    }
+
+    .gift-title {
+      margin-top: 4px;
+      font-family: var(--font-serif);
+      font-size: 26px;
+      font-style: italic;
+      font-weight: 700;
+      color: var(--teakwood);
+    }
+
+    .gift-sub {
+      margin-top: 4px;
+      font-size: 10.5px;
+      line-height: 1.48;
+      color: var(--ink-body);
+    }
+
+    .bank-card {
+      padding: 20px;
+      border-radius: 24px;
+      background: var(--terracotta);
+      color: var(--cream-text);
+      box-shadow: var(--shadow-terracotta);
+      margin-bottom: 16px;
+    }
+
+    .bank-card.is-silk {
+      background: var(--frosted-silk);
+      color: var(--teakwood);
+      box-shadow: var(--shadow-silk-lg);
+    }
+
+    .bank-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .emv-chip {
+      width: 38px;
+      height: 26px;
+      border-radius: 7px;
+      background: linear-gradient(135deg, #F6D896, var(--gold-prada), #C89238);
+    }
+
+    .bank-name-open {
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      color: #F9E4AA;
+    }
+
+    .bank-card.is-silk .bank-name-open {
+      color: var(--terracotta-soft);
+    }
+
+    .bank-number {
+      margin-top: 16px;
+      font-family: var(--font-serif);
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+    }
+
+    .bank-card.is-silk .bank-number {
+      text-align: right;
+    }
+
+    .bank-bottom {
+      margin-top: 18px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .bank-holder-label {
+      font-size: 8px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--gold-prada);
+      text-transform: uppercase;
+    }
+
+    .bank-card.is-silk .bank-holder-label {
+      color: var(--terracotta-soft);
+      text-align: right;
+    }
+
+    .bank-holder-name {
+      margin-top: 4px;
+      font-size: 11.5px;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+
+    .bank-card.is-silk .bank-holder-name {
+      text-align: right;
+    }
+
+    .copy-rek-btn {
+      padding: 12px 14px;
+      border-radius: 14px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .physical-gift-card {
+      padding: 20px;
+      border-radius: 24px;
+      background: rgba(247, 233, 206, 0.94);
+      box-shadow: var(--shadow-silk);
+    }
+
+    .physical-eyebrow-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--terracotta-soft);
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .physical-title {
+      margin-top: 8px;
+      font-family: var(--font-serif);
+      font-size: 18px;
+      font-style: italic;
+      font-weight: 700;
+      color: var(--teakwood);
+    }
+
+    .physical-addr {
+      margin-top: 6px;
+      font-size: 11px;
+      line-height: 1.55;
+      color: var(--ink-body);
+    }
+
+    .physical-actions {
+      margin-top: 16px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    /* =========================================================================
+       SECTION 06 — INVERTED FINALE TOP + GUESTBOOK BOTTOM
+       ========================================================================= */
+    .finale-palace-wrap {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 10px;
+    }
+
+    .finale-palace-img {
+      width: min(86%, 306px);
+      height: auto;
+      display: block;
+      filter: drop-shadow(0 12px 24px rgba(74, 28, 18, 0.1));
+    }
+
+    .finale-ribbon {
+      padding: 22px 20px;
+      border-radius: 22px;
+      background: var(--terracotta);
+      color: var(--cream-text);
+      text-align: center;
+      box-shadow: var(--shadow-terracotta);
+    }
+
+    .finale-sub {
+      font-size: 8.5px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      color: #F9E4AA;
+    }
+
+    .finale-names {
+      margin-top: 8px;
+      font-family: var(--font-serif);
+      font-size: 25px;
+      font-style: italic;
+      font-weight: 700;
+      color: var(--cream-text);
+    }
+
+    .finale-salam {
+      margin-top: 8px;
+      font-size: 10.5px;
+      color: var(--cream-muted);
+    }
+
+    .guestbook-sheet {
+      margin-top: 18px;
+      padding: 22px 18px;
+      border-radius: 24px;
+      background: var(--frosted-silk);
+      box-shadow: var(--shadow-silk-lg);
+      margin-bottom: 76px;
+    }
+
+    .guestbook-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .guestbook-title {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-style: italic;
+      font-weight: 700;
+      color: var(--teakwood);
+    }
+
+    .wish-count-pill {
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--champagne-soft);
+      color: var(--terracotta);
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+    }
+
+    .silk-input,
+    .silk-textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: none;
+      background: #F7EFE0;
+      color: var(--teakwood);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      outline: none;
+      margin-bottom: 10px;
+      transition: box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .silk-input:focus,
+    .silk-textarea:focus {
+      background: #F4E8D2;
+      box-shadow: 0 0 0 2px rgba(122, 38, 26, 0.18);
+    }
+
+    .silk-textarea {
+      min-height: 74px;
+      resize: vertical;
+    }
+
+    .attendance-toggle-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .att-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 8px;
+      border-radius: 11px;
+      background: #F7EFE0;
+      color: var(--ink-subtle);
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      transition: all 0.2s ease;
+    }
+
+    .att-btn.active {
+      background: var(--champagne-soft);
+      color: var(--terracotta);
+      box-shadow: 0 4px 12px rgba(122, 38, 26, 0.12);
+    }
+
+    .guestbook-actions {
+      display: grid;
+      grid-template-columns: 1fr 1.3fr;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .wish-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 260px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .wish-item {
+      padding: 14px 15px;
+      border-radius: 16px;
+      background: rgba(247, 233, 206, 0.85);
+    }
+
+    .wish-author-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 5px;
+    }
+
+    .wish-author {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--terracotta);
+    }
+
+    .wish-status {
+      font-size: 9px;
+      font-weight: 700;
+      color: var(--gold-muted);
+    }
+
+    .wish-body {
+      font-size: 11px;
+      line-height: 1.5;
+      color: var(--teakwood);
+    }
+
+    /* =========================================================================
+       SPLIT FLOATING BOTTOM NAV DOCK + RIGHT QUICK-TOP / AUDIO FAB
+       ========================================================================= */
+    .split-bottom-dock {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 20px);
+      max-width: 416px;
+      z-index: 90;
+      display: block;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+
+    @media (min-width: 900px) {
+      .split-bottom-dock {
+        left: auto;
+        right: 15px;
+        transform: none;
+        width: 406px;
+      }
+    }
+
+    .split-bottom-dock.is-visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .dock-nav-pill {
+      width: 100%;
+      height: 46px;
+      border-radius: 999px;
+      background: rgba(122, 38, 26, 0.94);
+      backdrop-filter: blur(16px);
+      box-shadow: 0 12px 28px rgba(74, 28, 18, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 4px 6px;
+      gap: 2px;
+      overflow: hidden;
+    }
+
+    .dock-link {
+      flex: 1 1 0;
+      min-width: 0;
+      text-align: center;
+      font-size: 9.5px;
+      font-weight: 700;
+      color: var(--cream-muted);
+      padding: 8px 2px;
+      border-radius: 999px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: color 0.2s ease, background 0.2s ease;
+    }
+
+    @media (max-width: 360px) {
+      .dock-link {
+        font-size: 8.5px;
+        padding: 7px 1px;
+      }
+    }
+
+    .dock-link.active,
+    .dock-link:hover {
+      color: var(--cream-text);
+      background: rgba(229, 184, 105, 0.24);
+    }
+
+    .dock-fab {
+      position: fixed;
+      right: 14px;
+      bottom: 72px;
+      z-index: 95;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--gold-prada);
+      color: var(--teakwood);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 24px rgba(74, 28, 18, 0.24);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.45s ease, transform 0.2s ease;
+    }
+
+    .dock-fab.is-visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .dock-fab:hover {
+      transform: translateY(-2px);
+    }
+
+    .dock-fab.is-playing {
+      animation: softPulseFab 2.4s ease-in-out infinite;
+    }
+
+    .autoscroll-fab {
+      position: fixed;
+      right: 14px;
+      bottom: 124px;
+      z-index: 95;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--frosted-silk);
+      color: var(--terracotta);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 24px rgba(74, 28, 18, 0.22);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.45s ease, transform 0.25s ease, background 0.25s ease, color 0.25s ease;
+    }
+
+    @media (min-width: 900px) {
+
+      .dock-fab,
+      .autoscroll-fab {
+        right: 16px;
+      }
+    }
+
+    .autoscroll-fab.is-visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .autoscroll-fab.is-scrolling {
+      background: var(--terracotta);
+      color: var(--cream-text);
+      box-shadow: 0 0 0 4px rgba(229, 184, 105, 0.35), 0 10px 24px rgba(74, 28, 18, 0.26);
+    }
+
+    /* =========================================================================
+       APPLE-STYLE GALLERY LIGHTBOX & TOAST NOTIFICATION
+       ========================================================================= */
+    .lightbox-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(74, 28, 18, 0.88);
+      backdrop-filter: blur(18px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .lightbox-modal[hidden] {
+      display: none !important;
+    }
+
+    .lightbox-stage {
+      position: relative;
+      max-width: 520px;
+      width: 100%;
+      border-radius: 26px;
+      background: var(--silk-ivory);
+      padding: 20px;
+      box-shadow: 0 28px 60px rgba(0, 0, 0, 0.35);
+      text-align: center;
+    }
+
+    .lightbox-stage img {
+      width: 100%;
+      max-height: 60vh;
+      object-fit: contain;
+      border-radius: 18px;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .lightbox-caption {
+      margin-top: 14px;
+      font-family: var(--font-serif);
+      font-size: 19px;
+      font-style: italic;
+      font-weight: 700;
+      color: var(--teakwood);
+    }
+
+    .lightbox-controls {
+      margin-top: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .toast-pill {
+      position: fixed;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-16px);
+      z-index: 260;
+      padding: 11px 18px;
+      border-radius: 999px;
+      background: var(--terracotta);
+      color: var(--cream-text);
+      font-size: 11.5px;
+      font-weight: 700;
+      box-shadow: var(--shadow-terracotta);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    .toast-pill.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Keyframes */
+    @keyframes champagneBreathe {
+      0% {
+        transform: scale(1.0);
+      }
+
+      100% {
+        transform: scale(1.08);
+      }
+    }
+
+    @keyframes palaceRiseIdle {
+      0% {
+        transform: translateY(4px) scale(0.985);
+      }
+
+      100% {
+        transform: translateY(-6px) scale(1.025);
+      }
+    }
+
+    @keyframes palaceFloat {
+      0% {
+        transform: translateY(3px);
+      }
+
+      100% {
+        transform: translateY(-6px);
+      }
+    }
+
+    @keyframes kipasRadialBreath {
+      0% {
+        transform: scale(0.96) rotate(-2deg);
+      }
+
+      100% {
+        transform: scale(1.04) rotate(2deg);
+      }
+    }
+
+    @keyframes kipasFloatSlow {
+      0% {
+        transform: translateY(4px) rotate(-3deg);
+      }
+
+      100% {
+        transform: translateY(-6px) rotate(3deg);
+      }
+    }
+
+    @keyframes softPulseFab {
+
+      0%,
+      100% {
+        box-shadow: 0 10px 24px rgba(200, 141, 46, 0.25);
+      }
+
+      50% {
+        box-shadow: 0 10px 30px rgba(229, 184, 105, 0.58);
+      }
+    }
+
+    /* =========================================================================
+       UNIFIED LUXURY CARD EFFECTS (CHAMPAGNE SILK & BULAENG GOLD SHEEN)
+       ========================================================================= */
+    .hero-quote-sheet,
+    .greeting-banner,
+    .couple-split-card,
+    .event-card,
+    .bank-card,
+    .gal-soft-tile,
+    .panorama-ribbon,
+    .rsvp-card {
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+    }
+
+    .hero-quote-sheet::before,
+    .greeting-banner::before,
+    .couple-split-card::before,
+    .event-card::before,
+    .bank-card::before,
+    .gal-soft-tile::before,
+    .rsvp-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(115deg, transparent 22%, rgba(249, 228, 170, 0.28) 48%, rgba(255, 255, 255, 0.18) 52%, transparent 76%);
+      transform: translateX(-130%);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .hero-quote-sheet.is-visible::before,
+    .greeting-banner.is-visible::before,
+    .couple-split-card.is-visible::before,
+    .timeline-item.is-visible .event-card::before,
+    .bank-card.is-visible::before,
+    .rsvp-card.is-visible::before {
+      animation: mkCardSheen 1.15s cubic-bezier(0.22, 1, 0.36, 1) 0.2s 1 both;
+    }
+
+    .hero-quote-sheet:hover::before,
+    .couple-split-card:hover::before,
+    .event-card:hover::before,
+    .bank-card:hover::before,
+    .gal-soft-tile:hover::before,
+    .rsvp-card:hover::before {
+      animation: mkCardSheen 0.9s ease 1;
+    }
+
+    .hero-quote-sheet:hover,
+    .couple-split-card:hover,
+    .event-card:hover,
+    .bank-card:hover,
+    .gal-soft-tile:hover,
+    .rsvp-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 22px 44px rgba(74, 28, 18, 0.16), 0 0 0 1px rgba(229, 184, 105, 0.42);
+    }
+
+    .lontara-story-card {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, opacity 0.8s ease;
+    }
+
+    .lontara-story-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 36px rgba(26, 8, 5, 0.36), 0 0 0 1px rgba(229, 184, 105, 0.48);
+    }
+
+    .lontara-story-card:hover::before {
+      box-shadow: 0 0 0 5px rgba(229, 184, 105, 0.5);
+    }
+
+    .countdown-tower .cd-box {
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, opacity 0.6s ease;
+    }
+
+    .countdown-tower .cd-box:hover {
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 12px 24px rgba(74, 28, 18, 0.18);
+    }
+
+    .wish-item {
+      transition: transform 0.28s ease, box-shadow 0.28s ease;
+      animation: mkWishPop 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .wish-item:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 28px rgba(74, 28, 18, 0.12);
+    }
+
+    @keyframes mkCardSheen {
+      0% {
+        transform: translateX(-130%);
+      }
+
+      100% {
+        transform: translateX(130%);
+      }
+    }
+
+    @keyframes mkWishPop {
+      from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.98);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* Creative Multi-Directional Editorial Choreography */
+    .inv-section {
+      overflow-x: clip;
+    }
+
+    [data-anim] {
+      opacity: 0;
+      filter: blur(2px);
+      will-change: opacity, translate, scale, rotate, filter;
+      transition:
+        opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+        translate 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+        scale 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+        rotate 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+        filter 0.72s ease,
+        box-shadow 0.35s ease;
+    }
+
+    [data-anim="top"] {
+      translate: 0 -32px;
+      scale: 0.96;
+    }
+
+    [data-anim="bottom"] {
+      translate: 0 38px;
+      scale: 0.96;
+    }
+
+    [data-anim="left"] {
+      translate: -54px 6px;
+      rotate: -2.2deg;
+    }
+
+    [data-anim="right"] {
+      translate: 54px 6px;
+      rotate: 2.2deg;
+    }
+
+    [data-anim="diag-bl"] {
+      translate: -44px 30px;
+      rotate: -1.8deg;
+      scale: 0.95;
+    }
+
+    [data-anim="diag-br"] {
+      translate: 44px 30px;
+      rotate: 1.8deg;
+      scale: 0.95;
+    }
+
+    [data-anim="bloom"] {
+      scale: 0.86;
+    }
+
+    [data-anim].anim-in {
+      opacity: 1;
+      translate: 0 0;
+      scale: 1;
+      rotate: 0deg;
+      filter: blur(0);
+    }
+
+    .bank-card.anim-in::before,
+    .gal-soft-tile.anim-in::before,
+    .rsvp-card.anim-in::before {
+      animation: mkCardSheen 1.15s cubic-bezier(0.22, 1, 0.36, 1) 0.2s 1 both;
+    }
+  </style>
+</head>
+
+<body class="locked">
+  <!-- Rising Golden Bulaeng Dust Canvas -->
+  <canvas id="bulaengDustCanvas" aria-hidden="true"></canvas>
+
+  <!-- Hidden Audio Player (Controlled by CMS ?music= param or local music.mp3) -->
+  <audio id="bgMusicPlayer" loop preload="auto"></audio>
+
+  <!-- Toast Notification -->
+  <div class="toast-pill" id="toastPill" role="status" aria-live="polite">Berhasil disalin</div>
+
+  <!-- =========================================================================
+       SCREEN 01 — COVER GATE (GERBANG KEMBAR BALLA LOMPOA)
+       ========================================================================= -->
+  <div class="cover-gate" id="coverGate" aria-label="Sampul Undangan Adat Makassar">
+    <div class="gate-door gate-door-left">
+      <img src="assets/makassar-cover-bg.jpg" alt="" />
+    </div>
+    <div class="gate-door gate-door-right">
+      <img src="assets/makassar-cover-bg.jpg" alt="" />
+    </div>
+
+    <div class="cover-content">
+      <div class="cover-top-bar">
+        <div class="cover-seal-left">
+          <div class="eyebrow-open">GOWA · TALLO 1669</div>
+          <div class="hairline-gold"></div>
+        </div>
+
+        <button type="button" class="cover-audio-pill" id="coverAudioToggle"
+          aria-label="Putar atau Hentikan Musik Pakarena">
+          <svg class="sf-icon sf-icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M9 17V5L20 3V15 M6 17C6 15.3 7.3 14 9 14C10.7 14 12 15.3 12 17C12 18.7 10.7 20 9 20C7.3 20 6 18.7 6 17Z M17 15C17 13.3 18.3 12 20 12C21.7 12 23 13.3 23 15C23 16.7 21.7 18 20 18C18.3 18 17 16.7 17 15Z" />
+          </svg>
+          <span id="coverAudioText">Pakarena On</span>
+        </button>
+      </div>
+
+      <div class="cover-header-block">
+        <div class="eyebrow-open">The Royal Makassar Wedding</div>
+        <h1 class="cover-names">Karaeng Reza &amp; Daeng Nadia</h1>
+        <div class="cover-date">Minggu · 20 Desember 2026 · Makassar</div>
+        <div class="cover-center-hairline"></div>
+      </div>
+
+      <div class="cover-visual-stack">
+        <div class="cover-couple-frame">
+          <img src="assets/makassar-couple.jpg" alt="Karaeng Reza &amp; Daeng Nadia" />
+        </div>
+      </div>
+
+      <div class="cover-guest-dock">
+        <div>
+          <div class="cover-guest-label">Kepada Yth. Tamu Kehormatan</div>
+          <div class="cover-guest-name" id="guestNameDisplay">Karaeng Andi Sulaiman &amp; Keluarga</div>
+          <div class="cover-guest-sub">Di Makassar · Tamu VIP Kehormatan</div>
+        </div>
+
+        <button type="button" class="cover-open-seal-btn" id="openGateBtn">
+          <div class="cover-seal-circle" aria-hidden="true">
+            <svg class="sf-icon sf-icon-lg" viewBox="0 0 24 24">
+              <path d="M3 10L12 4L21 10V19C21 20.1 20.1 21 19 21H5C3.9 21 3 20.1 3 19V10Z M3 10L12 15L21 10" />
+            </svg>
+          </div>
+          <span>Buka Undangan</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MAIN SPLIT-SCREEN INVITATION LAYOUT
+       ========================================================================= -->
+  <div class="inv-layout">
+    <!-- DESKTOP LEFT EDITORIAL STAGE -->
+    <aside class="desktop-showcase" aria-label="Pratinjau Editorial Desktop">
+      <img src="assets/makassar-cover-bg.jpg" alt="" class="desktop-bg-img" />
+      <div class="desktop-silk-wash"></div>
+
+      <div class="desktop-grid">
+        <div class="desktop-portrait-wrap">
+          <img src="assets/makassar-couple.jpg" alt="Karaeng Reza & Daeng Nadia" class="desktop-portrait" />
+          <img src="assets/bosara-pakarena.png" alt="Bosara Emas Makassar" class="desktop-floating-bosara" />
+        </div>
+
+        <div class="desktop-editorial-col">
+          <img src="assets/balla-lompoa.png" alt="Istana Balla Lompoa" class="desktop-palace-img" />
+          <div class="desktop-eyebrow">The Royal Makassar Wedding · Gowa-Tallo</div>
+          <div class="desktop-hairline"></div>
+          <h2 class="desktop-names">Karaeng Reza &amp;<br />Daeng Nadia</h2>
+          <p class="desktop-date">Minggu, 20 Desember 2026 · Istana Balla Lompoa &amp; UpperHills Makassar</p>
+
+          <div class="desktop-quote-card">
+            "Sipakatau, Sipakalakbirik, Sipakaingak — Dengan penuh rasa syukur kami mengundang Bapak/Ibu/Karaeng/Daeng
+            dalam perayaan ikatan suci kami."
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MOBILE SCROLLABLE INVITATION STAGE -->
+    <main class="mobile-stage" id="beranda">
+      <!-- SECTION 01: EDITORIAL OVERLAP & VERTICAL COUNTDOWN TOWER -->
+      <section class="inv-section bg-champagne-arch" id="sec-hero">
+        <div class="sec-inner">
+          <div class="hero-top-header reveal-up">
+            <div class="eyebrow-open">01 · Passe'reang Bangsawan Gowa</div>
+            <h2 class="hero-title">Karaeng Reza &amp; Daeng Nadia</h2>
+          </div>
+
+          <div class="hero-asymmetric-grid">
+            <div class="hero-photo-wrap reveal-left">
+              <img src="assets/makassar-couple.jpg" alt="Potret Mempelai Adat Makassar" />
+            </div>
+
+            <div class="countdown-tower reveal-right" aria-label="Hitung Mundur Pernikahan">
+              <div class="cd-box">
+                <strong class="cd-num" id="cdDays">00</strong>
+                <span class="cd-label">Hari</span>
+              </div>
+              <div class="cd-box">
+                <strong class="cd-num" id="cdHours">00</strong>
+                <span class="cd-label">Jam</span>
+              </div>
+              <div class="cd-box">
+                <strong class="cd-num" id="cdMins">00</strong>
+                <span class="cd-label">Menit</span>
+              </div>
+              <div class="cd-box is-accent">
+                <strong class="cd-num" id="cdSecs">00</strong>
+                <span class="cd-label">Detik</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-quote-sheet reveal-up">
+            <div class="eyebrow-open">Falsafah Lontara &amp; QS. Ar-Rum : 21</div>
+            <p class="lontara-motto">"Sipakatau, Sipakalakbirik, Sipakaingak — Saling Memuliakan dalam Ikatan Suci"</p>
+            <p class="arrum-verse">
+              "Dan di antara tanda-tanda kebesaran-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu
+              sendiri, agar kamu cenderung dan merasa tenteram kepadanya."
+            </p>
+
+            <div class="hero-actions-row">
+              <button type="button" class="btn-terracotta" data-save-calendar>
+                <svg class="sf-icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M4 6C4 4.9 4.9 4 6 4H18C19.1 4 20 4.9 20 6V19C20 20.1 19.1 21 18 21H6C4.9 21 4 20.1 4 19V6Z M4 9.5H20 M8 2.5V5.5 M16 2.5V5.5" />
+                </svg>
+                <span>Simpan Kalender</span>
+              </button>
+              <a href="#acara" class="btn-tonal">
+                <span>Acara</span>
+                <svg class="sf-icon sf-icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 5V19 M6 13L12 19L18 13" />
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 02: ZIG-ZAG HORIZONTAL PROFIL MEMPELAI -->
+      <section class="inv-section bg-silk-ivory" id="mempelai">
+        <div class="sec-inner">
+          <div class="greeting-banner reveal-up">
+            <div class="basmalah-ar">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</div>
+            <h2 class="greeting-makassar">"Tabe' Kipammopporang Mama' · Assalamu'alaikum"</h2>
+            <p class="greeting-sub">
+              Dengan memohon rahmat dan ridho Allah SWT, kami mengundang Bapak/Ibu/Karaeng/Daeng pada pernikahan
+              putra-putri kami:
+            </p>
+          </div>
+
+          <!-- Groom Card: Photo Left, Bio Right -->
+          <article class="couple-split-card reveal-left">
+            <div class="couple-split-photo crop-groom">
+              <img src="assets/groom-portrait.jpg" alt="Karaeng Reza" />
+            </div>
+            <div class="couple-split-bio">
+              <div>
+                <div class="eyebrow-open">Bunting Burakne</div>
+                <div class="hairline-gold"></div>
+                <h3 class="couple-nick">Karaeng Reza</h3>
+                <p class="couple-fullname">dr. Andi Reza Pahlevi Karaeng Tinggi, Sp.PD</p>
+                <p class="couple-parents">
+                  Putra Pertama dari Bapak H. Andi Mallombassang Karaeng Tinggi &amp; Ibu Hj. Siti Aminah Daeng Ngugi
+                </p>
+              </div>
+              <a href="https://instagram.com" target="_blank" rel="noopener noreferrer"
+                class="btn-terracotta couple-ig-btn">
+                <span class="couple-ig-left">
+                  <svg class="sf-icon sf-icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      d="M4 7C4 5.9 4.9 5 6 5H18C19.1 5 20 5.9 20 7V17C20 18.1 19.1 19 18 19H6C4.9 19 4 18.1 4 17V7Z M12 15.5C13.9 15.5 15.5 13.9 15.5 12C15.5 10.1 13.9 8.5 12 8.5C10.1 8.5 8.5 10.1 8.5 12C8.5 13.9 10.1 15.5 12 15.5Z" />
+                  </svg>
+                  @karaeng.reza
+                </span>
+                <svg class="sf-icon sf-icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M7 17L17 7 M8 7H17V16" />
+                </svg>
+              </a>
+            </div>
+          </article>
+
+          <div class="editorial-divider reveal-up">
+            <span class="line"></span>
+            <span class="label">Sipakalakbirik &amp; Passe'reang</span>
+            <span class="line"></span>
+          </div>
+
+          <!-- Bride Card: Bio Left, Photo Right -->
+          <article class="couple-split-card is-bride reveal-right">
+            <div class="couple-split-bio">
+              <div>
+                <div class="eyebrow-open">Bunting Baine</div>
+                <div class="hairline-gold"></div>
+                <h3 class="couple-nick">Daeng Nadia</h3>
+                <p class="couple-fullname">Siti Nadia Maharani Daeng Kebo, S.Ars., M.Des.</p>
+                <p class="couple-parents">
+                  Putri Bungsu dari Bapak H. Muh. Ridwan Daeng Mattawang &amp; Ibu Hj. Nurhayati Karaeng Jinne
+                </p>
+              </div>
+              <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="btn-gold couple-ig-btn">
+                <span class="couple-ig-left">
+                  <svg class="sf-icon sf-icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      d="M4 7C4 5.9 4.9 5 6 5H18C19.1 5 20 5.9 20 7V17C20 18.1 19.1 19 18 19H6C4.9 19 4 18.1 4 17V7Z M12 15.5C13.9 15.5 15.5 13.9 15.5 12C15.5 10.1 13.9 8.5 12 8.5C10.1 8.5 8.5 10.1 8.5 12C8.5 13.9 10.1 15.5 12 15.5Z" />
+                  </svg>
+                  @daeng.nadia
+                </span>
+                <svg class="sf-icon sf-icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M7 17L17 7 M8 7H17V16" />
+                </svg>
+              </a>
+            </div>
+            <div class="couple-split-photo crop-bride">
+              <img src="assets/bride-portrait.jpg" alt="Daeng Nadia" />
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- SECTION 02B: LOVE STORY — LONTARA CINTA KAMI -->
+      <section class="inv-section bg-terracotta-story" id="story">
+        <div class="sec-inner">
+          <div class="story-section-head reveal-up">
+            <div class="eyebrow-open">Love Story · Lontara Cinta</div>
+            <h2 class="story-section-title">Jejak Perjalanan Kami</h2>
+            <p class="story-section-sub">
+              Sipakatau, Sipakalakbirik, Sipakaingak — kisah kasih yang terjalin indah atas izin Allah SWT.
+            </p>
+          </div>
+
+          <div class="lontara-story-track">
+            <article class="lontara-story-card reveal-right">
+              <span class="lontara-story-badge">
+                <svg class="sf-icon sf-icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 20.5s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10.5c0 5.5-7 10-7 10z" />
+                </svg>
+                <span>Bab I · Mei 2023</span>
+              </span>
+              <h3 class="story-col-title">Senja di Pantai Losari</h3>
+              <p class="story-col-body">
+                Berawal dari pertemuan hangat dalam forum budaya dan kesehatan di Kota Makassar, percakapan sederhana
+                menumbuhkan rasa saling menghormati.
+              </p>
+            </article>
+
+            <article class="lontara-story-card reveal-right">
+              <span class="lontara-story-badge">
+                <svg class="sf-icon sf-icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z" />
+                </svg>
+                <span>Bab II · 2024</span>
+              </span>
+              <h3 class="story-col-title">Saling Memuliakan</h3>
+              <p class="story-col-body">
+                Waktu demi waktu kami lalui dengan menjaga niat tulus dan saling menguatkan dalam doa, hingga kedua
+                keluarga semakin akrab dalam silaturahmi.
+              </p>
+            </article>
+
+            <article class="lontara-story-card reveal-right">
+              <span class="lontara-story-badge">
+                <svg class="sf-icon sf-icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="9" cy="13" r="4.5" />
+                  <circle cx="15" cy="13" r="4.5" />
+                </svg>
+                <span>Bab III · Okt 2026</span>
+              </span>
+              <h3 class="story-col-title">Appanai Leko' Lompo</h3>
+              <p class="story-col-body">
+                Melalui prosesi adat Erang-Erang dan Appanai Leko' Lompo yang penuh khidmat, kedua rumpun keluarga
+                mengikat janji suci menuju hari bahagia.
+              </p>
+            </article>
+
+            <article class="lontara-story-card reveal-right">
+              <span class="lontara-story-badge">
+                <svg class="sf-icon sf-icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="3" y="4.5" width="18" height="16.5" rx="2.5" />
+                  <path d="M16 2.5V6 M8 2.5V6 M3 10H21" />
+                </svg>
+                <span>Bab IV · 20 Des 2026</span>
+              </span>
+              <h3 class="story-col-title">Ikatan Suci Pernikahan</h3>
+              <p class="story-col-body">
+                InsyaAllah kami melangkah bersama menuju rumah tangga yang sakinah, mawaddah, warahmah di bawah doa
+                restu keluarga dan para tamu kehormatan.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 03: TIMELINE VERTIKAL 3 SESI ADAT & KIPAS RADIAL UNFURL -->
+      <section class="inv-section bg-champagne-arch" id="acara">
+        <div class="sec-inner">
+          <div class="events-asymmetric-head">
+            <div class="reveal-left">
+              <div class="eyebrow-open">02 · Prosesi Adat Gowa</div>
+              <h2 class="events-title">Tiga Sesi<br />Hari Bahagia</h2>
+              <div class="hairline-gold"></div>
+              <p class="events-sub">Makassar · 19 – 20 Desember 2026</p>
+            </div>
+            <div class="events-bosara-stage" id="kipasRadialStage">
+              <img src="assets/bosara-pakarena.png" alt="Bosara dan Kipas Pakarena" />
+            </div>
+          </div>
+
+          <div class="timeline-wrap" id="timelineContainer">
+            <div class="timeline-spine-bg" aria-hidden="true"></div>
+            <div class="timeline-spine-fill" id="timelineSpineFill" aria-hidden="true"></div>
+
+            <!-- Sesi 01: Malam Akkorontigi -->
+            <div class="timeline-item reveal-right">
+              <div class="timeline-node">01</div>
+              <article class="event-card">
+                <div class="event-card-top">
+                  <h3 class="event-name">Malam Akkorontigi</h3>
+                  <span class="event-time-pill">19.30 WITA</span>
+                </div>
+                <p class="event-date">Sabtu, 19 Desember 2026</p>
+                <p class="event-venue">Kediaman Mempelai Wanita · Jl. Sultan Alauddin No. 88, Kota Makassar</p>
+                <div class="event-card-foot">
+                  <span class="event-note-text">Baju Bodo / Jas Tutup</span>
+                  <a href="https://maps.google.com/?q=Jl.+Sultan+Alauddin+Makassar" target="_blank"
+                    rel="noopener noreferrer" class="btn-terracotta">
+                    <svg class="sf-icon sf-icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+                      <path
+                        d="M12 21C12 21 18.5 14.6 18.5 9.5C18.5 5.9 15.6 3 12 3C8.4 3 5.5 5.9 5.5 9.5C5.5 14.6 12 21 12 21Z M12 12C13.4 12 14.5 10.9 14.5 9.5C14.5 8.1 13.4 7 12 7C10.6 7 9.5 8.1 9.5 9.5C9.5 10.9 10.6 12 12 12Z" />
+                    </svg>
+                    <span>Peta Lokasi</span>
+                  </a>
+                </div>
+              </article>
+            </div>
+
+            <!-- Sesi 02: Akad Nikah Suci -->
+            <div class="timeline-item reveal-right">
+              <div class="timeline-node">02</div>
+              <article class="event-card is-champagne">
+                <div class="event-card-top">
+                  <h3 class="event-name">Akad Nikah Suci</h3>
+                  <span class="event-time-pill">09.00 WITA</span>
+                </div>
+                <p class="event-date">Minggu, 20 Desember 2026</p>
+                <p class="event-venue">Masjid Kubah 99 Asmaul Husna · Kawasan CPI Losari, Kota Makassar</p>
+                <div class="event-card-foot">
+                  <div class="event-foot-2btn">
+                    <button type="button" class="btn-silk" id="liveStreamBtn">
+                      <svg class="sf-icon sf-icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+                        <path
+                          d="M3 8C3 6.9 3.9 6 5 6H13C14.1 6 15 6.9 15 8V16C15 17.1 14.1 18 13 18H5C3.9 18 3 17.1 3 16V8Z M15 10.5L21 7.5V16.5L15 13.5" />
+                      </svg>
+                      <span>Live Stream</span>
+                    </button>
+                    <a href="https://maps.google.com/?q=Masjid+99+Kubah+Makassar" target="_blank"
+                      rel="noopener noreferrer" class="btn-gold">
+                      <svg class="sf-icon sf-icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+                        <path
+                          d="M12 21C12 21 18.5 14.6 18.5 9.5C18.5 5.9 15.6 3 12 3C8.4 3 5.5 5.9 5.5 9.5C5.5 14.6 12 21 12 21Z M12 12C13.4 12 14.5 10.9 14.5 9.5C14.5 8.1 13.4 7 12 7C10.6 7 9.5 8.1 9.5 9.5C9.5 10.9 10.6 12 12 12Z" />
+                      </svg>
+                      <span>Peta Lokasi</span>
+                    </a>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <!-- Sesi 03: Resepsi (Appabattu) -->
+            <div class="timeline-item reveal-right">
+              <div class="timeline-node">03</div>
+              <article class="event-card">
+                <div class="event-card-top">
+                  <h3 class="event-name">Resepsi (Appabattu)</h3>
+                  <span class="event-time-pill">11.00 WITA</span>
+                </div>
+                <p class="event-date">Minggu, 20 Desember 2026</p>
+                <p class="event-venue">UpperHills Convention Hall · Jl. Metro Tanjung Bunga, Kota Makassar</p>
+                <div class="event-card-foot">
+                  <span class="event-note-text">Tari Pakarena &amp; Bosara</span>
+                  <a href="https://maps.google.com/?q=UpperHills+Convention+Hall+Makassar" target="_blank"
+                    rel="noopener noreferrer" class="btn-terracotta">
+                    <svg class="sf-icon sf-icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+                      <path
+                        d="M12 21C12 21 18.5 14.6 18.5 9.5C18.5 5.9 15.6 3 12 3C8.4 3 5.5 5.9 5.5 9.5C5.5 14.6 12 21 12 21Z M12 12C13.4 12 14.5 10.9 14.5 9.5C14.5 8.1 13.4 7 12 7C10.6 7 9.5 8.1 9.5 9.5C9.5 10.9 10.6 12 12 12Z" />
+                    </svg>
+                    <span>Peta Lokasi</span>
+                  </a>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 04: GALERI KOLASE ASIMETRIS & LONTARA CINTA -->
+      <section class="inv-section bg-silk-ivory" id="galeri">
+        <div class="sec-inner">
+          <div class="gallery-head-row reveal-up">
+            <div>
+              <div class="eyebrow-open">03 · Potret Kenangan</div>
+              <h2 class="gallery-title">Galeri Momen</h2>
+            </div>
+            <button type="button" class="btn-terracotta" id="openSlideshowBtn">
+              <svg class="sf-icon sf-icon-sm sf-icon-fill" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M7 5L19 12L7 19Z" />
+              </svg>
+              <span>Slideshow</span>
+            </button>
+          </div>
+
+          <div class="gallery-collage">
+            <div class="gal-tall-card reveal-left" data-gallery-idx="0">
+              <img src="assets/makassar-couple.jpg" alt="Potret Mempelai Baju Bodo Tokko" />
+            </div>
+            <div class="gal-right-stack reveal-right">
+              <div class="gal-soft-tile" data-gallery-idx="1">
+                <img src="assets/balla-lompoa.png" alt="Ilustrasi Istana Balla Lompoa Gowa" />
+              </div>
+              <div class="gal-soft-tile is-champagne" data-gallery-idx="2">
+                <img src="assets/bosara-pakarena.png" alt="Bosara Emas dan Kipas Pakarena" />
+              </div>
+            </div>
+          </div>
+
+          <div class="panorama-ribbon reveal-up">
+            <div class="panorama-eyebrow">Istana Balla Lompoa · Gowa Makassar</div>
+            <p class="panorama-quote">"20 Desember 2026 — Awal Perjalanan Abadi Kami"</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 05: PASSOLO' DIGITAL (ALTERNATING BUTTONS) & KADO FISIK -->
+      <section class="inv-section bg-champagne-arch" id="amplop">
+        <div class="sec-inner">
+          <div class="gift-head-row reveal-up">
+            <img src="assets/bosara-pakarena.png" alt="Bosara Passolo" class="gift-bosara-crest" id="giftBosaraCrest" />
+            <div>
+              <div class="eyebrow-open">04 · Passolo' &amp; Tanda Kasih</div>
+              <h2 class="gift-title">Amplop Digital</h2>
+              <p class="gift-sub">Doa restu Anda adalah kehormatan terbesar. Tanda kasih dapat dikirimkan melalui:</p>
+            </div>
+          </div>
+
+          <!-- Bank Card 1: Right-Docked Gold Copy Button -->
+          <article class="bank-card reveal-left">
+            <div class="bank-top">
+              <div class="emv-chip" aria-hidden="true"></div>
+              <span class="bank-name-open">BANK MANDIRI · PASSOLO'</span>
+            </div>
+            <div class="bank-number">1520 0988 7721 4</div>
+            <div class="bank-bottom">
+              <div>
+                <div class="bank-holder-label">Atas Nama Mempelai Pria</div>
+                <div class="bank-holder-name">dr. Andi Reza Pahlevi Karaeng Tinggi</div>
+              </div>
+              <button type="button" class="btn-gold copy-rek-btn" data-copy="1520098877214"
+                data-copy-label="Nomor rekening Mandiri tersalin">
+                <svg class="sf-icon sf-icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M9 8C9 6.9 9.9 6 11 6H18C19.1 6 20 6.9 20 8V17C20 18.1 19.1 19 18 19H11C9.9 19 9 18.1 9 17V8Z M6 16H5C3.9 16 3 15.1 3 14V5C3 3.9 3.9 3 5 3H12C13.1 3 14 3.9 14 5" />
+                </svg>
+                <span>Salin Rek</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Bank Card 2: Left-Docked Terracotta Copy Button -->
+          <article class="bank-card is-silk reveal-right">
+            <div class="bank-top">
+              <span class="bank-name-open">BANK SULSELBAR · MAKASSAR</span>
+              <div class="emv-chip" aria-hidden="true"></div>
+            </div>
+            <div class="bank-number">0130 2026 8891 0</div>
+            <div class="bank-bottom">
+              <button type="button" class="btn-terracotta copy-rek-btn" data-copy="0130202688910"
+                data-copy-label="Nomor rekening Bank Sulselbar tersalin">
+                <svg class="sf-icon sf-icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M9 8C9 6.9 9.9 6 11 6H18C19.1 6 20 6.9 20 8V17C20 18.1 19.1 19 18 19H11C9.9 19 9 18.1 9 17V8Z M6 16H5C3.9 16 3 15.1 3 14V5C3 3.9 3.9 3 5 3H12C13.1 3 14 3.9 14 5" />
+                </svg>
+                <span>Salin Rek</span>
+              </button>
+              <div>
+                <div class="bank-holder-label">Atas Nama Mempelai Wanita</div>
+                <div class="bank-holder-name">Siti Nadia Maharani Daeng Kebo</div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Physical Gift / Erang-Erang Card -->
+          <article class="physical-gift-card reveal-up">
+            <div class="physical-eyebrow-row">
+              <svg class="sf-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M4 10H20V19C20 20.1 19.1 21 18 21H6C4.9 21 4 20.1 4 19V10Z M3 7H21V10H3V7Z M12 7V21 M12 7C12 4.5 9.5 3 8 4.5C6.5 6 8.5 7 12 7Z M12 7C12 4.5 14.5 3 16 4.5C17.5 6 15.5 7 12 7Z" />
+              </svg>
+              <span>Kirim Kado Fisik / Erang-Erang</span>
+            </div>
+            <h3 class="physical-title">Kediaman Karaeng Reza &amp; Daeng Nadia</h3>
+            <p class="physical-addr">Jl. Sultan Alauddin No. 88, Kec. Tamalate, Kota Makassar, Sulawesi Selatan 90221
+            </p>
+
+            <div class="physical-actions">
+              <button type="button" class="btn-silk"
+                data-copy="Jl. Sultan Alauddin No. 88, Kec. Tamalate, Kota Makassar, Sulawesi Selatan 90221"
+                data-copy-label="Alamat kado tersalin">
+                <svg class="sf-icon sf-icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M9 8C9 6.9 9.9 6 11 6H18C19.1 6 20 6.9 20 8V17C20 18.1 19.1 19 18 19H11C9.9 19 9 18.1 9 17V8Z M6 16H5C3.9 16 3 15.1 3 14V5C3 3.9 3.9 3 5 3H12C13.1 3 14 3.9 14 5" />
+                </svg>
+                <span>Salin Alamat</span>
+              </button>
+              <a href="https://wa.me/6281234567890?text=Assalamu'alaikum%2C%20saya%20ingin%20konfirmasi%20pengiriman%20tanda%20kasih%20untuk%20Karaeng%20Reza%20%26%20Daeng%20Nadia."
+                target="_blank" rel="noopener noreferrer" class="btn-terracotta">
+                <svg class="sf-icon sf-icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M4 6C4 4.9 4.9 4 6 4H18C19.1 4 20 4.9 20 6V15C20 16.1 19.1 17 18 17H9L4 21V6Z" />
+                </svg>
+                <span>Konfirmasi WA</span>
+              </a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- SECTION 06: INVERTED FINALE TOP + GUESTBOOK BOTTOM -->
+      <section class="inv-section bg-silk-ivory" id="ucapan">
+        <div class="sec-inner">
+          <div class="finale-palace-wrap reveal-up">
+            <img src="assets/balla-lompoa.png" alt="Istana Balla Lompoa Penutup" class="finale-palace-img"
+              id="finalePalaceImg" />
+          </div>
+
+          <div class="finale-ribbon reveal-up">
+            <div class="finale-sub">Salama' Ki Tapada Salama' · Tarima Kasih Lompo</div>
+            <h2 class="finale-names">Karaeng Reza &amp; Daeng Nadia</h2>
+            <p class="finale-salam">Wassalamu'alaikum Warahmatullahi Wabarakatuh</p>
+          </div>
+
+          <div class="guestbook-sheet reveal-up">
+            <div class="guestbook-head">
+              <h3 class="guestbook-title">Doa Restu &amp; Buku Tamu</h3>
+              <span class="wish-count-pill" id="wishCountPill">3 DOA</span>
+            </div>
+
+            <form id="wishForm">
+              <input type="text" id="wishName" class="silk-input"
+                placeholder="Nama Lengkap / Gelar Adat (Karaeng / Daeng)..." required />
+              <textarea id="wishMessage" class="silk-textarea" placeholder="Tuliskan doa restu untuk kedua mempelai..."
+                required></textarea>
+
+              <div class="attendance-toggle-row" role="group" aria-label="Konfirmasi Kehadiran">
+                <button type="button" class="att-btn active" data-att="Hadir">
+                  <svg class="sf-icon sf-icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M5 13L9.5 17.5L19 7" />
+                  </svg>
+                  <span>InsyaAllah Hadir</span>
+                </button>
+                <button type="button" class="att-btn" data-att="Doa dari Jauh">
+                  <svg class="sf-icon sf-icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M6 6L18 18 M18 6L6 18" />
+                  </svg>
+                  <span>Doa dari Jauh</span>
+                </button>
+              </div>
+
+              <div class="guestbook-actions">
+                <button type="button" class="btn-gold" id="waRsvpBtn">
+                  <svg class="sf-icon sf-icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M4 6C4 4.9 4.9 4 6 4H18C19.1 4 20 4.9 20 6V15C20 16.1 19.1 17 18 17H9L4 21V6Z" />
+                  </svg>
+                  <span>RSVP via WA</span>
+                </button>
+                <button type="submit" class="btn-terracotta">
+                  <svg class="sf-icon sf-icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M21 3L10 14 M21 3L14 21L10 14L3 10L21 3Z" />
+                  </svg>
+                  <span>Kirim Doa Restu</span>
+                </button>
+              </div>
+            </form>
+
+            <div class="wish-list" id="wishList"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- FLOATING AUTO-SCROLL & AUDIO FABS (REVEALED AFTER OPENING COVER) -->
+  <button type="button" class="autoscroll-fab" id="autoScrollBtn" title="Jeda / Mulai Auto Scroll"
+    aria-label="Auto Scroll"></button>
+  <button type="button" class="dock-fab" id="dockAudioFab" title="Putar / Hentikan Musik"
+    aria-label="Putar atau Hentikan Backsound">
+    <svg class="sf-icon sf-icon-lg" id="dockAudioIcon" viewBox="0 0 24 24" aria-hidden="true">
+      <path
+        d="M9 17V5L20 3V15 M6 17C6 15.3 7.3 14 9 14C10.7 14 12 15.3 12 17C12 18.7 10.7 20 9 20C7.3 20 6 18.7 6 17Z M17 15C17 13.3 18.3 12 20 12C21.7 12 23 13.3 23 15C23 16.7 21.7 18 20 18C18.3 18 17 16.7 17 15Z" />
+    </svg>
+  </button>
+
+  <!-- FLOATING BOTTOM NAVBAR PILL (RESPONSIVE, ZERO OFFSIDE) -->
+  <nav class="split-bottom-dock" id="splitBottomDock" aria-label="Navigasi Undangan">
+    <div class="dock-nav-pill">
+      <a href="#beranda" class="dock-link active">Beranda</a>
+      <a href="#mempelai" class="dock-link">Mempelai</a>
+      <a href="#story" class="dock-link">Kisah</a>
+      <a href="#acara" class="dock-link">Acara</a>
+      <a href="#galeri" class="dock-link">Galeri</a>
+      <a href="#amplop" class="dock-link">Amplop</a>
+    </div>
+  </nav>
+
+  <!-- APPLE-STYLE GALLERY LIGHTBOX -->
+  <div class="lightbox-modal" id="lightboxModal" hidden role="dialog" aria-modal="true"
+    aria-label="Galeri Foto Mempelai">
+    <div class="lightbox-stage">
+      <img id="lightboxImg" src="assets/makassar-couple.jpg" alt="" />
+      <div class="lightbox-caption" id="lightboxCaption">Potret Mempelai Adat Makassar</div>
+      <div class="lightbox-controls">
+        <button type="button" class="btn-tonal" id="lbPrevBtn" aria-label="Foto Sebelumnya">
+          <svg class="sf-icon" viewBox="0 0 24 24">
+            <path d="M15 6L9 12L15 18" />
+          </svg>
+          <span>Sebelumnya</span>
+        </button>
+        <button type="button" class="btn-terracotta" id="lbCloseBtn" aria-label="Tutup Galeri">
+          <svg class="sf-icon" viewBox="0 0 24 24">
+            <path d="M6 6L18 18 M18 6L6 18" />
+          </svg>
+          <span>Tutup</span>
+        </button>
+        <button type="button" class="btn-tonal" id="lbNextBtn" aria-label="Foto Berikutnya">
+          <span>Berikutnya</span>
+          <svg class="sf-icon" viewBox="0 0 24 24">
+            <path d="M9 6L15 12L9 18" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      /* 1. Personalized Guest Name (?to=Nama+Tamu) */
+      const params = new URLSearchParams(window.location.search);
+      const guestName = params.get("to");
+      if (guestName) {
+        const guestEl = document.getElementById("guestNameDisplay");
+        if (guestEl) guestEl.textContent = guestName;
+        const nameInput = document.getElementById("wishName");
+        if (nameInput && !nameInput.value) nameInput.value = guestName;
+      }
+
+      /* 2. Toast Utility */
+      const toastEl = document.getElementById("toastPill");
+      let toastTimer = null;
+      function showToast(msg) {
+        if (!toastEl) return;
+        toastEl.textContent = msg;
+        toastEl.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2400);
+      }
+
+      /* 3. Audio Controller (?music= from CMS or default music.mp3 + WebAudio Kecapi Fallback) */
+      const audioEl = document.getElementById("bgMusicPlayer");
+      const musicUrl = params.get("music") || "music.mp3";
+      audioEl.src = musicUrl;
+
+      let isPlaying = false;
+      let synthInterval = null;
+      let audioCtx = null;
+
+      function startFallbackKecapi() {
+        try {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return;
+          if (!audioCtx) audioCtx = new Ctx();
+          if (audioCtx.state === "suspended") audioCtx.resume();
+          const notes = [293.66, 329.63, 392.0, 440.0, 523.25, 587.33, 440.0, 392.0];
+          let step = 0;
+          clearInterval(synthInterval);
+          synthInterval = setInterval(() => {
+            if (!isPlaying || !audioCtx) return;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = "triangle";
+            osc.frequency.value = notes[step % notes.length];
+            gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.055, audioCtx.currentTime + 0.08);
+            gain.gain.exponentialRampToValueAtTime(0.0008, audioCtx.currentTime + 1.35);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start();
+            osc.stop(audioCtx.currentTime + 1.4);
+            step++;
+          }, 1150);
+        } catch (e) { }
+      }
+
+      function stopFallbackKecapi() {
+        clearInterval(synthInterval);
+        synthInterval = null;
+      }
+
+      function syncAudioUI() {
+        const coverText = document.getElementById("coverAudioText");
+        const deskText = document.getElementById("desktopAudioLabel");
+        const dockFab = document.getElementById("dockAudioFab");
+        const dockIcon = document.getElementById("dockAudioIcon");
+        if (coverText) coverText.textContent = isPlaying ? "Pakarena On" : "Pakarena Off";
+        if (deskText) deskText.textContent = isPlaying ? "Hentikan Musik" : "Putar Musik Pakarena";
+        if (dockFab) dockFab.classList.toggle("is-playing", isPlaying);
+        if (dockIcon) {
+          dockIcon.innerHTML = isPlaying
+            ? '<path d="M9 17V5L20 3V15 M6 17C6 15.3 7.3 14 9 14C10.7 14 12 15.3 12 17C12 18.7 10.7 20 9 20C7.3 20 6 18.7 6 17Z M17 15C17 13.3 18.3 12 20 12C21.7 12 23 13.3 23 15C23 16.7 21.7 18 20 18C18.3 18 17 16.7 17 15Z" />'
+            : '<path d="M11 5L6 9H2V15H6L11 19V5Z M22 9L16 15 M16 9L22 15" />';
+        }
+      }
+
+      function playMusic() {
+        isPlaying = true;
+        syncAudioUI();
+        const p = audioEl.play();
+        if (p && typeof p.catch === "function") {
+          p.catch(() => startFallbackKecapi());
+        }
+      }
+
+      function pauseMusic() {
+        isPlaying = false;
+        audioEl.pause();
+        stopFallbackKecapi();
+        syncAudioUI();
+      }
+
+      function toggleMusic() {
+        if (isPlaying) pauseMusic();
+        else playMusic();
+      }
+
+      document.getElementById("coverAudioToggle")?.addEventListener("click", toggleMusic);
+      document.getElementById("desktopAudioBtn")?.addEventListener("click", toggleMusic);
+      document.getElementById("dockAudioFab")?.addEventListener("click", toggleMusic);
+
+      /* 4. Open Gerbang Kembar Balla Lompoa (Split Vertical Curtain Reveal + Auto-Scroll) */
+      const coverGate = document.getElementById("coverGate");
+      const openGateBtn = document.getElementById("openGateBtn");
+      const bottomDock = document.getElementById("splitBottomDock");
+      const autoScrollBtn = document.getElementById("autoScrollBtn");
+
+      let autoScrollActive = false;
+      let autoScrollRaf = null;
+      let autoScrollLastTs = 0;
+      let autoScrollPos = 0;
+      let autoScrollTimer = null;
+      const AUTO_SCROLL_SPEED = 46;
+
+      function syncAutoScrollBtn() {
+        if (!autoScrollBtn) return;
+        autoScrollBtn.classList.toggle("is-scrolling", autoScrollActive);
+        autoScrollBtn.setAttribute("aria-label", autoScrollActive ? "Jeda Auto Scroll" : "Mulai Auto Scroll");
+        autoScrollBtn.setAttribute("title", autoScrollActive ? "Jeda Auto Scroll" : "Mulai Auto Scroll");
+        autoScrollBtn.innerHTML = autoScrollActive
+          ? '<svg class="sf-icon sf-icon-lg" viewBox="0 0 24 24"><line x1="9" y1="6" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="18"/></svg>'
+          : '<svg class="sf-icon sf-icon-lg" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="M7 14l5 5 5-5"/></svg>';
+      }
+
+      function stopAutoScroll() {
+        clearTimeout(autoScrollTimer);
+        autoScrollTimer = null;
+        autoScrollActive = false;
+        if (autoScrollRaf) {
+          cancelAnimationFrame(autoScrollRaf);
+          autoScrollRaf = null;
+        }
+        syncAutoScrollBtn();
+      }
+
+      function stepAutoScroll(ts) {
+        if (!autoScrollActive) return;
+        if (!autoScrollLastTs) autoScrollLastTs = ts;
+        const dt = Math.min(0.05, (ts - autoScrollLastTs) / 1000);
+        autoScrollLastTs = ts;
+        const maxY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+        if (autoScrollPos >= maxY - 1) {
+          stopAutoScroll();
+          return;
+        }
+        autoScrollPos = Math.min(maxY, autoScrollPos + AUTO_SCROLL_SPEED * dt);
+        window.scrollTo({ top: autoScrollPos, behavior: "instant" });
+        autoScrollRaf = requestAnimationFrame(stepAutoScroll);
+      }
+
+      function startAutoScroll() {
+        if (autoScrollActive) return;
+        const maxY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+        if (window.scrollY >= maxY - 4) {
+          window.scrollTo({ top: 0, behavior: "instant" });
+          autoScrollPos = 0;
+        } else {
+          autoScrollPos = window.scrollY;
+        }
+        autoScrollActive = true;
+        autoScrollLastTs = 0;
+        syncAutoScrollBtn();
+        autoScrollRaf = requestAnimationFrame(stepAutoScroll);
+      }
+
+      syncAutoScrollBtn();
+      autoScrollBtn?.addEventListener("click", (e) => {
+        e.stopPropagation();
+        if (autoScrollActive) stopAutoScroll();
+        else startAutoScroll();
+      });
+      ["wheel", "touchstart", "keydown"].forEach((evt) => {
+        window.addEventListener(evt, () => {
+          if (autoScrollActive || autoScrollTimer) stopAutoScroll();
+        }, { passive: true });
+      });
+      document.addEventListener("focusin", (e) => {
+        if (autoScrollActive && /^(INPUT|TEXTAREA|SELECT)$/i.test(e.target?.tagName || "")) stopAutoScroll();
+      });
+      document.querySelectorAll('a[href^="#"], #scrollTopFab').forEach((el) => {
+        el.addEventListener("click", () => stopAutoScroll());
+      });
+
+      openGateBtn?.addEventListener("click", () => {
+        coverGate.classList.add("is-opening");
+        document.body.classList.remove("locked");
+        playMusic();
+        setTimeout(() => {
+          coverGate.classList.add("is-opened");
+          bottomDock?.classList.add("is-visible");
+          document.getElementById("dockAudioFab")?.classList.add("is-visible");
+          autoScrollBtn?.classList.add("is-visible");
+          autoScrollTimer = setTimeout(() => {
+            autoScrollTimer = null;
+            startAutoScroll();
+          }, 500);
+        }, 900);
+      });
+
+      /* 5. Live Countdown Timer to 20 Dec 2026 09:00 WITA (UTC+8) */
+      const targetDate = new Date("2026-12-20T09:00:00+08:00").getTime();
+      function updateCountdown() {
+        const now = Date.now();
+        const diff = Math.max(0, targetDate - now);
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const mins = Math.floor((diff / (1000 * 60)) % 60);
+        const secs = Math.floor((diff / 1000) % 60);
+        document.getElementById("cdDays").textContent = String(days).padStart(2, "0");
+        document.getElementById("cdHours").textContent = String(hours).padStart(2, "0");
+        document.getElementById("cdMins").textContent = String(mins).padStart(2, "0");
+        document.getElementById("cdSecs").textContent = String(secs).padStart(2, "0");
+      }
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+
+      /* 6. Save Calendar (.ics download) */
+      document.querySelectorAll("[data-save-calendar]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const ics = [
+            "BEGIN:VCALENDAR",
+            "VERSION:2.0",
+            "BEGIN:VEVENT",
+            "DTSTART:20261220T010000Z",
+            "DTEND:20261220T070000Z",
+            "SUMMARY:The Royal Makassar Wedding — Karaeng Reza & Daeng Nadia",
+            "LOCATION:Masjid Kubah 99 Asmaul Husna & UpperHills Convention Hall, Kota Makassar",
+            "DESCRIPTION:Tabe' Kipammopporang Mama'. Akad Nikah & Resepsi Appabattu Karaeng Reza & Daeng Nadia.",
+            "END:VEVENT",
+            "END:VCALENDAR"
+          ].join("\r\n");
+          const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = "Pernikahan-Karaeng-Reza-Daeng-Nadia.ics";
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+          showToast("Jadwal acara berhasil disimpan ke kalender");
+        });
+      });
+
+      /* 7. Scroll-Driven Signature Motion: Kipas Pakarena Radial Unfurl + Vertical Spine Progress */
+      const kipasStage = document.getElementById("kipasRadialStage");
+      const giftCrest = document.getElementById("giftBosaraCrest");
+      const finalePalace = document.getElementById("finalePalaceImg");
+      const timelineContainer = document.getElementById("timelineContainer");
+      const spineFill = document.getElementById("timelineSpineFill");
+
+      let scrollTicking = false;
+      function updateScrollEffects() {
+        const vh = window.innerHeight || 800;
+
+        if (kipasStage) {
+          const r = kipasStage.getBoundingClientRect();
+          const p = Math.max(0, Math.min(1, (vh - r.top) / (vh * 0.85)));
+          const deg = -26 + p * 26;
+          const sc = 0.82 + p * 0.22;
+          kipasStage.style.transform = `rotate(${deg.toFixed(2)}deg) scale(${sc.toFixed(3)})`;
+        }
+
+        if (giftCrest) {
+          const r = giftCrest.getBoundingClientRect();
+          const p = Math.max(0, Math.min(1, (vh - r.top) / (vh * 0.9)));
+          const deg = 18 - p * 18;
+          const sc = 0.86 + p * 0.16;
+          giftCrest.style.transform = `rotate(${deg.toFixed(2)}deg) scale(${sc.toFixed(3)})`;
+        }
+
+        if (finalePalace) {
+          const r = finalePalace.getBoundingClientRect();
+          const p = Math.max(0, Math.min(1, (vh - r.top) / (vh * 0.85)));
+          const ty = 28 - p * 28;
+          const sc = 0.9 + p * 0.11;
+          finalePalace.style.transform = `translateY(${ty.toFixed(1)}px) scale(${sc.toFixed(3)})`;
+        }
+
+        if (timelineContainer && spineFill) {
+          const r = timelineContainer.getBoundingClientRect();
+          const progress = Math.max(0, Math.min(1, (vh * 0.68 - r.top) / (r.height || 1)));
+          spineFill.style.height = `${(progress * 100).toFixed(1)}%`;
+        }
+
+        scrollTicking = false;
+      }
+
+      window.addEventListener("scroll", () => {
+        if (!scrollTicking) {
+          scrollTicking = true;
+          requestAnimationFrame(updateScrollEffects);
+        }
+      }, { passive: true });
+      updateScrollEffects();
+
+      /* 8. Intersection Observer for Zig-Zag Editorial Reveals & Active Dock Nav */
+      const io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            entry.target.classList.toggle("is-visible", entry.isIntersecting);
+          });
+        },
+        { threshold: 0.08 }
+      );
+      document.querySelectorAll(".reveal-up, .reveal-left, .reveal-right").forEach((el) => io.observe(el));
+
+      const sections = ["beranda", "mempelai", "story", "acara", "galeri", "amplop"];
+      const navIo = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            const id = entry.target.id;
+            document.querySelectorAll(".dock-link").forEach((a) => {
+              a.classList.toggle("active", a.getAttribute("href") === `#${id}`);
+            });
+          });
+        },
+        { rootMargin: "-35% 0px -55% 0px" }
+      );
+      sections.forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) navIo.observe(el);
+      });
+
+      document.getElementById("scrollTopFab")?.addEventListener("click", () => {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      /* 9. Copy Bank / Address Buttons */
+      document.querySelectorAll("[data-copy]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const val = btn.getAttribute("data-copy");
+          const msg = btn.getAttribute("data-copy-label") || "Berhasil disalin";
+          if (navigator.clipboard) {
+            navigator.clipboard.writeText(val).catch(() => { });
+          }
+          showToast(msg);
+        });
+      });
+
+      document.getElementById("liveStreamBtn")?.addEventListener("click", () => {
+        showToast("Tautan Live Streaming akan aktif 30 menit sebelum Akad Nikah");
+      });
+
+      /* 10. Apple-Style Gallery Lightbox & Slideshow */
+      const galleryItems = [
+        { src: "assets/makassar-couple.jpg", caption: "Potret Mempelai — Baju Bodo Tokko & Jas Tutup Makassar" },
+        { src: "assets/balla-lompoa.png", caption: "Istana Balla Lompoa — Kerajaan Gowa, Sulawesi Selatan" },
+        { src: "assets/bosara-pakarena.png", caption: "Bosara Emas & Kipas Pakarena — Simbol Kemuliaan Tamu" }
+      ];
+      let lbIdx = 0;
+      const lbModal = document.getElementById("lightboxModal");
+      const lbImg = document.getElementById("lightboxImg");
+      const lbCaption = document.getElementById("lightboxCaption");
+
+      function openLightbox(idx) {
+        lbIdx = (idx + galleryItems.length) % galleryItems.length;
+        lbImg.src = galleryItems[lbIdx].src;
+        lbCaption.textContent = galleryItems[lbIdx].caption;
+        lbModal.hidden = false;
+      }
+
+      document.querySelectorAll("[data-gallery-idx]").forEach((el) => {
+        el.addEventListener("click", () => openLightbox(Number(el.getAttribute("data-gallery-idx"))));
+      });
+      document.getElementById("openSlideshowBtn")?.addEventListener("click", () => openLightbox(0));
+      document.getElementById("lbPrevBtn")?.addEventListener("click", () => openLightbox(lbIdx - 1));
+      document.getElementById("lbNextBtn")?.addEventListener("click", () => openLightbox(lbIdx + 1));
+      document.getElementById("lbCloseBtn")?.addEventListener("click", () => { lbModal.hidden = true; });
+      lbModal?.addEventListener("click", (e) => {
+        if (e.target === lbModal) lbModal.hidden = true;
+      });
+
+      /* 11. Interactive Guestbook & RSVP (localStorage Persistence + WA RSVP) */
+      const WISH_KEY = "UNDANGANTA_MAKASSAR_WISHES_V1";
+      const defaultWishes = [
+        {
+          name: "H. Andi Mallombassang Karaeng Sila",
+          status: "Hadir",
+          message: "Salama' ki tapada salama'. Semoga Karaeng Reza & Daeng Nadia menjadi keluarga sakinah, mawaddah, warahmah."
+        },
+        {
+          name: "dr. Rahmatullah Daeng Naba & Keluarga",
+          status: "Hadir",
+          message: "Barakallahu lakuma wa baraka 'alaikuma. InsyaAllah kami sekeluarga hadir di UpperHills Makassar."
+        },
+        {
+          name: "Hj. Nurul Qalbi Karaeng Baji",
+          status: "Doa dari Jauh",
+          message: "Semoga keberkahan dan kemuliaan selalu menyertai rumah tangga baru kalian berdua."
+        }
+      ];
+
+      let selectedAtt = "Hadir";
+      document.querySelectorAll(".att-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".att-btn").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          selectedAtt = btn.getAttribute("data-att") || "Hadir";
+        });
+      });
+
+      function loadWishes() {
+        try {
+          const saved = localStorage.getItem(WISH_KEY);
+          if (saved) return JSON.parse(saved);
+        } catch (e) { }
+        return defaultWishes;
+      }
+
+      function renderWishes() {
+        const list = loadWishes();
+        const container = document.getElementById("wishList");
+        const pill = document.getElementById("wishCountPill");
+        if (pill) pill.textContent = `${list.length} DOA`;
+        if (!container) return;
+        container.innerHTML = list
+          .map(
+            (w) => `
+          <article class="wish-item">
+            <div class="wish-author-row">
+              <strong class="wish-author">${escapeHtml(w.name)}</strong>
+              <span class="wish-status">${escapeHtml(w.status)}</span>
+            </div>
+            <p class="wish-body">"${escapeHtml(w.message)}"</p>
+          </article>`
+          )
+          .join("");
+      }
+
+      function escapeHtml(s) {
+        return String(s || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      document.getElementById("wishForm")?.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const nameEl = document.getElementById("wishName");
+        const msgEl = document.getElementById("wishMessage");
+        const name = nameEl.value.trim();
+        const message = msgEl.value.trim();
+        if (!name || !message) return;
+        const list = loadWishes();
+        list.unshift({ name, status: selectedAtt, message });
+        try {
+          localStorage.setItem(WISH_KEY, JSON.stringify(list));
+        } catch (err) { }
+        msgEl.value = "";
+        renderWishes();
+        showToast("Tarima kasih lompo, doa restu Anda tersimpan");
+      });
+
+      document.getElementById("waRsvpBtn")?.addEventListener("click", () => {
+        const name = (document.getElementById("wishName")?.value || "Tamu Undangan").trim();
+        const msg = `Assalamu'alaikum, saya ${name} ingin konfirmasi kehadiran (${selectedAtt}) pada pernikahan Karaeng Reza & Daeng Nadia.`;
+        window.open(`https://wa.me/6281234567890?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+      });
+
+      renderWishes();
+
+      /* 12. Rising Golden Bulaeng Dust Ambient Canvas */
+      const canvas = document.getElementById("bulaengDustCanvas");
+      if (canvas) {
+        const ctx = canvas.getContext("2d");
+        let w = (canvas.width = window.innerWidth);
+        let h = (canvas.height = window.innerHeight);
+        window.addEventListener("resize", () => {
+          w = canvas.width = window.innerWidth;
+          h = canvas.height = window.innerHeight;
+        });
+        const motes = Array.from({ length: 26 }, () => ({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          r: 1.1 + Math.random() * 2.2,
+          vy: -(0.22 + Math.random() * 0.42),
+          vx: (Math.random() - 0.5) * 0.25,
+          a: 0.18 + Math.random() * 0.34,
+          phase: Math.random() * Math.PI * 2
+        }));
+        function drawDust() {
+          ctx.clearRect(0, 0, w, h);
+          motes.forEach((m) => {
+            m.y += m.vy;
+            m.phase += 0.015;
+            m.x += m.vx + Math.sin(m.phase) * 0.18;
+            if (m.y < -12) {
+              m.y = h + 12;
+              m.x = Math.random() * w;
+            }
+            ctx.beginPath();
+            ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(200, 141, 46, ${m.a.toFixed(2)})`;
+            ctx.fill();
+          });
+          requestAnimationFrame(drawDust);
+        }
+        drawDust();
+      }
+
+      /* 12. Ensure Staggered Reveal on Story & Gallery Tiles */
+      document.querySelectorAll(".lontara-story-card, .timeline-item").forEach((el, idx) => {
+        el.style.transitionDelay = `${(idx % 4) * 75}ms`;
+      });
+      /* 12. Creative Multi-Directional Reversible Choreography (Scroll Down & Up!) */
+      function assignMkAnim(selector, pattern, staggerStep) {
+        const list = Array.isArray(pattern) ? pattern : [pattern];
+        document.querySelectorAll(selector).forEach((el, i) => {
+          el.classList.remove("reveal-up", "reveal-left", "reveal-right");
+          el.setAttribute("data-anim", list[i % list.length]);
+          if (staggerStep) {
+            const d = `${(i % 4) * staggerStep}ms`;
+            el.dataset.stagger = d;
+            el.style.transitionDelay = d;
+          }
+        });
+      }
+      assignMkAnim(".hero-top-header, .greeting-banner, .story-section-head, .gallery-head-row", "top", 0);
+      assignMkAnim(".hero-photo-wrap", "left", 40);
+      assignMkAnim(".countdown-tower .cd-box", ["right", "left", "right", "bottom"], 80);
+      assignMkAnim(".hero-quote-sheet", "bottom", 60);
+      assignMkAnim("#mempelai .couple-split-card", ["left", "right"], 90);
+      assignMkAnim(".editorial-divider", "bloom", 0);
+      assignMkAnim("#story .lontara-story-card", ["right", "left", "diag-br", "bloom"], 80);
+      assignMkAnim(".events-asymmetric-head > div:first-child", "left", 0);
+      assignMkAnim(".events-bosara-stage, .gift-bosara-crest", "bloom", 60);
+      assignMkAnim("#acara .timeline-item", ["right", "left", "diag-br"], 90);
+      assignMkAnim(".gal-tall-card", "left", 0);
+      assignMkAnim(".gal-soft-tile", ["top", "right"], 100);
+      assignMkAnim(".panorama-ribbon", "bottom", 60);
+      assignMkAnim("#amplop .bank-card", ["left", "right"], 100);
+      assignMkAnim("#ucapan .rsvp-card", "bottom", 60);
+
+      const mkChoreo = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.style.transitionDelay = entry.target.dataset.stagger || "0ms";
+              entry.target.classList.add("anim-in", "is-visible");
+            } else {
+              entry.target.style.transitionDelay = "0ms";
+              entry.target.classList.remove("anim-in", "is-visible");
+            }
+          });
+        },
+        { threshold: 0.08, rootMargin: "0px 0px -12px 0px" }
+      );
+      document.querySelectorAll("[data-anim]").forEach((el) => mkChoreo.observe(el));
+
+      /* 13. Inject & Animate 4-Corner Makassar Gold Lontara, Jasmine & Terracotta Edge Ornaments on Scroll + Reverse */
+      const mkEdgeStyle = document.createElement("style");
+      mkEdgeStyle.textContent = `
+        .inv-section > *:not(.mk-edge-frame) { position: relative; z-index: 3; }
+        .mk-edge-frame { position: absolute; inset: 0; pointer-events: none; z-index: 1; overflow: hidden; }
+        .mk-edge-piece {
+          position: absolute; opacity: 0;
+          will-change: opacity, translate, scale, rotate, transform;
+          transition: opacity 0.88s cubic-bezier(0.22,1,0.36,1), translate 0.95s cubic-bezier(0.22,1,0.36,1), scale 0.9s cubic-bezier(0.22,1,0.36,1), rotate 0.92s cubic-bezier(0.22,1,0.36,1);
+        }
+        .mk-edge-tl { top: -4px; left: -4px; width: 96px; height: 124px; translate: -38px -46px; rotate: -9deg; scale: 0.85; }
+        .mk-edge-tr { top: -4px; right: -4px; width: 96px; height: 124px; translate: 38px -46px; rotate: 9deg; scale: 0.85; }
+        .mk-edge-bl { bottom: -6px; left: -6px; width: 104px; height: 112px; translate: -44px 42px; rotate: -12deg; scale: 0.84; }
+        .mk-edge-br { bottom: -6px; right: -6px; width: 104px; height: 112px; translate: 44px 42px; rotate: 12deg; scale: 0.84; }
+        body:not(.locked) .edge-in > .mk-edge-frame .mk-edge-tl { opacity: 0.85; translate: 0 0; rotate: 0deg; scale: 1; transition-delay: 40ms; }
+        body:not(.locked) .edge-in > .mk-edge-frame .mk-edge-tr { opacity: 0.85; translate: 0 0; rotate: 0deg; scale: 1; transition-delay: 110ms; }
+        body:not(.locked) .edge-in > .mk-edge-frame .mk-edge-bl { opacity: 0.88; translate: 0 0; rotate: 0deg; scale: 1; transition-delay: 160ms; }
+        body:not(.locked) .edge-in > .mk-edge-frame .mk-edge-br { opacity: 0.88; translate: 0 0; rotate: 0deg; scale: 1; transition-delay: 220ms; }
+      `;
+      document.head.appendChild(mkEdgeStyle);
+
+      const mkTopSvg = `
+        <svg viewBox="0 0 100 126" width="100%" height="100%">
+          <path d="M14 0 C18 42, 12 80, 18 114" stroke="#c88d2e" stroke-width="1.35" fill="none"/>
+          <path d="M36 0 C40 28, 34 56, 39 84" stroke="#8a3020" stroke-width="1.15" fill="none" opacity="0.65"/>
+          <path d="M15 26 C4 20, 4 31, 15 34 Z M16 54 C27 49, 28 59, 17 63 Z" fill="#c88d2e" opacity="0.72"/>
+          <circle cx="17" cy="40" r="6" fill="#fffaf0" stroke="#c88d2e" stroke-width="1.1"/>
+          <circle cx="18" cy="74" r="5" fill="#e5b869" opacity="0.9"/>
+          <circle cx="18" cy="100" r="4" fill="#fffaf0" stroke="#c88d2e" stroke-width="1"/>
+          <circle cx="38" cy="36" r="4.8" fill="#e5b869" opacity="0.82"/>
+          <circle cx="39" cy="64" r="3.8" fill="#9e3826" opacity="0.72"/>
+        </svg>`;
+      const mkBotSvg = `
+        <svg viewBox="0 0 108 116" width="100%" height="100%">
+          <path d="M6 108 C24 80, 52 84, 78 110" stroke="#c88d2e" stroke-width="1.4" fill="none"/>
+          <path d="M16 90 L28 78 L40 90 L28 102 Z" fill="none" stroke="#c88d2e" stroke-width="1.3" opacity="0.82"/>
+          <circle cx="26" cy="102" r="14" fill="#f7e6c4"/>
+          <circle cx="26" cy="102" r="8" fill="#9e3826" opacity="0.82"/>
+          <circle cx="26" cy="102" r="3.8" fill="#e5b869"/>
+          <circle cx="54" cy="105" r="12" fill="#fffdf8" stroke="#e5b869" stroke-width="1.1"/>
+          <circle cx="54" cy="105" r="5" fill="#c88d2e"/>
+          <circle cx="76" cy="108" r="9" fill="#f3dec0"/>
+        </svg>`;
+      const mkEdgeSecs = Array.from(document.querySelectorAll(".inv-section"));
+      mkEdgeSecs.forEach((sec) => {
+        const f = document.createElement("div");
+        f.className = "mk-edge-frame";
+        f.setAttribute("aria-hidden", "true");
+        f.innerHTML = `
+          <div class="mk-edge-piece mk-edge-tl">${mkTopSvg}</div>
+          <div class="mk-edge-piece mk-edge-tr" style="transform:scaleX(-1);">${mkTopSvg}</div>
+          <div class="mk-edge-piece mk-edge-bl">${mkBotSvg}</div>
+          <div class="mk-edge-piece mk-edge-br" style="transform:scaleX(-1);">${mkBotSvg}</div>`;
+        sec.prepend(f);
+      });
+      const mkEdgeObs = new IntersectionObserver((entries) => {
+        entries.forEach((e) => e.target.classList.toggle("edge-in", e.isIntersecting));
+      }, { threshold: 0.08, rootMargin: "0px 0px -10px 0px" });
+      mkEdgeSecs.forEach((s) => mkEdgeObs.observe(s));
+
+      window.addEventListener("scroll", () => {
+        const vh = window.innerHeight || 800;
+        for (const sec of mkEdgeSecs) {
+          if (!sec.classList.contains("edge-in")) continue;
+          const r = sec.getBoundingClientRect();
+          const p = Math.max(-1, Math.min(1, (vh * 0.5 - (r.top + r.height * 0.5)) / vh));
+          const tl = sec.querySelector(".mk-edge-tl");
+          const tr = sec.querySelector(".mk-edge-tr");
+          const bl = sec.querySelector(".mk-edge-bl");
+          const br = sec.querySelector(".mk-edge-br");
+          if (tl) tl.style.transform = `translateY(${(p * 14).toFixed(1)}px)`;
+          if (tr) tr.style.transform = `scaleX(-1) translateY(${(p * 14).toFixed(1)}px)`;
+          if (bl) bl.style.transform = `translateY(${(-p * 12).toFixed(1)}px)`;
+          if (br) br.style.transform = `scaleX(-1) translateY(${(-p * 12).toFixed(1)}px)`;
+        }
+      }, { passive: true });
+    })();
+  </script>
+</body>
+
+</html>

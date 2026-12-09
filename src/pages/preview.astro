@@ -1,0 +1,531 @@
+---
+/**
+ * ============================================================================
+ * UNDANGANTA — DEDICATED NEW-TAB LIVE PREVIEW STUDIO (/preview)
+ * ============================================================================
+ * Dibuka di tab baru saat pengunjung mengklik "Live Preview" di katalog.
+ * Menyediakan pengalih tampilan Mobile (390px), Tab (768px), dan Desktop (100%).
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import cmsData from '../data/cms.json';
+---
+<BaseLayout title="Live Preview Undangan — Undangka Studio">
+  <style is:inline>
+    html, body {
+      height: 100%;
+      overflow: hidden;
+      background: #060811;
+    }
+
+    .pv-shell {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      width: 100vw;
+      position: relative;
+      z-index: 2;
+    }
+
+    .pv-topbar {
+      flex: 0 0 auto;
+      min-height: 64px;
+      padding: 10px 20px;
+      background: rgba(12, 15, 27, 0.94);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(22px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      z-index: 20;
+    }
+
+    .pv-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .pv-theme-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .pv-code {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--cyan);
+      white-space: nowrap;
+    }
+
+    .pv-title-text {
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 280px;
+    }
+
+    .pv-device-switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .pv-dev-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      height: 34px;
+      padding: 0 14px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-body);
+      transition: all 0.2s ease;
+    }
+
+    .pv-dev-btn:hover {
+      color: var(--text-primary);
+    }
+
+    .pv-dev-btn.active {
+      background: var(--liquid-silver-btn);
+      color: #06070d;
+      font-weight: 700;
+      box-shadow: 0 4px 16px rgba(0, 240, 255, 0.28);
+    }
+
+    .pv-sf-icon {
+      width: 15px;
+      height: 15px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.7;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
+    }
+
+    .pv-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .pv-stage {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      overflow: auto;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(0, 240, 255, 0.09), transparent 45%),
+        radial-gradient(circle at 80% 80%, rgba(255, 79, 216, 0.08), transparent 45%),
+        #060811;
+      transition: padding 0.3s ease;
+    }
+
+    .pv-stage.mode-desktop {
+      padding: 0;
+    }
+
+    .pv-frame-wrap {
+      position: relative;
+      background: #0c0f1a;
+      overflow: hidden;
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1), height 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-radius 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .pv-frame-wrap.device-mobile {
+      width: 390px;
+      max-width: 100%;
+      height: min(844px, calc(100vh - 104px));
+      border-radius: 36px;
+      border: 8px solid #1e2538;
+      box-shadow:
+        0 28px 64px rgba(0, 0, 0, 0.72),
+        0 0 0 1px rgba(255, 255, 255, 0.16);
+    }
+
+    .pv-frame-wrap.device-tablet {
+      width: 768px;
+      max-width: 100%;
+      height: min(920px, calc(100vh - 104px));
+      border-radius: 26px;
+      border: 8px solid #1e2538;
+      box-shadow:
+        0 28px 64px rgba(0, 0, 0, 0.72),
+        0 0 0 1px rgba(255, 255, 255, 0.16);
+    }
+
+    .pv-frame-wrap.device-desktop {
+      width: 100%;
+      height: 100%;
+      border-radius: 0;
+      border: none;
+      box-shadow: none;
+    }
+
+    .pv-iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+      background: #ffffff;
+    }
+
+    .pv-iframe[hidden] {
+      display: none !important;
+    }
+
+    .pv-empty {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 32px;
+      text-align: center;
+      gap: 12px;
+      background: #0b0e19;
+    }
+
+    .pv-empty[hidden] {
+      display: none !important;
+    }
+
+    @media (max-width: 780px) {
+      .pv-topbar {
+        padding: 10px 12px;
+        gap: 8px;
+      }
+      .pv-title-text {
+        max-width: 150px;
+        font-size: 12px;
+      }
+      .pv-dev-btn {
+        padding: 0 10px;
+        font-size: 11.5px;
+      }
+      .pv-hide-sm {
+        display: none !important;
+      }
+      .pv-stage {
+        padding: 0;
+      }
+      .pv-frame-wrap.device-mobile {
+        width: 100%;
+        height: 100%;
+        border-radius: 0;
+        border: none;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .pv-shell {
+        height: 100dvh;
+      }
+
+      .pv-topbar {
+        display: none !important;
+      }
+
+      .pv-stage {
+        padding: 0 !important;
+      }
+
+      .pv-frame-wrap,
+      .pv-frame-wrap.device-mobile,
+      .pv-frame-wrap.device-tablet,
+      .pv-frame-wrap.device-desktop,
+      .pv-frame-wrap.device-custom {
+        width: 100% !important;
+        height: 100% !important;
+        max-width: none !important;
+        border: 0 !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+      }
+
+      .dp-resize-handle {
+        display: none !important;
+      }
+    }
+
+    html[data-theme="light"],
+    html[data-theme="light"] body {
+      background: #f4f6fb;
+    }
+
+    html[data-theme="light"] .pv-topbar {
+      background: rgba(255, 255, 255, 0.96);
+      border-bottom-color: rgba(15, 23, 42, 0.12);
+    }
+
+    html[data-theme="light"] .pv-device-switch {
+      background: rgba(15, 23, 42, 0.05);
+      border-color: rgba(15, 23, 42, 0.12);
+    }
+
+    html[data-theme="light"] .pv-dev-btn.active {
+      color: #ffffff;
+    }
+
+    html[data-theme="light"] .pv-stage {
+      background:
+        radial-gradient(circle at 20% 20%, rgba(2, 132, 199, 0.1), transparent 45%),
+        radial-gradient(circle at 80% 80%, rgba(219, 39, 119, 0.08), transparent 45%),
+        #eef2f8;
+    }
+
+    html[data-theme="light"] .pv-frame-wrap {
+      background: #ffffff;
+      box-shadow:
+        0 28px 64px rgba(15, 23, 42, 0.18),
+        0 0 0 1px rgba(15, 23, 42, 0.12);
+    }
+
+    html[data-theme="light"] .pv-empty {
+      background: #ffffff;
+    }
+  </style>
+
+  <div class="pv-shell">
+    <header class="pv-topbar">
+      <div class="pv-left">
+        <a href="../#katalog" class="btn-ghost-chrome btn-xs">
+          <svg class="pv-sf-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M15 6L9 12L15 18" />
+          </svg>
+          <span class="pv-hide-sm">Katalog</span>
+        </a>
+        <div class="pv-theme-info">
+          <span class="pv-code" id="pvCode">[PREVIEW]</span>
+          <strong class="pv-title-text" id="pvTitleText">Live Preview</strong>
+        </div>
+      </div>
+
+      <!-- MOBILE / TAB / DESKTOP VIEWPORT SWITCHER -->
+      <div class="pv-device-switch" role="group" aria-label="Pilih Tampilan Perangkat">
+        <button type="button" class="pv-dev-btn active" data-pv-device="mobile" data-dp-preset="mobile">
+          <svg class="pv-sf-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="7" y="2.5" width="10" height="19" rx="2.5" />
+            <path d="M11 18.5H13" />
+          </svg>
+          <span>Mobile</span>
+        </button>
+        <button type="button" class="pv-dev-btn" data-pv-device="tablet" data-dp-preset="tablet">
+          <svg class="pv-sf-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="4" y="3" width="16" height="18" rx="2.5" />
+            <path d="M11 18H13" />
+          </svg>
+          <span>iPad</span>
+        </button>
+        <button type="button" class="pv-dev-btn" data-pv-device="desktop" data-dp-preset="desktop">
+          <svg class="pv-sf-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="2.5" y="4" width="19" height="13" rx="2" />
+            <path d="M8 20H16 M12 17V20" />
+          </svg>
+          <span>Desktop</span>
+        </button>
+      </div>
+
+      <div class="dp-controls" data-dp-controls data-dp-sync-url>
+        <span class="dp-size-badge" data-dp-badge>390 × 844</span>
+        <input type="number" class="dp-dim-input" data-dp-width value="390" min="280" max="1600" aria-label="Lebar preview" />
+        <span class="dp-dim-x">×</span>
+        <input type="number" class="dp-dim-input" data-dp-height value="844" min="360" max="1600" aria-label="Tinggi preview" />
+        <button type="button" class="dp-rotate-btn" data-dp-rotate title="Putar portrait / landscape" aria-label="Putar ukuran preview">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V5a1 1 0 0 1 1-1h4 M20 15v4a1 1 0 0 1-1 1h-4 M20 9V5a1 1 0 0 0-1-1h-4 M4 15v4a1 1 0 0 0 1 1h4" /></svg>
+        </button>
+      </div>
+
+      <div class="pv-right">
+        <a href="#" target="_blank" rel="noopener noreferrer" class="btn-ghost-chrome btn-xs pv-hide-sm" id="pvRawLink" title="Buka file template langsung">
+          <svg class="pv-sf-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M7 17L17 7 M8 7H17V16" />
+          </svg>
+          <span>Layar Penuh</span>
+        </a>
+        <a href="#" target="_blank" rel="noopener noreferrer" class="btn-liquid-silver btn-xs" id="pvOrderBtn">
+          <span>Pesan Tema Ini</span>
+        </a>
+      </div>
+    </header>
+
+    <main class="pv-stage" id="pvStage" data-dp-stage>
+      <div class="pv-frame-wrap device-mobile" id="pvFrameWrap" data-dp-frame>
+        <iframe id="pvIframe" class="pv-iframe" src="about:blank" title="Live Preview Template Undangan"></iframe>
+        <div class="pv-empty" id="pvEmpty" hidden>
+          <span class="slot-star" aria-hidden="true">✦</span>
+          <h2 style="font-family:var(--font-serif);font-size:26px;">Belum Ada File Template</h2>
+          <p style="max-width:340px;font-size:13px;color:var(--text-body);line-height:1.6;">
+            Template undangan ini belum memiliki URL preview. Unggah file <code>.html</code> melalui
+            <a href="../admin/" style="color:var(--cyan);text-decoration:underline;">Admin CMS Studio</a>.
+          </p>
+        </div>
+        <div class="dp-resize-handle" data-dp-resize title="Geser untuk mengatur ukuran"></div>
+      </div>
+    </main>
+  </div>
+
+  <script is:inline src="../js/themes-data.js"></script>
+  <script is:inline src="../js/device-preview.js"></script>
+  <script is:inline define:vars={{ initialCmsData: cmsData }}>
+    if (!window.UNDANGANTA_CONFIG) {
+      window.UNDANGANTA_CONFIG = initialCmsData;
+    }
+  </script>
+  <script is:inline>
+    (function () {
+      const STORAGE_KEY = "UNDANGANTA_CMS_DATA_V1";
+
+      function loadConfig() {
+        const base = window.UNDANGANTA_CONFIG || {};
+        try {
+          const saved = localStorage.getItem(STORAGE_KEY);
+          if (saved) {
+            const parsed = JSON.parse(saved);
+            if (Array.isArray(base.themes)) {
+              const savedThemes = Array.isArray(parsed.themes) ? parsed.themes : [];
+              const existingIds = new Set(savedThemes.map((t) => t && t.id));
+              base.themes.forEach((bt) => {
+                if (!bt || !bt.id) return;
+                if (!existingIds.has(bt.id)) {
+                  savedThemes.push(bt);
+                } else {
+                  const sItem = savedThemes.find((t) => t && t.id === bt.id);
+                  if (sItem) {
+                    if (!sItem.previewUrl && bt.previewUrl) sItem.previewUrl = bt.previewUrl;
+                    if (!sItem.thumbnail && bt.thumbnail) sItem.thumbnail = bt.thumbnail;
+                    if (!sItem.musicUrl && bt.musicUrl) sItem.musicUrl = bt.musicUrl;
+                  }
+                }
+              });
+              parsed.themes = savedThemes;
+            }
+            return Object.assign({}, base, parsed);
+          }
+        } catch (e) {}
+        return base;
+      }
+
+      const config = loadConfig();
+      const themes = Array.isArray(config.themes) ? config.themes : [];
+      const params = new URLSearchParams(window.location.search);
+
+      const codeEl = document.getElementById("pvCode");
+      const titleEl = document.getElementById("pvTitleText");
+      const iframe = document.getElementById("pvIframe");
+      const emptyEl = document.getElementById("pvEmpty");
+      const rawLink = document.getElementById("pvRawLink");
+      const orderBtn = document.getElementById("pvOrderBtn");
+      const stage = document.getElementById("pvStage");
+      const frameWrap = document.getElementById("pvFrameWrap");
+
+      function buildWaUrl(theme) {
+        const num = String(config.whatsappNumber || "6281234567890").replace(/\D/g, "");
+        const msg = `Halo Admin Undangka, saya sudah lihat live preview dan ingin memesan tema *${theme.title} (${theme.id || "CUSTOM"})*.`;
+        return `https://wa.me/${num}?text=${encodeURIComponent(msg)}`;
+      }
+
+      const APP_ROOT = window.location.pathname.replace(/\/preview(\/index\.html|\/)?$/i, "/");
+
+      function resolveAppUrl(u) {
+        if (!u) return "";
+        const s = String(u).trim();
+        if (/^(https?:|data:|blob:)/i.test(s)) return s;
+        let clean = s.replace(/^(\.\.\/|\.\/)+/, "").replace(/^\/+/, "");
+        const rootFolder = APP_ROOT.replace(/^\/+|\/+$/g, "");
+        if (rootFolder && clean.startsWith(rootFolder + "/")) {
+          clean = clean.slice(rootFolder.length + 1);
+        }
+        return `${window.location.origin}${APP_ROOT}${clean}`;
+      }
+
+      function loadTheme(theme) {
+        if (!theme) return;
+        document.title = `Live Preview — ${theme.title} | Undangka`;
+        if (codeEl) codeEl.textContent = `[${theme.id || "PREVIEW"}]`;
+        if (titleEl) titleEl.textContent = theme.title || "Live Preview";
+        if (orderBtn) orderBtn.href = buildWaUrl(theme);
+
+        if (theme.previewUrl) {
+          let targetUrl = resolveAppUrl(theme.previewUrl);
+          const extra = new URLSearchParams();
+          if (theme.musicUrl) extra.set("music", resolveAppUrl(theme.musicUrl));
+          const toGuest = params.get("to");
+          if (toGuest) extra.set("to", toGuest);
+          const qs = extra.toString();
+          if (qs) targetUrl += (targetUrl.includes("?") ? "&" : "?") + qs;
+
+          emptyEl.hidden = true;
+          emptyEl.style.display = "none";
+          iframe.hidden = false;
+          iframe.style.display = "block";
+          iframe.src = targetUrl;
+          if (rawLink) rawLink.href = targetUrl;
+        } else {
+          iframe.src = "about:blank";
+          iframe.hidden = true;
+          iframe.style.display = "none";
+          emptyEl.hidden = false;
+          emptyEl.style.display = "flex";
+          if (rawLink) rawLink.href = "#";
+        }
+      }
+
+      function setDevice(mode) {
+        const api = window.UndangantaDevicePreview;
+        if (!api) return;
+        api.setDevice(mode);
+        if (stage) stage.classList.toggle("mode-desktop", mode === "desktop");
+      }
+
+      document.querySelectorAll("[data-pv-device]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          setDevice(btn.getAttribute("data-pv-device"));
+        });
+      });
+
+      const reqId = params.get("id");
+      const reqUrl = params.get("url");
+      const reqTitle = params.get("title");
+      const reqMusic = params.get("music");
+
+      let activeTheme = themes.find((t) => t && t.id === reqId);
+      if (!activeTheme && reqUrl) {
+        activeTheme = {
+          id: reqId || "CUSTOM",
+          title: reqTitle || "Preview Tema Custom",
+          previewUrl: reqUrl,
+          musicUrl: reqMusic || ""
+        };
+        themes.unshift(activeTheme);
+      }
+      if (!activeTheme) {
+        activeTheme = themes[0] || { id: "SLOT", title: "Belum Ada Tema", previewUrl: "" };
+      }
+
+      loadTheme(activeTheme);
+      const initialState = window.UndangantaDevicePreview && window.UndangantaDevicePreview.getState();
+      if (stage && initialState) stage.classList.toggle("mode-desktop", initialState.mode === "desktop");
+    })();
+  </script>
+</BaseLayout>

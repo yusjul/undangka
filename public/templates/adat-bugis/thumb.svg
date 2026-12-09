@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="500" viewBox="0 0 600 500">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0%" stop-color="#3C0A15"/>
+      <stop offset="50%" stop-color="#26060C"/>
+      <stop offset="100%" stop-color="#180307"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFF4D2"/>
+      <stop offset="40%" stop-color="#E6BD6A"/>
+      <stop offset="56%" stop-color="#B38232"/>
+      <stop offset="72%" stop-color="#FCE8B2"/>
+      <stop offset="100%" stop-color="#C99642"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="500" fill="url(#bg)"/>
+  <path d="M90 465 V215 A210 210 0 0 1 510 215 V465 Z" fill="#330812" stroke="url(#gold)" stroke-width="2.5"/>
+  <!-- Bola Soba -->
+  <g transform="translate(220, 74)">
+    <path d="M80 4 L148 44 L138 44 L138 51 L144 51 L144 58 L136 58 L136 65 L142 65 L142 73 L18 73 L18 65 L24 65 L24 58 L16 58 L16 51 L22 51 L22 44 L12 44 Z" fill="url(#gold)"/>
+    <path d="M26 75 H134 V105 H26 Z M36 105 H42 V125 H36 Z M64 105 H70 V125 H64 Z M90 105 H96 V125 H90 Z M118 105 H124 V125 H118 Z M18 125 H142 V128 H18 Z" fill="#E4BD6B" fill-opacity="0.88"/>
+    <rect x="44" y="81" width="14" height="18" rx="7" fill="#26060C" stroke="#FCE8B2" stroke-width="1.2"/>
+    <rect x="73" y="81" width="14" height="18" rx="7" fill="#26060C" stroke="#FCE8B2" stroke-width="1.2"/>
+    <rect x="102" y="81" width="14" height="18" rx="7" fill="#26060C" stroke="#FCE8B2" stroke-width="1.2"/>
+  </g>
+  <text x="300" y="242" text-anchor="middle" fill="#E4BD6B" font-family="monospace" font-size="13" font-weight="bold" letter-spacing="3">THE WEDDING OF · ADAT BUGIS</text>
+  <text x="300" y="302" text-anchor="middle" fill="url(#gold)" font-family="Georgia, serif" font-size="42" font-weight="bold">Andi Tenri &amp; Rezky</text>
+  <path d="M180 330 L192 318 L204 330 L216 318 L228 330 L240 318 L252 330 L264 318 L276 330 L288 318 L300 330 L312 318 L324 330 L336 318 L348 330 L360 318 L372 330 L384 318 L396 330 L408 318 L420 330" fill="none" stroke="#E4BD6B" stroke-width="1.5" opacity="0.7"/>
+  <text x="300" y="366" text-anchor="middle" fill="#FBF3E4" font-family="monospace" font-size="13" letter-spacing="2">SABTU · 28 NOV 2026 · MAKASSAR</text>
+  <rect x="210" y="394" width="180" height="40" rx="20" fill="url(#gold)"/>
+  <text x="300" y="420" text-anchor="middle" fill="#24050B" font-family="sans-serif" font-size="14" font-weight="bold">Buka Undangan ✦</text>
+</svg>

@@ -1,0 +1,2692 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>The Wedding of Rafka &amp; Nabila — Mocha Atelier | Undangka</title>
+  <meta name="description"
+    content="Undangan Pernikahan Digital Rafka & Nabila — Warm Mocha Studio Atelier dengan Video & Photo Slideshow Interaktif." />
+  <meta property="og:title" content="The Wedding of Rafka & Nabila — Mocha Atelier" />
+  <meta property="og:description"
+    content="Tanpa mengurangi rasa hormat, kami mengundang Bapak/Ibu/Saudara/i untuk hadir di hari bahagia pernikahan kami." />
+  <meta property="og:image" content="assets/studio-standing.jpg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Allura&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+
+  <style>
+    :root {
+      --taupe-studio: #beb5a7;
+      --taupe-mid: #a89d8d;
+      --taupe-deep: #7f7465;
+      --espresso-dark: #25201b;
+      --espresso: #362f28;
+      --espresso-soft: #4c4339;
+      --espresso-glass: rgba(42, 36, 30, 0.78);
+      --alabaster: #f7f3ed;
+      --cream-warm: #efe8dd;
+      --bronze-light: #e4d2b4;
+      --bronze: #c7ad84;
+      --bronze-deep: #967b52;
+      --ink-dark: #28221c;
+      --ink-light: #f8f4ee;
+      --ink-muted: rgba(247, 243, 237, 0.76);
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-script: 'Allura', cursive;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* NEVER set overflow-x: hidden on html so desktop sticky showcase never breaks */
+    html {
+      scroll-behavior: smooth;
+      background: #9f9484;
+    }
+
+    body {
+      background: #9f9484;
+      color: var(--ink-light);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
+
+    body.locked {
+      overflow: hidden;
+      height: 100vh;
+      height: 100dvh;
+    }
+
+    button {
+      font: inherit;
+      border: none;
+      background: none;
+      cursor: pointer;
+      color: inherit;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img,
+    video {
+      display: block;
+      max-width: 100%;
+    }
+
+    .sf-ico {
+      width: 15px;
+      height: 15px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
+      display: inline-block;
+    }
+
+    /* Ambient Warm Dust Canvas */
+    #dustCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 42;
+    }
+
+    /* =========================================================================
+       1. DESKTOP SPLIT-SCREEN STICKY LAYOUT (>= 860px) — MANDATORY STANDARD
+       ========================================================================= */
+    .inv-layout {
+      display: flex;
+      min-height: 100vh;
+      width: 100%;
+      background: #8f8475;
+    }
+
+    .desktop-showcase {
+      display: none;
+    }
+
+    @media (min-width: 860px) {
+      .desktop-showcase {
+        display: flex;
+        flex: 1;
+        align-self: flex-start;
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        overflow: hidden;
+        align-items: center;
+        justify-content: center;
+        padding: 48px;
+        background: radial-gradient(circle at 50% 38%, #afa494 0%, #7d7263 58%, #473f36 100%);
+      }
+
+      .desk-bg-photo {
+        position: absolute;
+        inset: -5%;
+        width: 110%;
+        height: 110%;
+        object-fit: cover;
+        opacity: 0.22;
+        filter: sepia(0.18) contrast(1.05);
+        animation: deskSlowDrift 22s ease-in-out infinite alternate;
+      }
+
+      @keyframes deskSlowDrift {
+        0% { transform: scale(1.02) translateY(0); }
+        100% { transform: scale(1.08) translateY(-12px); }
+      }
+
+      .desk-scrim {
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(circle at center, rgba(62, 54, 45, 0.32) 0%, rgba(30, 25, 21, 0.86) 100%);
+      }
+
+      .desk-editorial-stage {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        max-width: 440px;
+      }
+
+      .desk-pill-tag {
+        display: inline-block;
+        padding: 5px 18px;
+        border-radius: 999px;
+        background: rgba(37, 32, 27, 0.78);
+        border: 1px solid rgba(228, 210, 180, 0.42);
+        font-family: var(--font-serif);
+        font-size: 12px;
+        letter-spacing: 0.22em;
+        color: var(--bronze-light);
+        margin-bottom: 18px;
+      }
+
+      /* Bespoke Tall Stadium Capsule Showcase on Left Sticky Panel */
+      .desk-capsule-frame {
+        position: relative;
+        width: 236px;
+        height: 344px;
+        border-radius: 999px;
+        padding: 7px;
+        border: 1.5px solid rgba(228, 210, 180, 0.65);
+        background: rgba(247, 243, 237, 0.1);
+        box-shadow: 0 28px 60px rgba(18, 14, 11, 0.5);
+        margin-bottom: 22px;
+      }
+
+      .desk-capsule-frame img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center 18%;
+        border-radius: 999px;
+      }
+
+      .desk-script-sub {
+        font-family: var(--font-script);
+        font-size: 36px;
+        color: var(--bronze-light);
+        line-height: 1;
+        margin-bottom: 2px;
+      }
+
+      .desk-couple-names {
+        font-family: var(--font-serif);
+        font-size: 44px;
+        font-weight: 500;
+        letter-spacing: 0.03em;
+        color: var(--alabaster);
+        line-height: 1.08;
+      }
+
+      .desk-date-spaced {
+        margin-top: 10px;
+        font-family: var(--font-serif);
+        font-size: 16px;
+        letter-spacing: 0.34em;
+        color: var(--bronze-light);
+      }
+
+      .desk-quote {
+        margin-top: 14px;
+        font-size: 12.5px;
+        line-height: 1.65;
+        color: rgba(247, 243, 237, 0.78);
+        max-width: 350px;
+      }
+    }
+
+    /* Right / Mobile Stage — ZERO continuous vertical border lines */
+    .invite-shell {
+      position: relative;
+      width: 100%;
+      max-width: 480px;
+      min-height: 100vh;
+      margin: 0 auto;
+      background: var(--espresso);
+      box-shadow: -18px 0 55px rgba(20, 16, 13, 0.32);
+      overflow-x: clip;
+      flex-shrink: 0;
+    }
+
+    @media (min-width: 860px) {
+      .invite-shell {
+        margin: 0;
+        flex: 0 0 480px;
+        max-width: 480px;
+      }
+    }
+
+    /* =========================================================================
+       2. OPENING STUDIO ATELIER COVER OVERLAY (WARM GREIGE SEAMLESS CUTOUT)
+       ========================================================================= */
+    .cover-overlay {
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      z-index: 90;
+      background:
+        radial-gradient(circle at 50% 34%, #d1c9bc 0%, #bdb3a4 52%, #a29787 100%);
+      color: var(--espresso-dark);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      padding: 36px 24px 34px;
+      text-align: center;
+      overflow: hidden;
+      transition: opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1), transform 1.05s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.95s ease;
+    }
+
+    @media (min-width: 860px) {
+      .cover-overlay {
+        left: auto;
+        right: 0;
+        transform: none;
+        width: 480px;
+      }
+    }
+
+    .cover-overlay.is-opened {
+      opacity: 0;
+      transform: translateX(-50%) scale(1.06);
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    @media (min-width: 860px) {
+      .cover-overlay.is-opened {
+        transform: scale(1.06);
+      }
+    }
+
+    /* Soft Studio Window Shadow Texture on Cover */
+    .cover-studio-halo {
+      position: absolute;
+      width: 340px;
+      height: 500px;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -48%);
+      border-radius: 999px;
+      background: radial-gradient(circle, rgba(255, 252, 246, 0.46) 0%, rgba(255, 252, 246, 0) 72%);
+      pointer-events: none;
+    }
+
+    .cover-top {
+      position: relative;
+      z-index: 2;
+    }
+
+    .cover-pill {
+      display: inline-block;
+      padding: 5px 22px;
+      border-radius: 999px;
+      background: #463f37;
+      color: #f7f3ed;
+      font-family: var(--font-serif);
+      font-size: 12px;
+      letter-spacing: 0.22em;
+      margin-bottom: 12px;
+      box-shadow: 0 6px 18px rgba(38, 32, 26, 0.18);
+    }
+
+    .cover-names {
+      font-family: var(--font-serif);
+      font-size: clamp(34px, 8.5vw, 42px);
+      font-weight: 500;
+      color: #fffdf9;
+      text-shadow: 0 2px 16px rgba(56, 48, 39, 0.28);
+      line-height: 1.08;
+    }
+
+    .cover-date {
+      margin-top: 8px;
+      font-family: var(--font-serif);
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.34em;
+      color: #fffdf9;
+    }
+
+    /* Full-Length Minimalist Studio Pedestal Portrait */
+    .cover-portrait-stage {
+      position: relative;
+      z-index: 2;
+      width: min(76vw, 292px);
+      height: min(50vh, 410px);
+      margin: 8px auto;
+      border-radius: 160px 160px 22px 22px;
+      overflow: hidden;
+      border: 1.5px solid rgba(255, 252, 247, 0.62);
+      box-shadow:
+        0 24px 48px rgba(48, 41, 33, 0.24),
+        inset 0 0 0 6px rgba(190, 181, 167, 0.35);
+    }
+
+    .cover-portrait-stage img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      transform: scale(1.02);
+      animation: coverBreath 10s ease-in-out infinite alternate;
+    }
+
+    @keyframes coverBreath {
+      0% { transform: scale(1.01); }
+      100% { transform: scale(1.06); }
+    }
+
+    .cover-bottom {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+    }
+
+    .cover-dear {
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(255, 253, 249, 0.9);
+      font-weight: 600;
+    }
+
+    .cover-guest {
+      margin-top: 4px;
+      font-family: var(--font-serif);
+      font-size: 23px;
+      font-weight: 600;
+      color: #ffffff;
+      text-shadow: 0 2px 12px rgba(45, 38, 31, 0.32);
+    }
+
+    .btn-open-atelier {
+      margin-top: 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 11px 30px;
+      border-radius: 999px;
+      background: #3d362e;
+      color: #faf6f0;
+      font-family: var(--font-serif);
+      font-size: 15px;
+      letter-spacing: 0.12em;
+      border: 1px solid rgba(255, 250, 242, 0.38);
+      box-shadow: 0 12px 28px rgba(32, 27, 22, 0.34);
+      transition: transform 0.28s ease, background 0.28s ease, box-shadow 0.28s ease;
+    }
+
+    .btn-open-atelier:hover {
+      transform: translateY(-2px);
+      background: #2b251f;
+      box-shadow: 0 16px 34px rgba(32, 27, 22, 0.45);
+    }
+
+    /* =========================================================================
+       3. MANDATORY 4-PILLAR ANIMATIONS:
+          - Pillar 1: Edge / Corner Botanical & Brass Ornaments on Scroll
+          - Pillar 2: Multi-Directional [data-anim]
+          - Pillar 3: Bespoke Card Sheen Sweep (.lux-card) + Hover Lift
+          - Pillar 4: Reversible IntersectionObserver
+       ========================================================================= */
+    .inv-section {
+      position: relative;
+      padding: 68px 22px;
+      overflow: hidden;
+      --p-shift: 0px;
+    }
+
+    .sec-bg-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.26;
+      pointer-events: none;
+      z-index: 0;
+      transform: scale(1.05);
+    }
+
+    .sec-tint-taupe {
+      background: linear-gradient(180deg, #6b6154 0%, #534b40 52%, #685e51 100%);
+    }
+
+    .sec-tint-espresso {
+      background: linear-gradient(180deg, #3c352d 0%, #2d2721 55%, #3d362e 100%);
+    }
+
+    .sec-tint-greige {
+      background: linear-gradient(180deg, #867b6c 0%, #6d6356 55%, #564d42 100%);
+    }
+
+    .sec-inner {
+      position: relative;
+      z-index: 3;
+    }
+
+    /* Pillar 1: 4-Corner Botanical Olive & Architectural Brass Edge Ornaments */
+    .edge-ornament {
+      position: absolute;
+      width: 104px;
+      height: 104px;
+      pointer-events: none;
+      z-index: 2;
+      opacity: 0;
+      color: var(--bronze-light);
+      transition: transform 1.05s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.85s ease;
+      will-change: transform, opacity;
+    }
+
+    .edge-ornament svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      filter: drop-shadow(0 4px 10px rgba(18, 14, 10, 0.28));
+    }
+
+    .edge-ornament.tl {
+      top: 8px;
+      left: 6px;
+      transform: translate3d(-46px, -42px, 0) scale(0.78) rotate(-12deg);
+    }
+
+    .edge-ornament.tr {
+      top: 8px;
+      right: 6px;
+      transform: translate3d(46px, -42px, 0) scaleX(-1) scale(0.78) rotate(-12deg);
+    }
+
+    .edge-ornament.bl {
+      bottom: 8px;
+      left: 6px;
+      transform: translate3d(-46px, 42px, 0) scaleY(-1) scale(0.78) rotate(-12deg);
+    }
+
+    .edge-ornament.br {
+      bottom: 8px;
+      right: 6px;
+      transform: translate3d(46px, 42px, 0) scale(-1, -1) scale(0.78) rotate(-12deg);
+    }
+
+    body:not(.locked) .inv-section.is-inview .edge-ornament.tl {
+      opacity: 0.72;
+      transform: translate3d(0, var(--p-shift), 0) scale(1) rotate(0deg);
+    }
+
+    body:not(.locked) .inv-section.is-inview .edge-ornament.tr {
+      opacity: 0.72;
+      transform: translate3d(0, var(--p-shift), 0) scaleX(-1) scale(1) rotate(0deg);
+    }
+
+    body:not(.locked) .inv-section.is-inview .edge-ornament.bl {
+      opacity: 0.68;
+      transform: translate3d(0, calc(var(--p-shift) * -1), 0) scaleY(-1) scale(1) rotate(0deg);
+    }
+
+    body:not(.locked) .inv-section.is-inview .edge-ornament.br {
+      opacity: 0.68;
+      transform: translate3d(0, calc(var(--p-shift) * -1), 0) scale(-1, -1) scale(1) rotate(0deg);
+    }
+
+    /* Pillar 2 & 4: Multi-Directional Reversible Element Animations */
+    [data-anim] {
+      opacity: 0;
+      transition:
+        opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.92s cubic-bezier(0.22, 1, 0.36, 1);
+      transition-delay: var(--d, 0ms);
+      will-change: opacity, transform;
+    }
+
+    [data-anim="bottom"]     { transform: translate3d(0, 38px, 0); }
+    [data-anim="top"]        { transform: translate3d(0, -36px, 0); }
+    [data-anim="left"]       { transform: translate3d(-44px, 0, 0); }
+    [data-anim="right"]      { transform: translate3d(44px, 0, 0); }
+    [data-anim="diag-bl"]    { transform: translate3d(-34px, 34px, 0) scale(0.95); }
+    [data-anim="diag-br"]    { transform: translate3d(34px, 34px, 0) scale(0.95); }
+    [data-anim="bloom"]      { transform: scale(0.86); }
+    [data-anim="spin-bloom"] { transform: scale(0.82) rotate(-6deg); }
+
+    body:not(.locked) [data-anim].is-visible {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+    }
+
+    /* Pillar 3: Card Sheen Sweep + Gentle Lift */
+    .lux-card {
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.38s ease;
+    }
+
+    .lux-card::after {
+      content: "";
+      position: absolute;
+      top: -30%;
+      left: -130%;
+      width: 65%;
+      height: 160%;
+      background: linear-gradient(
+        105deg,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 248, 236, 0.18) 50%,
+        rgba(255, 255, 255, 0) 100%
+      );
+      transform: skewX(-20deg);
+      pointer-events: none;
+      transition: left 1.15s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .lux-card.is-visible::after,
+    .lux-card:hover::after {
+      left: 155%;
+    }
+
+    .lux-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .script-heading {
+      font-family: var(--font-script);
+      font-size: clamp(42px, 10vw, 52px);
+      font-weight: 400;
+      color: var(--alabaster);
+      line-height: 1.05;
+      text-shadow: 0 3px 16px rgba(20, 16, 12, 0.35);
+    }
+
+    .eyebrow-spaced {
+      font-family: var(--font-serif);
+      font-size: 11.5px;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--bronze-light);
+      display: block;
+    }
+
+    /* =========================================================================
+       4. BESPOKE CARD #1: TALL STADIUM CAPSULE WINDOW + FRAMELESS COUNTDOWN
+          (100% Distinct from Themes 1–6!)
+       ========================================================================= */
+    .capsule-monolith {
+      width: 100%;
+      max-width: 348px;
+      margin: 0 auto;
+      border-radius: 200px;
+      padding: 8px;
+      border: 1.5px solid rgba(240, 228, 208, 0.65);
+      background: rgba(34, 29, 24, 0.42);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 26px 54px rgba(18, 14, 10, 0.42);
+    }
+
+    .capsule-inner {
+      border-radius: 192px;
+      overflow: hidden;
+      background: linear-gradient(180deg, #bdb3a3 0%, #52493e 54%, #3c352d 100%);
+      border: 1px solid rgba(255, 250, 242, 0.25);
+    }
+
+    .capsule-photo-top {
+      position: relative;
+      height: 318px;
+      overflow: hidden;
+    }
+
+    .capsule-photo-top img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 15%;
+      opacity: 0;
+      transition: opacity 1.2s ease, transform 6s ease;
+      transform: scale(1.04);
+    }
+
+    .capsule-photo-top img.is-active {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .capsule-photo-fade {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(44, 38, 31, 0.04) 38%, rgba(56, 49, 41, 0.92) 98%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: center;
+      padding-bottom: 16px;
+      text-align: center;
+    }
+
+    .capsule-names {
+      font-family: var(--font-serif);
+      font-size: 32px;
+      line-height: 1.05;
+      color: #fffdf9;
+      text-shadow: 0 3px 16px rgba(24, 19, 15, 0.55);
+    }
+
+    .capsule-amp {
+      font-family: var(--font-script);
+      font-size: 28px;
+      color: var(--bronze-light);
+      display: block;
+      margin: -4px 0;
+    }
+
+    .capsule-verse-box {
+      padding: 14px 26px 42px;
+      text-align: center;
+    }
+
+    .capsule-verse-text {
+      font-size: 12.2px;
+      line-height: 1.72;
+      color: rgba(248, 244, 238, 0.9);
+    }
+
+    .capsule-verse-ref {
+      margin-top: 12px;
+      font-family: var(--font-serif);
+      font-size: 13.5px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      color: var(--bronze-light);
+    }
+
+    /* Frameless Hairline Countdown (NO boxy cards like Themes 1-6!) */
+    .countdown-editorial {
+      margin-top: 38px;
+      text-align: center;
+    }
+
+    .cd-hairline-row {
+      margin-top: 12px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      align-items: center;
+      padding: 14px 4px;
+      border-top: 1px solid rgba(240, 228, 208, 0.28);
+      border-bottom: 1px solid rgba(240, 228, 208, 0.28);
+    }
+
+    .cd-col {
+      position: relative;
+      text-align: center;
+    }
+
+    .cd-col:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      right: 0;
+      top: 18%;
+      height: 64%;
+      width: 1px;
+      background: rgba(240, 228, 208, 0.28);
+    }
+
+    .cd-num {
+      display: block;
+      font-family: var(--font-serif);
+      font-size: 34px;
+      font-weight: 600;
+      line-height: 1;
+      color: #ffffff;
+    }
+
+    .cd-lbl {
+      display: block;
+      margin-top: 4px;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 13px;
+      color: var(--bronze-light);
+    }
+
+    .btn-pill-cream {
+      margin-top: 20px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 22px;
+      border-radius: 999px;
+      background: rgba(247, 243, 237, 0.92);
+      color: var(--espresso-dark);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      box-shadow: 0 10px 24px rgba(20, 16, 12, 0.28);
+      transition: transform 0.25s ease, background 0.25s ease;
+    }
+
+    .btn-pill-cream:hover {
+      transform: translateY(-2px);
+      background: #ffffff;
+    }
+
+    /* =========================================================================
+       5. BESPOKE CARD #2: ASYMMETRIC ZIGZAG ATELIER POLAROID SPREAD (BRIDE & GROOM)
+       ========================================================================= */
+    .atelier-zigzag {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .atelier-person-row {
+      display: grid;
+      grid-template-columns: 162px 1fr;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .atelier-person-row.is-bride {
+      grid-template-columns: 1fr 162px;
+    }
+
+    .polaroid-square {
+      background: var(--alabaster);
+      padding: 7px 7px 16px;
+      border-radius: 4px;
+      box-shadow: 0 18px 36px rgba(15, 12, 9, 0.42);
+    }
+
+    .polaroid-square img {
+      width: 100%;
+      aspect-ratio: 1 / 1.06;
+      object-fit: cover;
+      object-position: center top;
+      border-radius: 2px;
+    }
+
+    .atelier-bio-plaque {
+      padding: 18px 16px;
+      border-radius: 14px;
+      background: rgba(34, 29, 24, 0.68);
+      border: 1px solid rgba(228, 210, 180, 0.28);
+      backdrop-filter: blur(12px);
+    }
+
+    .atelier-person-row.is-bride .atelier-bio-plaque {
+      text-align: right;
+    }
+
+    .bio-name {
+      font-family: var(--font-serif);
+      font-size: 25px;
+      font-weight: 600;
+      line-height: 1.12;
+      color: #ffffff;
+    }
+
+    .bio-parents {
+      margin-top: 8px;
+      font-size: 11.8px;
+      line-height: 1.55;
+      color: var(--ink-muted);
+    }
+
+    .bio-ig {
+      margin-top: 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: rgba(247, 243, 237, 0.12);
+      border: 1px solid rgba(228, 210, 180, 0.3);
+      font-size: 11px;
+      color: var(--bronze-light);
+    }
+
+    .bg-divider-script {
+      text-align: center;
+      padding: 6px 0;
+    }
+
+    @media (max-width: 380px) {
+      .atelier-person-row,
+      .atelier-person-row.is-bride {
+        grid-template-columns: 136px 1fr;
+      }
+      .atelier-person-row.is-bride .polaroid-square {
+        order: 2;
+      }
+      .atelier-person-row.is-bride .atelier-bio-plaque {
+        order: 1;
+      }
+    }
+
+    /* =========================================================================
+       6. BESPOKE CARD #3: QUARTER-DOME ARCHITECTURAL TICKET CARDS (ACARA)
+       ========================================================================= */
+    .ticket-stack {
+      margin-top: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .quarter-ticket-card {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1.22fr 0.92fr;
+      background: linear-gradient(135deg, rgba(64, 57, 48, 0.92), rgba(40, 35, 29, 0.95));
+      border: 1px solid rgba(228, 210, 180, 0.34);
+      border-radius: 20px;
+      box-shadow: 0 20px 42px rgba(16, 13, 10, 0.38);
+      overflow: hidden;
+    }
+
+    /* Ticket Perforation Seam & Semicircle Notches */
+    .ticket-left {
+      position: relative;
+      padding: 22px 18px 20px;
+      border-right: 1px dashed rgba(228, 210, 180, 0.35);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .ticket-left::before,
+    .ticket-left::after {
+      content: "";
+      position: absolute;
+      right: -9px;
+      width: 17px;
+      height: 17px;
+      border-radius: 50%;
+      background: #5c5347;
+      border: 1px solid rgba(228, 210, 180, 0.3);
+      z-index: 3;
+    }
+
+    .ticket-left::before { top: -9px; }
+    .ticket-left::after  { bottom: -9px; }
+
+    .ticket-script-title {
+      font-family: var(--font-script);
+      font-size: 36px;
+      color: var(--bronze-light);
+      line-height: 1;
+    }
+
+    .ticket-big-date {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin: 6px 0 8px;
+    }
+
+    .ticket-day-num {
+      font-family: var(--font-serif);
+      font-size: 52px;
+      font-weight: 600;
+      line-height: 0.92;
+      color: #ffffff;
+    }
+
+    .ticket-month-yr {
+      font-family: var(--font-serif);
+      font-size: 14px;
+      line-height: 1.25;
+      color: var(--bronze-light);
+      letter-spacing: 0.06em;
+    }
+
+    .ticket-meta {
+      font-size: 11.8px;
+      line-height: 1.55;
+      color: var(--ink-muted);
+    }
+
+    .ticket-meta strong {
+      color: #fffdf9;
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .ticket-map-btn {
+      margin-top: 12px;
+      align-self: flex-start;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--alabaster);
+      color: var(--espresso-dark);
+      font-size: 11.5px;
+      font-weight: 700;
+      transition: transform 0.25s ease;
+    }
+
+    .ticket-map-btn:hover {
+      transform: translateX(3px);
+    }
+
+    /* Sculpted Quarter-Dome Photo on Right of Ticket (just like Screenshot 1 bottom-right!) */
+    .ticket-dome-wrap {
+      padding: 12px 12px 0 10px;
+      display: flex;
+      align-items: flex-end;
+    }
+
+    .ticket-dome-photo {
+      width: 100%;
+      height: 196px;
+      border-radius: 130px 12px 0 0;
+      overflow: hidden;
+      border: 1.5px solid rgba(247, 243, 237, 0.5);
+      border-bottom: none;
+    }
+
+    .quarter-ticket-card.is-reverse .ticket-dome-photo {
+      border-radius: 12px 130px 0 0;
+    }
+
+    .ticket-dome-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 18%;
+    }
+
+    /* =========================================================================
+       7. BESPOKE CARD #4: CHAMFERED FOLDER-TAB LOVE JOURNAL STRIPS
+       ========================================================================= */
+    .journal-list {
+      margin-top: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .journal-folder-card {
+      background: rgba(247, 243, 237, 0.94);
+      color: var(--espresso-dark);
+      border-radius: 4px 18px 18px 18px;
+      padding: 16px;
+      display: grid;
+      grid-template-columns: 74px 1fr;
+      gap: 14px;
+      align-items: center;
+      box-shadow: 0 16px 34px rgba(18, 14, 10, 0.32);
+      border-left: 4px solid var(--bronze-deep);
+    }
+
+    .journal-thumb {
+      width: 74px;
+      height: 88px;
+      border-radius: 8px;
+      object-fit: cover;
+      object-position: center top;
+    }
+
+    .journal-tab {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--bronze-deep);
+      margin-bottom: 3px;
+    }
+
+    .journal-title {
+      font-family: var(--font-serif);
+      font-size: 21px;
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--espresso-dark);
+    }
+
+    .journal-desc {
+      margin-top: 5px;
+      font-size: 12px;
+      line-height: 1.58;
+      color: #564c40;
+    }
+
+    /* =========================================================================
+       8. ★ DUAL INTERACTIVE VIDEO SLIDESHOW & PHOTO SLIDESHOW (OUR GALLERY) ★
+       ========================================================================= */
+    .gallery-header-right {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    /* Part A: Widescreen 16:9 Prewedding Video Slideshow */
+    .video-slideshow-card {
+      border-radius: 14px;
+      padding: 8px;
+      background: rgba(31, 26, 21, 0.78);
+      border: 1px solid rgba(228, 210, 180, 0.36);
+      box-shadow: 0 22px 44px rgba(14, 11, 8, 0.48);
+    }
+
+    .video-viewport {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9.6;
+      border-radius: 9px;
+      overflow: hidden;
+      background: #1b1713;
+    }
+
+    .vid-slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.65s ease, visibility 0.65s ease;
+    }
+
+    .vid-slide.is-active {
+      opacity: 1;
+      visibility: visible;
+      z-index: 2;
+    }
+
+    .vid-slide video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .vid-top-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      z-index: 4;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: rgba(24, 20, 16, 0.72);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 250, 240, 0.24);
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--alabaster);
+    }
+
+    .vid-live-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #e5b976;
+      box-shadow: 0 0 8px #e5b976;
+    }
+
+    .vid-nav-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 5;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(25, 21, 17, 0.66);
+      border: 1px solid rgba(255, 250, 240, 0.34);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(6px);
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .vid-nav-arrow:hover {
+      background: rgba(45, 38, 31, 0.92);
+      transform: translateY(-50%) scale(1.06);
+    }
+
+    .vid-nav-arrow.prev { left: 9px; }
+    .vid-nav-arrow.next { right: 9px; }
+
+    .vid-controls-bar {
+      margin-top: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 2px 4px;
+    }
+
+    .vid-chapter-tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .vid-tab-btn {
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(228, 210, 180, 0.18);
+      transition: all 0.22s ease;
+    }
+
+    .vid-tab-btn.is-active {
+      background: var(--alabaster);
+      color: var(--espresso-dark);
+      border-color: var(--alabaster);
+    }
+
+    .vid-play-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(228, 210, 180, 0.18);
+      border: 1px solid rgba(228, 210, 180, 0.34);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--bronze-light);
+    }
+
+    /* Part B: Interactive Portrait Photo Slideshow + 8-Frame Contact Sheet (Screenshot 2!) */
+    .photo-gallery-title-row {
+      margin: 22px 0 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .photo-slideshow-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 4.6;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #2b251f;
+      border: 1.5px solid rgba(247, 243, 237, 0.44);
+      box-shadow: 0 20px 42px rgba(15, 12, 9, 0.42);
+    }
+
+    .ph-slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 0.8s ease;
+      pointer-events: none;
+    }
+
+    .ph-slide.is-active {
+      opacity: 1;
+      pointer-events: auto;
+      z-index: 2;
+    }
+
+    .ph-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 16%;
+      transform: scale(1.01);
+      transition: transform 5.5s ease;
+    }
+
+    .ph-slide.is-active img {
+      transform: scale(1.06);
+    }
+
+    .ph-bottom-hud {
+      position: absolute;
+      inset: auto 0 0 0;
+      z-index: 4;
+      padding: 28px 14px 12px;
+      background: linear-gradient(180deg, rgba(24, 20, 16, 0) 0%, rgba(24, 20, 16, 0.84) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .ph-caption {
+      font-family: var(--font-serif);
+      font-size: 15px;
+      color: #fffdf9;
+    }
+
+    .ph-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .ph-ctrl-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: rgba(247, 243, 237, 0.18);
+      border: 1px solid rgba(247, 243, 237, 0.38);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(6px);
+    }
+
+    .ph-counter {
+      font-family: var(--font-serif);
+      font-size: 13px;
+      letter-spacing: 0.12em;
+      color: var(--bronze-light);
+      padding: 0 4px;
+    }
+
+    /* 2x4 Studio Contact-Sheet Grid (Exact homage to Screenshot 2!) */
+    .contact-sheet-grid {
+      margin-top: 12px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 7px;
+    }
+
+    .sheet-cell {
+      position: relative;
+      aspect-ratio: 3 / 4.1;
+      border-radius: 4px;
+      overflow: hidden;
+      border: 1.5px solid rgba(247, 243, 237, 0.22);
+      cursor: pointer;
+      transition: transform 0.25s ease, border-color 0.25s ease, opacity 0.25s ease;
+      opacity: 0.76;
+    }
+
+    .sheet-cell.is-active,
+    .sheet-cell:hover {
+      opacity: 1;
+      border-color: var(--alabaster);
+      transform: translateY(-2px);
+    }
+
+    .sheet-cell img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 18%;
+    }
+
+    /* Lightbox Modal */
+    .lightbox-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(16, 13, 10, 0.92);
+      backdrop-filter: blur(12px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .lightbox-modal[hidden] {
+      display: none !important;
+    }
+
+    .lightbox-img {
+      max-width: min(92vw, 520px);
+      max-height: 82vh;
+      border-radius: 10px;
+      border: 2px solid rgba(247, 243, 237, 0.5);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: #ffffff;
+      font-size: 20px;
+    }
+
+    /* =========================================================================
+       9. BESPOKE CARD #5: SEGMENTED "SEND YOUR GIFT" (E-AMPLOP ⇄ SEND GIFT)
+       ========================================================================= */
+    .gift-switcher {
+      margin: 14px auto 18px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      max-width: 320px;
+      padding: 5px;
+      border-radius: 10px;
+      background: rgba(34, 29, 24, 0.72);
+      border: 1px solid rgba(228, 210, 180, 0.26);
+    }
+
+    .gift-tab-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 9px 12px;
+      border-radius: 7px;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+      transition: all 0.25s ease;
+    }
+
+    .gift-tab-btn.is-active {
+      background: rgba(168, 157, 141, 0.88);
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(15, 12, 9, 0.28);
+    }
+
+    .gift-panel[hidden] {
+      display: none !important;
+    }
+
+    .bank-pass-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Brushed Warm-Bronze Private Banking Pass (distinct from standard white bank box!) */
+    .bronze-pass-card {
+      padding: 18px 18px 16px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #544a3e 0%, #362f27 55%, #4b4136 100%);
+      border: 1px solid rgba(228, 210, 180, 0.42);
+      box-shadow: 0 16px 34px rgba(16, 13, 10, 0.36);
+      text-align: left;
+    }
+
+    .pass-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .pass-chip {
+      width: 34px;
+      height: 25px;
+      border-radius: 5px;
+      background: linear-gradient(135deg, #ebd6b3, #b59564);
+      border: 1px solid rgba(255, 255, 255, 0.45);
+    }
+
+    .pass-bank-name {
+      font-family: var(--font-serif);
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--bronze-light);
+    }
+
+    .pass-acc-num {
+      font-family: 'Courier New', monospace;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: #ffffff;
+    }
+
+    .pass-bottom-row {
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .pass-holder {
+      font-size: 11.8px;
+      color: var(--ink-muted);
+    }
+
+    .btn-copy-bronze {
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--alabaster);
+      color: var(--espresso-dark);
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+
+    /* Bespoke Parcel Luggage-Tag Card for Physical Gift Address */
+    .parcel-tag-card {
+      position: relative;
+      padding: 26px 20px 20px;
+      border-radius: 18px;
+      background: var(--alabaster);
+      color: var(--espresso-dark);
+      border: 1.5px solid var(--bronze);
+      text-align: center;
+      box-shadow: 0 18px 36px rgba(16, 13, 10, 0.34);
+    }
+
+    .parcel-eyelet {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      margin: -10px auto 12px;
+      background: #63584b;
+      border: 3px solid var(--bronze-deep);
+    }
+
+    /* =========================================================================
+       10. BESPOKE CARD #6: POSTCARD STAMP GUESTBOOK & RSVP
+       ========================================================================= */
+    .rsvp-atelier-box {
+      margin-top: 18px;
+      padding: 22px 18px;
+      border-radius: 18px;
+      background: rgba(34, 29, 24, 0.72);
+      border: 1px solid rgba(228, 210, 180, 0.32);
+      backdrop-filter: blur(12px);
+    }
+
+    .atelier-field {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 10px;
+      background: rgba(247, 243, 237, 0.94);
+      border: 1px solid rgba(199, 173, 132, 0.5);
+      color: var(--espresso-dark);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      margin-bottom: 10px;
+    }
+
+    .rsvp-status-pills {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .status-chip {
+      padding: 9px 10px;
+      border-radius: 10px;
+      border: 1px solid rgba(228, 210, 180, 0.34);
+      background: rgba(255, 255, 255, 0.06);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .status-chip.is-selected {
+      background: var(--bronze-light);
+      color: var(--espresso-dark);
+      border-color: var(--bronze-light);
+    }
+
+    .wish-postcard-list {
+      margin-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 310px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .wish-postcard {
+      position: relative;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: rgba(247, 243, 237, 0.95);
+      color: var(--espresso-dark);
+      border-left: 4px solid var(--espresso-soft);
+      text-align: left;
+    }
+
+    .wish-stamp-badge {
+      float: right;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #e6dac6;
+      color: #4a3f33;
+      font-size: 10px;
+      font-weight: 700;
+    }
+
+    .wish-author {
+      font-family: var(--font-serif);
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    .wish-msg {
+      margin-top: 4px;
+      font-size: 12.2px;
+      line-height: 1.55;
+      color: #4d4338;
+    }
+
+    /* =========================================================================
+       11. SPINNING VINYL DISC MUSIC BUTTON + COMPACT FLOATING NAVBAR
+           (Anchored cleanly inside 480px right column on Desktop >= 860px!)
+       ========================================================================= */
+    .vinyl-music-fab {
+      position: fixed;
+      bottom: 78px;
+      left: max(14px, calc(50% - 226px));
+      z-index: 65;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #d99ba8 0%, #c88695 26%, #181512 28%, #2e2924 46%, #12100e 68%, #2b2621 100%);
+      border: 2px solid rgba(247, 243, 237, 0.65);
+      box-shadow: 0 8px 22px rgba(10, 8, 6, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s ease, transform 0.3s ease;
+    }
+
+    .vinyl-music-fab.visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .vinyl-music-fab::after {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #fffdf9;
+    }
+
+    .vinyl-music-fab.is-playing {
+      animation: vinylSpin 5.5s linear infinite;
+    }
+
+    @keyframes vinylSpin {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+
+    .autoscroll-fab {
+      position: fixed;
+      bottom: 132px;
+      left: max(14px, calc(50% - 226px));
+      z-index: 65;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: rgba(247, 243, 237, 0.94);
+      border: 1px solid rgba(228, 210, 180, 0.5);
+      color: var(--espresso-dark);
+      box-shadow: 0 8px 22px rgba(10, 8, 6, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s ease, background 0.3s ease, color 0.3s ease;
+    }
+
+    .autoscroll-fab.visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .autoscroll-fab.is-scrolling {
+      background: var(--espresso-dark);
+      color: #f7f3ed;
+    }
+
+    .autoscroll-fab svg {
+      width: 18px;
+      height: 18px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    @media (min-width: 860px) {
+      .autoscroll-fab {
+        left: auto;
+        right: 420px;
+      }
+    }
+
+    .floating-nav {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translate(-50%, 24px);
+      width: calc(100% - 28px);
+      max-width: 440px;
+      z-index: 60;
+      padding: 7px 10px;
+      border-radius: 999px;
+      background: rgba(34, 29, 24, 0.88);
+      border: 1px solid rgba(228, 210, 180, 0.32);
+      backdrop-filter: blur(16px);
+      box-shadow: 0 14px 34px rgba(12, 10, 8, 0.48);
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 2px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+
+    .floating-nav.visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translate(-50%, 0);
+    }
+
+    .nav-pill-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      padding: 5px 2px;
+      border-radius: 999px;
+      font-size: 9.8px;
+      font-weight: 600;
+      color: rgba(247, 243, 237, 0.68);
+      transition: all 0.22s ease;
+    }
+
+    .nav-pill-item.active {
+      background: rgba(247, 243, 237, 0.92);
+      color: var(--espresso-dark);
+    }
+
+    /* Desktop >= 860px: Anchor BOTH Vinyl Disc & Floating Nav strictly inside Right 480px Column! */
+    @media (min-width: 860px) {
+      .vinyl-music-fab {
+        left: auto;
+        right: 420px;
+      }
+
+      .floating-nav {
+        left: auto;
+        right: 20px;
+        width: 440px;
+        transform: translateY(24px);
+      }
+
+      .floating-nav.visible {
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+
+<body class="locked">
+  <canvas id="dustCanvas" aria-hidden="true"></canvas>
+
+  <!-- Reusable Botanical Olive & Architectural Brass Corner SVG Symbol -->
+  <svg width="0" height="0" style="position:absolute;" aria-hidden="true">
+    <defs>
+      <g id="atelierCornerMotif">
+        <path d="M8 94 V24 C8 15 15 8 24 8 H94" fill="none" stroke="currentColor" stroke-width="1.3" opacity="0.72" />
+        <path d="M16 76 V28 C16 21 21 16 28 16 H76" fill="none" stroke="currentColor" stroke-width="0.75" opacity="0.45" />
+        <path d="M14 58 C26 44 42 30 62 18" fill="none" stroke="currentColor" stroke-width="1.2" />
+        <ellipse cx="28" cy="42" rx="9" ry="4" transform="rotate(-38 28 42)" fill="currentColor" opacity="0.46" />
+        <ellipse cx="42" cy="29" rx="9" ry="4" transform="rotate(-32 42 29)" fill="currentColor" opacity="0.46" />
+        <ellipse cx="35" cy="48" rx="8" ry="3.5" transform="rotate(18 35 48)" fill="currentColor" opacity="0.34" />
+        <circle cx="22" cy="22" r="2.6" fill="currentColor" />
+      </g>
+    </defs>
+  </svg>
+
+  <!-- OPENING WARM GREIGE STUDIO COVER OVERLAY -->
+  <div class="cover-overlay" id="coverOverlay">
+    <div class="cover-studio-halo" aria-hidden="true"></div>
+
+    <div class="cover-top">
+      <span class="cover-pill">The Wedding of</span>
+      <h1 class="cover-names">Rafka &amp; Nabila</h1>
+      <p class="cover-date">27 . 02 . 27</p>
+    </div>
+
+    <div class="cover-portrait-stage">
+      <img src="assets/studio-standing.jpg" alt="Rafka & Nabila Studio Portrait" />
+    </div>
+
+    <div class="cover-bottom">
+      <p class="cover-dear">Dear</p>
+      <p class="cover-guest" id="guestNameDisplay">Special Guest</p>
+      <button type="button" class="btn-open-atelier" id="openInviteBtn">
+        <span>Open Invitation</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- SPLIT-SCREEN LAYOUT -->
+  <div class="inv-layout">
+    <!-- LEFT COLUMN: STICKY DESKTOP SHOWCASE (>= 860px) -->
+    <aside class="desktop-showcase" aria-label="Showcase Desktop">
+      <img src="assets/street-walk.jpg" alt="" class="desk-bg-photo" aria-hidden="true" />
+      <div class="desk-scrim" aria-hidden="true"></div>
+
+      <div class="desk-editorial-stage">
+        <span class="desk-pill-tag">MOCHA ATELIER · TM-07</span>
+        <div class="desk-capsule-frame">
+          <img src="assets/studio-seated.jpg" alt="Rafka & Nabila" />
+        </div>
+        <span class="desk-script-sub">The Wedding of</span>
+        <h2 class="desk-couple-names">Rafka &amp; Nabila</h2>
+        <p class="desk-date-spaced">27 . 02 . 2027</p>
+        <p class="desk-quote">
+          “Setiap langkah sederhana menjadi abadi ketika ditempuh berdua dalam doa dan ketulusan kasih.”
+        </p>
+      </div>
+    </aside>
+
+    <!-- RIGHT COLUMN: MOBILE STAGE (480px) -->
+    <main class="invite-shell" id="inviteShell">
+
+      <!-- SECTION 01: TALL STADIUM CAPSULE WINDOW + FRAMELESS COUNTDOWN -->
+      <section class="inv-section sec-tint-taupe" id="salam">
+        <img src="assets/mocha-glasshouse.jpg" alt="" class="sec-bg-layer" aria-hidden="true" />
+        <div class="edge-ornament tl"><svg viewBox="0 0 104 104"><use href="#atelierCornerMotif" /></svg></div>
+        <div class="edge-ornament tr"><svg viewBox="0 0 104 104"><use href="#atelierCornerMotif" /></svg></div>
+        <div class="edge-ornament bl"><svg viewBox="0 0 104 104"><use href="#atelierCornerMotif" /></svg></div>
+        <div class="edge-ornament br"><svg viewBox="0 0 104 104"><use href="#atelierCornerMotif" /></svg></div>
+
+        <div class="sec-inner">
+          <article class="capsule-monolith lux-card" data-anim="bloom">
+            <div class="capsule-inner">
+              <div class="capsule-photo-top" id="capsuleMiniSlider">
+                <img src="assets/studio-seated.jpg" alt="Rafka & Nabila Seated" class="is-active" />
+                <img src="assets/studio-standing.jpg" alt="Rafka & Nabila Standing" />
+                <div class="capsule-photo-fade">
+                  <div class="capsule-names">
+                    Rafka
+                    <span class="capsule-amp">&amp;</span>
+                    Nabila
+                  </div>
+                </div>
+              </div>
+              <div class="capsule-verse-box">
+                <p class="capsule-verse-text">
+                  “Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari
+                  jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu
+                  rasa kasih dan sayang.”
+                </p>
+                <p class="capsule-verse-ref">(QS. Ar-Rum : 21)</p>
+              </div>
+            </div>
+          </article>
+
+          <div class="countdown-editorial" data-anim="bottom" style="--d:120ms;">
+            <h2 class="script-heading">Count The Date</h2>
+            <div class="cd-hairline-row" id="countdownBox">
+              <div class="cd-col" data-anim="left" style="--d:160ms;">
+                <span class="cd-num" id="cdDays">64</span>
+                <span class="cd-lbl">Days</span>
+              </div>
+              <div class="cd-col" data-anim="top" style="--d:220ms;">
+                <span class="cd-num" id="cdHours">18</span>
+                <span class="cd-lbl">Hours</span>
+              </div>
+              <div class="cd-col" data-anim="bottom" style="--d:280ms;">
+                <span class="cd-num" id="cdMins">45</span>
+                <span class="cd-lbl">Minutes</span>
+              </div>
+              <div class="cd-col" data-anim="right" style="--d:340ms;">
+                <span class="cd-num" id="cdSecs">12</span>
+                <span class="cd-lbl">Seconds</span>
+              </div>
+            </div>
+
+            <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=The+Wedding+of+Rafka+%26+Nabila&dates=20270227T013000Z/20270227T070000Z&details=Pernikahan+Rafka+%26+Nabila+-+The+Glasshouse+Atelier+Bandung"
+              target="_blank" rel="noopener noreferrer" class="btn-pill-cream">
+              <svg class="sf-ico" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" /><path d="M16 2v4M8 2v4M3 10h18" /></svg>
+              <span>Save to Calendar</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 02: ASYMMETRIC ZIGZAG ATELIER SPREAD (BRIDE & GROOM) -->
+      <section class="inv-section sec-tint-espresso" id="mempelai">
+        <img src="assets/mocha-glasshouse.jpg" alt="" class="sec-bg-layer" aria-hidden="true" />
+        <div class="edge-ornament tl"><svg viewBox="0 0 104 104"><use href="#atelierCornerMotif" /></svg></div>
+        <div class="edge-ornament tr"><svg viewBox="0 0 104 104"><use href="#atelierCornerMotif" /></svg></div>
+        <div class="edge-ornament bl"><svg viewBox="0 0 104 104"><use href="#atelierCornerMotif" /></svg></div>
+        <div class="edge-ornament br"><svg viewBox="0 0 104 104"><use href="#atelierCornerMotif" /></svg></div>
+
+        <div class="sec-inner atelier-zigzag">
+          <!-- Groom Left Polaroid + Right Plaque -->
+          <div class="atelier-person-row">
+            <div class="polaroid-square lux-card" data-anim="left">
+              <img src="assets/groom-studio.jpg" alt="Rafka Pratama" />
+            </div>
+            <div class="atelier-bio-plaque lux-card" data-anim="right" style="--d:100ms;">
+              <span class="eyebrow-spaced">The Groom</span>
+              <h3 class="bio-name">Rafka Pratama</h3>
+              <p class="bio-parents">
+                Putra Pertama dari<br />
+                Bpk. H. Hendra Wijaya &amp; Ibu Hj. Ratna Sari
+              </p>
+              <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="bio-ig">
+                <span>@rafkapratama</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="bg-divider-script" data-anim="bloom">
+            <h2 class="script-heading">Bride and Groom</h2>
+          </div>
+
+          <!-- Bride Left Plaque + Right Polaroid -->
+          <div class="atelier-person-row is-bride">
+            <div class="atelier-bio-plaque lux-card" data-anim="left">
+              <span class="eyebrow-spaced">The Bride</span>
+              <h3 class="bio-name">Nabila Ayudia</h3>
+              <p class="bio-parents">
+                Putri Kedua dari<br />
+                Bpk. Ir. Darmawan &amp; Ibu Dra. Laila Kusuma
+              </p>
+              <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="bio-ig">
+                <span>@nabilaayudia</span>
+              </a>
+            </div>
+            <div class="polaroid-square lux-card" data-anim="right" style="--d:100ms;">
+              <img src="assets/bride-studio.jpg" alt="Nabila Ayudia" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 03: QUARTER-DOME ARCHITECTURAL TICKET CARDS (ACARA) -->
+      <section class="inv-section sec-tint-greige" id="acara">
+        <div class="edge-ornament tl"><svg viewBox="0 0 104 104"><use href="#atelierCornerMotif" /></svg></div>
+        <div class="edge-ornament tr"><svg viewBox="0 0 104 104"><use href="#atelierCornerMotif" /></svg></div>
+        <div class="edge-ornament bl"><svg viewBox="0 0 104 104"><use href="#atelierCornerMotif" /></svg></div>
+        <div class="edge-ornament br"><svg viewBox="0 0 104 104"><use href="#atelierCornerMotif" /></svg></div>
+
+        <div class="sec-inner">
+          <div style="text-align:center;" data-anim="top">
+            <span class="eyebrow-spaced">Wedding Schedule</span>
+            <h2 class="script-heading">Save The Moment</h2>
+          </div>
+
+          <div class="ticket-stack">
+            <!-- Ticket 1: Akad Nikah -->
+            <article class="quarter-ticket-card lux-card" data-anim="diag-bl">
+              <div class="ticket-left">
+                <div>
+                  <h3 class="ticket-script-title">Akad Nikah</h3>
+                  <div class="ticket-big-date">
+                    <span class="ticket-day-num">27</span>
+                    <span class="ticket-month-yr">Sabtu<br />Februari 2027</span>
+                  </div>
+                  <p class="ticket-meta">
+                    <strong>08.30 – 10.30 WIB</strong>
+                    The Glasshouse Atelier<br />
+                    Jl. Ir. H. Juanda No. 118, Bandung
+                  </p>
+                </div>
+                <a href="https://maps.google.com/?q=Jl.+Ir.+H.+Juanda+Bandung" target="_blank" rel="noopener noreferrer"
+                  class="ticket-map-btn">
+                  <svg class="sf-ico" viewBox="0 0 24 24"><path d="M12 21s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11z" /><circle cx="12" cy="10" r="2.5" /></svg>
+                  <span>Google Maps</span>
+                </a>
+              </div>
+              <div class="ticket-dome-wrap">
+                <div class="ticket-dome-photo">
+                  <img src="assets/studio-seated.jpg" alt="Akad Nikah Rafka & Nabila" />
+                </div>
+              </div>
+            </article>
+
+            <!-- Ticket 2: Intimate Reception -->
+            <article class="quarter-ticket-card is-reverse lux-card" data-anim="diag-br" style="--d:120ms;">
+              <div class="ticket-left">
+                <div>
+                  <h3 class="ticket-script-title">Reception</h3>
+                  <div class="ticket-big-date">
+                    <span class="ticket-day-num">27</span>
+                    <span class="ticket-month-yr">Sabtu<br />Februari 2027</span>
+                  </div>
+                  <p class="ticket-meta">
+                    <strong>11.30 – 14.30 WIB</strong>
+                    Grand Conservatory Hall<br />
+                    Jl. Ir. H. Juanda No. 118, Bandung
+                  </p>
+                </div>
+                <a href="https://maps.google.com/?q=Jl.+Ir.+H.+Juanda+Bandung" target="_blank" rel="noopener noreferrer"
+                  class="ticket-map-btn">
+                  <svg class="sf-ico" viewBox="0 0 24 24"><path d="M12 21s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11z" /><circle cx="12" cy="10" r="2.5" /></svg>
+                  <span>Google Maps</span>
+                </a>
+              </div>
+              <div class="ticket-dome-wrap">
+                <div class="ticket-dome-photo">
+                  <img src="assets/studio-standing.jpg" alt="Reception Rafka & Nabila" />
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 04: CHAMFERED FOLDER-TAB LOVE JOURNAL -->
+      <section class="inv-section sec-tint-espresso" id="story">
+        <div class="edge-ornament tl"><svg viewBox="0 0 104 104"><use href="#atelierCornerMotif" /></svg></div>
+        <div class="edge-ornament tr"><svg viewBox="0 0 104 104"><use href="#atelierCornerMotif" /></svg></div>
+        <div class="edge-ornament bl"><svg viewBox="0 0 104 104"><use href="#atelierCornerMotif" /></svg></div>
+        <div class="edge-ornament br"><svg viewBox="0 0 104 104"><use href="#atelierCornerMotif" /></svg></div>
+
+        <div class="sec-inner">
+          <div style="text-align:center;" data-anim="top">
+            <span class="eyebrow-spaced">Love Journal</span>
+            <h2 class="script-heading">Our Story</h2>
+          </div>
+
+          <div class="journal-list">
+            <article class="journal-folder-card lux-card" data-anim="left">
+              <img src="assets/street-walk.jpg" alt="Chapter 01" class="journal-thumb" />
+              <div>
+                <span class="journal-tab">Chapter 01 · Oktober 2023</span>
+                <h3 class="journal-title">Pertemuan di Braga</h3>
+                <p class="journal-desc">
+                  Berawal dari diskusi proyek arsitektur dan desain interior di sebuah kedai kopi klasik sore hari.
+                </p>
+              </div>
+            </article>
+
+            <article class="journal-folder-card lux-card" data-anim="right" style="--d:100ms;">
+              <img src="assets/studio-seated.jpg" alt="Chapter 02" class="journal-thumb" />
+              <div>
+                <span class="journal-tab">Chapter 02 · Agustus 2025</span>
+                <h3 class="journal-title">Restu Dua Keluarga</h3>
+                <p class="journal-desc">
+                  Dua keluarga besar bertemu dalam suasana hangat dan menyepakati langkah menuju ikatan suci.
+                </p>
+              </div>
+            </article>
+
+            <article class="journal-folder-card lux-card" data-anim="left" style="--d:180ms;">
+              <img src="assets/studio-standing.jpg" alt="Chapter 03" class="journal-thumb" />
+              <div>
+                <span class="journal-tab">Chapter 03 · Februari 2027</span>
+                <h3 class="journal-title">Menuju Hari Bahagia</h3>
+                <p class="journal-desc">
+                  Mengikrarkan janji sehidup semati untuk membangun rumah tangga yang teduh dan penuh berkah.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 05: ★ DUAL INTERACTIVE VIDEO SLIDESHOW & PHOTO SLIDESHOW (OUR GALLERY) ★ -->
+      <section class="inv-section sec-tint-taupe" id="galeri">
+        <img src="assets/mocha-glasshouse.jpg" alt="" class="sec-bg-layer" aria-hidden="true" />
+        <div class="edge-ornament tl"><svg viewBox="0 0 104 104"><use href="#atelierCornerMotif" /></svg></div>
+        <div class="edge-ornament tr"><svg viewBox="0 0 104 104"><use href="#atelierCornerMotif" /></svg></div>
+        <div class="edge-ornament bl"><svg viewBox="0 0 104 104"><use href="#atelierCornerMotif" /></svg></div>
+        <div class="edge-ornament br"><svg viewBox="0 0 104 104"><use href="#atelierCornerMotif" /></svg></div>
+
+        <div class="sec-inner">
+          <div class="gallery-header-right" data-anim="top">
+            <span class="eyebrow-spaced">Prewedding Film Reel</span>
+            <span style="font-size:11px;color:var(--bronze-light);" id="vidCounterTxt">01 / 03</span>
+          </div>
+
+          <!-- 1. WIDESCREEN VIDEO SLIDESHOW CAROUSEL -->
+          <div class="video-slideshow-card lux-card" data-anim="bloom" id="videoSlideshow">
+            <div class="video-viewport" id="videoViewport">
+              <div class="vid-slide is-active" data-vid-title="01 · City Sidewalk Stroll">
+                <span class="vid-top-badge"><i class="vid-live-dot"></i> 01 · City Sidewalk Stroll</span>
+                <video src="assets/video-slide-1.mp4" poster="assets/street-walk.jpg" muted loop playsinline preload="metadata"></video>
+              </div>
+              <div class="vid-slide" data-vid-title="02 · Warm Studio Atelier">
+                <span class="vid-top-badge"><i class="vid-live-dot"></i> 02 · Warm Studio Atelier</span>
+                <video src="assets/video-slide-2.mp4" poster="assets/studio-seated.jpg" muted loop playsinline preload="metadata"></video>
+              </div>
+              <div class="vid-slide" data-vid-title="03 · Conservatory Portrait">
+                <span class="vid-top-badge"><i class="vid-live-dot"></i> 03 · Conservatory Portrait</span>
+                <video src="assets/video-slide-3.mp4" poster="assets/studio-standing.jpg" muted loop playsinline preload="metadata"></video>
+              </div>
+
+              <button type="button" class="vid-nav-arrow prev" id="vidPrevBtn" aria-label="Video Sebelumnya">‹</button>
+              <button type="button" class="vid-nav-arrow next" id="vidNextBtn" aria-label="Video Berikutnya">›</button>
+            </div>
+
+            <div class="vid-controls-bar">
+              <div class="vid-chapter-tabs" id="vidTabs">
+                <button type="button" class="vid-tab-btn is-active" data-vid-idx="0">Film 01</button>
+                <button type="button" class="vid-tab-btn" data-vid-idx="1">Film 02</button>
+                <button type="button" class="vid-tab-btn" data-vid-idx="2">Film 03</button>
+              </div>
+              <button type="button" class="vid-play-btn" id="vidPlayToggle">
+                <span id="vidPlayLabel">❚❚ Pause</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 2. PORTRAIT PHOTO SLIDESHOW + 8-FRAME CONTACT SHEET -->
+          <div class="photo-gallery-title-row" data-anim="right" style="--d:100ms;">
+            <span class="eyebrow-spaced">Portrait Slideshow</span>
+            <h2 class="script-heading" style="text-align:right;">Our Gallery</h2>
+          </div>
+
+          <div class="photo-slideshow-stage lux-card" data-anim="bottom" id="photoSlideshow">
+            <div class="ph-slide is-active" data-caption="Warm Studio Portrait · 01">
+              <img src="assets/studio-seated.jpg" alt="Gallery 1" data-lightbox />
+            </div>
+            <div class="ph-slide" data-caption="Minimalist Standing · 02">
+              <img src="assets/studio-standing.jpg" alt="Gallery 2" data-lightbox />
+            </div>
+            <div class="ph-slide" data-caption="City Boulevard Walk · 03">
+              <img src="assets/street-walk.jpg" alt="Gallery 3" data-lightbox />
+            </div>
+            <div class="ph-slide" data-caption="The Groom Atelier · 04">
+              <img src="assets/groom-studio.jpg" alt="Gallery 4" data-lightbox />
+            </div>
+            <div class="ph-slide" data-caption="The Bride Atelier · 05">
+              <img src="assets/bride-studio.jpg" alt="Gallery 5" data-lightbox />
+            </div>
+            <div class="ph-slide" data-caption="Intimate Gaze · 06">
+              <img src="assets/studio-seated.jpg" alt="Gallery 6" style="object-position:center 30%;" data-lightbox />
+            </div>
+            <div class="ph-slide" data-caption="Hand in Hand · 07">
+              <img src="assets/studio-standing.jpg" alt="Gallery 7" style="object-position:center 24%;" data-lightbox />
+            </div>
+            <div class="ph-slide" data-caption="Golden Afternoon · 08">
+              <img src="assets/street-walk.jpg" alt="Gallery 8" style="object-position:35% center;" data-lightbox />
+            </div>
+
+            <div class="ph-bottom-hud">
+              <span class="ph-caption" id="phCaptionTxt">Warm Studio Portrait · 01</span>
+              <div class="ph-controls">
+                <button type="button" class="ph-ctrl-btn" id="phPrevBtn" aria-label="Foto Sebelumnya">‹</button>
+                <span class="ph-counter" id="phCounterTxt">01 / 08</span>
+                <button type="button" class="ph-ctrl-btn" id="phNextBtn" aria-label="Foto Berikutnya">›</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 8-Frame Studio Contact Sheet (Tap any thumbnail to jump slideshow!) -->
+          <div class="contact-sheet-grid" id="photoThumbGrid" data-anim="bottom" style="--d:160ms;">
+            <button type="button" class="sheet-cell is-active" data-ph-idx="0"><img src="assets/studio-seated.jpg" alt="Thumb 1" /></button>
+            <button type="button" class="sheet-cell" data-ph-idx="1"><img src="assets/studio-standing.jpg" alt="Thumb 2" /></button>
+            <button type="button" class="sheet-cell" data-ph-idx="2"><img src="assets/street-walk.jpg" alt="Thumb 3" /></button>
+            <button type="button" class="sheet-cell" data-ph-idx="3"><img src="assets/groom-studio.jpg" alt="Thumb 4" /></button>
+            <button type="button" class="sheet-cell" data-ph-idx="4"><img src="assets/bride-studio.jpg" alt="Thumb 5" /></button>
+            <button type="button" class="sheet-cell" data-ph-idx="5"><img src="assets/studio-seated.jpg" alt="Thumb 6" style="object-position:center 32%;" /></button>
+            <button type="button" class="sheet-cell" data-ph-idx="6"><img src="assets/studio-standing.jpg" alt="Thumb 7" style="object-position:center 28%;" /></button>
+            <button type="button" class="sheet-cell" data-ph-idx="7"><img src="assets/street-walk.jpg" alt="Thumb 8" style="object-position:32% center;" /></button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 06: SEGMENTED "SEND YOUR GIFT" (E-AMPLOP ⇄ SEND GIFT) -->
+      <section class="inv-section sec-tint-greige" id="amplop">
+        <div class="edge-ornament tl"><svg viewBox="0 0 104 104"><use href="#atelierCornerMotif" /></svg></div>
+        <div class="edge-ornament tr"><svg viewBox="0 0 104 104"><use href="#atelierCornerMotif" /></svg></div>
+        <div class="edge-ornament bl"><svg viewBox="0 0 104 104"><use href="#atelierCornerMotif" /></svg></div>
+        <div class="edge-ornament br"><svg viewBox="0 0 104 104"><use href="#atelierCornerMotif" /></svg></div>
+
+        <div class="sec-inner" style="text-align:center;">
+          <div data-anim="top">
+            <h2 class="script-heading">Send Your Gift</h2>
+            <p style="margin-top:6px;font-size:12.2px;line-height:1.65;color:var(--ink-muted);">
+              Doa restu Anda merupakan karunia yang sangat berarti bagi kami. Namun jika memberi adalah ungkapan tanda
+              kasih, Anda dapat memilih fitur di bawah ini:
+            </p>
+          </div>
+
+          <div class="gift-switcher" data-anim="bloom">
+            <button type="button" class="gift-tab-btn is-active" data-gift-tab="eamplop">
+              <svg class="sf-ico" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2" /><path d="M2 10h20" /></svg>
+              <span>E-AMPLOP</span>
+            </button>
+            <button type="button" class="gift-tab-btn" data-gift-tab="sendgift">
+              <svg class="sf-ico" viewBox="0 0 24 24"><polyline points="20 12 20 22 4 22 4 12" /><rect x="2" y="7" width="20" height="5" /><path d="M12 22V7M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z" /></svg>
+              <span>SEND GIFT</span>
+            </button>
+          </div>
+
+          <!-- Panel 1: E-Amplop -->
+          <div class="gift-panel" id="panel-eamplop">
+            <div class="bank-pass-list">
+              <div class="bronze-pass-card lux-card" data-anim="left">
+                <div class="pass-top-row">
+                  <span class="pass-chip" aria-hidden="true"></span>
+                  <span class="pass-bank-name">BANK BCA</span>
+                </div>
+                <div class="pass-acc-num">7840 2918 55</div>
+                <div class="pass-bottom-row">
+                  <span class="pass-holder">a.n. Rafka Pratama</span>
+                  <button type="button" class="btn-copy-bronze" data-copy="7840291855">Salin Rekening</button>
+                </div>
+              </div>
+
+              <div class="bronze-pass-card lux-card" data-anim="right" style="--d:100ms;">
+                <div class="pass-top-row">
+                  <span class="pass-chip" aria-hidden="true"></span>
+                  <span class="pass-bank-name">MANDIRI</span>
+                </div>
+                <div class="pass-acc-num">1310 0482 9910</div>
+                <div class="pass-bottom-row">
+                  <span class="pass-holder">a.n. Nabila Ayudia</span>
+                  <button type="button" class="btn-copy-bronze" data-copy="131004829910">Salin Rekening</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel 2: Send Gift (Physical Parcel Tag) -->
+          <div class="gift-panel" id="panel-sendgift" hidden>
+            <div class="parcel-tag-card lux-card">
+              <div class="parcel-eyelet" aria-hidden="true"></div>
+              <span style="font-size:10.5px;font-weight:700;letter-spacing:0.2em;color:var(--bronze-deep);">ALAMAT PENGIRIMAN KADO</span>
+              <h3 style="font-family:var(--font-serif);font-size:24px;margin-top:6px;">Rafka &amp; Nabila</h3>
+              <p style="margin:8px 0 16px;font-size:12.5px;line-height:1.65;color:#4f4539;">
+                Cluster Dago Pakar Resort Blok C-14,<br />
+                Kec. Cimenyan, Kab. Bandung, Jawa Barat 40198<br />
+                Telp: 0812-3456-7890
+              </p>
+              <button type="button" class="btn-open-atelier" style="margin-top:0;padding:9px 22px;font-size:13px;"
+                data-copy="Rafka & Nabila — Cluster Dago Pakar Resort Blok C-14, Cimenyan, Bandung 40198 (0812-3456-7890)">
+                <span>Salin Alamat Pengiriman</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 07: POSTCARD GUESTBOOK, RSVP & CLOSING -->
+      <section class="inv-section sec-tint-espresso" id="ucapan" style="padding-bottom:108px;">
+        <img src="assets/mocha-glasshouse.jpg" alt="" class="sec-bg-layer" aria-hidden="true" />
+        <div class="edge-ornament tl"><svg viewBox="0 0 104 104"><use href="#atelierCornerMotif" /></svg></div>
+        <div class="edge-ornament tr"><svg viewBox="0 0 104 104"><use href="#atelierCornerMotif" /></svg></div>
+        <div class="edge-ornament bl"><svg viewBox="0 0 104 104"><use href="#atelierCornerMotif" /></svg></div>
+        <div class="edge-ornament br"><svg viewBox="0 0 104 104"><use href="#atelierCornerMotif" /></svg></div>
+
+        <div class="sec-inner">
+          <div style="text-align:center;" data-anim="top">
+            <span class="eyebrow-spaced">RSVP &amp; Wishes</span>
+            <h2 class="script-heading">Warm Wishes</h2>
+          </div>
+
+          <form class="rsvp-atelier-box lux-card" id="rsvpForm" data-anim="bottom">
+            <input type="text" id="rsvpName" class="atelier-field" placeholder="Nama Lengkap Anda" required />
+            <div class="rsvp-status-pills" id="statusPills">
+              <button type="button" class="status-chip is-selected" data-status="Hadir">✓ InsyaAllah Hadir</button>
+              <button type="button" class="status-chip" data-status="Doa Restu">✦ Kirim Doa Restu</button>
+            </div>
+            <textarea id="rsvpMsg" class="atelier-field" style="min-height:84px;resize:vertical;"
+              placeholder="Tuliskan ucapan & doa terbaik untuk Rafka & Nabila..." required></textarea>
+            <button type="submit" class="btn-pill-cream" style="width:100%;justify-content:center;margin-top:4px;">
+              <span>Kirim Ucapan &amp; Konfirmasi</span>
+            </button>
+          </form>
+
+          <div class="wish-postcard-list" id="wishesList" data-anim="bottom" style="--d:120ms;">
+            <article class="wish-postcard">
+              <span class="wish-stamp-badge">Hadir</span>
+              <div class="wish-author">Kevin &amp; Clarissa</div>
+              <p class="wish-msg">Selamat menempuh hidup baru Rafka &amp; Nabila! Semoga langgeng, hangat, dan bahagia selalu.</p>
+            </article>
+            <article class="wish-postcard">
+              <span class="wish-stamp-badge">Hadir</span>
+              <div class="wish-author">Keluarga Besar Studio Arsitek</div>
+              <p class="wish-msg">Barakallahu lakuma! Lancar sampai hari-H dan menjadi keluarga sakinah mawaddah warahmah.</p>
+            </article>
+          </div>
+
+          <footer style="margin-top:44px;text-align:center;" data-anim="bloom">
+            <span class="eyebrow-spaced">Thank You</span>
+            <h3 style="font-family:var(--font-serif);font-size:32px;margin-top:6px;">Rafka &amp; Nabila</h3>
+            <p style="margin-top:12px;font-size:11px;letter-spacing:0.2em;color:rgba(247,243,237,0.55);">
+              BESPOKE INVITATION BY UNDANGKA STUDIO
+            </p>
+          </footer>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- LIGHTBOX MODAL -->
+  <div class="lightbox-modal" id="lightboxModal" hidden>
+    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Tutup">×</button>
+    <img src="" alt="Preview Foto" class="lightbox-img" id="lightboxImg" />
+  </div>
+
+  <!-- SPINNING VINYL MUSIC PLAYER BUTTON -->
+  <button type="button" class="vinyl-music-fab" id="vinylMusicBtn" aria-label="Putar atau Jeda Musik" title="Musik Latar"></button>
+  <button type="button" class="autoscroll-fab" id="autoScrollBtn" aria-label="Auto Scroll" title="Jeda / Mulai Auto Scroll"></button>
+  <audio id="bgAudio" src="music.mp3" loop preload="auto"></audio>
+
+  <!-- FLOATING GLASS NAVIGATION -->
+  <nav class="floating-nav" id="floatingNav" aria-label="Navigasi Undangan">
+    <a href="#salam" class="nav-pill-item active" data-nav="salam">
+      <svg class="sf-ico" viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5V21h-6v-6H9v6H3z" /></svg>
+      <span>Home</span>
+    </a>
+    <a href="#mempelai" class="nav-pill-item" data-nav="mempelai">
+      <svg class="sf-ico" viewBox="0 0 24 24"><path d="M12 21s-7-4.5-9-8.5A5.2 5.2 0 0 1 12 7a5.2 5.2 0 0 1 9 5.5C19 16.5 12 21 12 21z" /></svg>
+      <span>Couple</span>
+    </a>
+    <a href="#acara" class="nav-pill-item" data-nav="acara">
+      <svg class="sf-ico" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" /><path d="M16 2v4M8 2v4M3 10h18" /></svg>
+      <span>Event</span>
+    </a>
+    <a href="#galeri" class="nav-pill-item" data-nav="galeri">
+      <svg class="sf-ico" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2" /><polygon points="10 9 15 12 10 15 10 9" /></svg>
+      <span>Slideshow</span>
+    </a>
+    <a href="#amplop" class="nav-pill-item" data-nav="amplop">
+      <svg class="sf-ico" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="14" rx="2" /><path d="M2 11h20" /></svg>
+      <span>Gift</span>
+    </a>
+    <a href="#ucapan" class="nav-pill-item" data-nav="ucapan">
+      <svg class="sf-ico" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" /></svg>
+      <span>Wishes</span>
+    </a>
+  </nav>
+
+  <script>
+    (function () {
+      // 1. Personalized Guest Name (?to=Nama+Tamu) & Custom Music Override
+      const params = new URLSearchParams(window.location.search);
+      const guestTo = params.get("to");
+      if (guestTo) {
+        document.getElementById("guestNameDisplay").textContent = guestTo;
+      }
+      const audio = document.getElementById("bgAudio");
+      const customMusic = params.get("music");
+      if (customMusic && audio) {
+        audio.src = customMusic;
+      }
+
+      // 2. Open Invitation + Spinning Vinyl Audio Controller
+      const cover = document.getElementById("coverOverlay");
+      const openBtn = document.getElementById("openInviteBtn");
+      const vinylBtn = document.getElementById("vinylMusicBtn");
+      const navBar = document.getElementById("floatingNav");
+
+      function setMusicPlaying(playing) {
+        vinylBtn.classList.toggle("is-playing", playing);
+      }
+
+      openBtn.addEventListener("click", () => {
+        cover.classList.add("is-opened");
+        document.body.classList.remove("locked");
+        vinylBtn.classList.add("visible");
+        autoScrollBtn.classList.add("visible");
+        navBar.classList.add("visible");
+        audio.play().then(() => setMusicPlaying(true)).catch(() => setMusicPlaying(false));
+        autoScrollTimer = setTimeout(startAutoScroll, 750);
+        requestAnimationFrame(() => window.dispatchEvent(new Event("scroll")));
+      });
+
+            vinylBtn.addEventListener("click", () => {
+        if (audio.paused) {
+          audio.play().then(() => setMusicPlaying(true)).catch(() => {});
+        } else {
+          audio.pause();
+          setMusicPlaying(false);
+        }
+      });
+
+      const autoScrollBtn = document.getElementById("autoScrollBtn");
+      let autoScrollActive = false;
+      let autoScrollRaf = null;
+      let autoScrollLastTs = 0;
+      let autoScrollPos = 0;
+      let autoScrollTimer = null;
+      const AUTO_SCROLL_SPEED = 44;
+
+      function syncAutoScrollBtn() {
+        autoScrollBtn.innerHTML = autoScrollActive
+          ? '<svg viewBox="0 0 24 24"><line x1="9" y1="6" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="18"/></svg>'
+          : '<svg viewBox="0 0 24 24"><path d="M12 5v14"/><path d="M7 14l5 5 5-5"/></svg>';
+        autoScrollBtn.classList.toggle("is-scrolling", autoScrollActive);
+        autoScrollBtn.setAttribute("aria-label", autoScrollActive ? "Jeda Auto Scroll" : "Mulai Auto Scroll");
+      }
+      syncAutoScrollBtn();
+
+      function stopAutoScroll() {
+        clearTimeout(autoScrollTimer);
+        autoScrollTimer = null;
+        autoScrollActive = false;
+        if (autoScrollRaf) cancelAnimationFrame(autoScrollRaf);
+        autoScrollRaf = null;
+        syncAutoScrollBtn();
+      }
+
+      function stepAutoScroll(ts) {
+        if (!autoScrollActive) return;
+        if (!autoScrollLastTs) autoScrollLastTs = ts;
+        const dt = Math.min(0.05, (ts - autoScrollLastTs) / 1000);
+        autoScrollLastTs = ts;
+        const maxY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+        if (autoScrollPos >= maxY - 1) {
+          stopAutoScroll();
+          return;
+        }
+        autoScrollPos = Math.min(maxY, autoScrollPos + AUTO_SCROLL_SPEED * dt);
+        window.scrollTo({ top: autoScrollPos, behavior: "instant" });
+        autoScrollRaf = requestAnimationFrame(stepAutoScroll);
+      }
+
+      function startAutoScroll() {
+        if (autoScrollActive) return;
+        autoScrollPos = window.scrollY;
+        autoScrollActive = true;
+        autoScrollLastTs = 0;
+        syncAutoScrollBtn();
+        autoScrollRaf = requestAnimationFrame(stepAutoScroll);
+      }
+
+      autoScrollBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        if (autoScrollActive) stopAutoScroll();
+        else startAutoScroll();
+      });
+
+      ["wheel", "touchstart", "keydown"].forEach((evt) => {
+        window.addEventListener(evt, () => {
+          if (autoScrollActive || autoScrollTimer) stopAutoScroll();
+        }, { passive: true });
+      });
+
+      // 3. Reversible IntersectionObserver + Edge Ornament Scroll Parallax
+
+      const sections = Array.from(document.querySelectorAll(".inv-section"));
+      const animNodes = Array.from(document.querySelectorAll("[data-anim], .lux-card"));
+      const navItems = Array.from(document.querySelectorAll(".nav-pill-item"));
+
+      const revObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+            } else {
+              entry.target.classList.remove("is-visible");
+            }
+          });
+        },
+        { threshold: 0.14, rootMargin: "0px 0px -6% 0px" }
+      );
+      animNodes.forEach((el) => revObserver.observe(el));
+
+      const secObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            entry.target.classList.toggle("is-inview", entry.isIntersecting);
+            if (entry.isIntersecting) {
+              const id = entry.target.id;
+              navItems.forEach((a) => a.classList.toggle("active", a.getAttribute("data-nav") === id));
+            }
+          });
+        },
+        { threshold: 0.18 }
+      );
+      sections.forEach((sec) => secObserver.observe(sec));
+
+      window.addEventListener(
+        "scroll",
+        () => {
+          const vh = window.innerHeight || 800;
+          sections.forEach((sec) => {
+            if (!sec.classList.contains("is-inview")) return;
+            const rect = sec.getBoundingClientRect();
+            const progress = (vh * 0.5 - (rect.top + rect.height * 0.5)) / vh;
+            const shift = Math.max(-14, Math.min(14, progress * 18));
+            sec.style.setProperty("--p-shift", `${shift.toFixed(1)}px`);
+          });
+        },
+        { passive: true }
+      );
+
+      // 4. Capsule Top Portrait Mini Crossfade
+      const capImgs = Array.from(document.querySelectorAll("#capsuleMiniSlider img"));
+      let capIdx = 0;
+      setInterval(() => {
+        capIdx = (capIdx + 1) % capImgs.length;
+        capImgs.forEach((im, i) => im.classList.toggle("is-active", i === capIdx));
+      }, 4500);
+
+      // 5. Countdown Timer
+      const targetTime = new Date("2027-02-27T08:30:00+07:00").getTime();
+      function tickCountdown() {
+        const diff = Math.max(0, targetTime - Date.now());
+        const d = Math.floor(diff / 86400000);
+        const h = Math.floor((diff % 86400000) / 3600000);
+        const m = Math.floor((diff % 3600000) / 60000);
+        const s = Math.floor((diff % 60000) / 1000);
+        document.getElementById("cdDays").textContent = String(d).padStart(2, "0");
+        document.getElementById("cdHours").textContent = String(h).padStart(2, "0");
+        document.getElementById("cdMins").textContent = String(m).padStart(2, "0");
+        document.getElementById("cdSecs").textContent = String(s).padStart(2, "0");
+      }
+      tickCountdown();
+      setInterval(tickCountdown, 1000);
+
+      // 6. ★ INTERACTIVE VIDEO SLIDESHOW CONTROLLER ★
+      const vidSlides = Array.from(document.querySelectorAll("#videoSlideshow .vid-slide"));
+      const vidTabs = Array.from(document.querySelectorAll("#vidTabs .vid-tab-btn"));
+      const vidPlayToggle = document.getElementById("vidPlayToggle");
+      const vidPlayLabel = document.getElementById("vidPlayLabel");
+      const vidCounterTxt = document.getElementById("vidCounterTxt");
+      let activeVid = 0;
+      let vidPaused = false;
+
+      function goToVideo(idx) {
+        activeVid = (idx + vidSlides.length) % vidSlides.length;
+        vidCounterTxt.textContent = `0${activeVid + 1} / 0${vidSlides.length}`;
+        vidSlides.forEach((sl, i) => {
+          const v = sl.querySelector("video");
+          const active = i === activeVid;
+          sl.classList.toggle("is-active", active);
+          if (v) {
+            if (active && !vidPaused) {
+              v.currentTime = 0;
+              v.play().catch(() => {});
+            } else {
+              v.pause();
+            }
+          }
+        });
+        vidTabs.forEach((tb, i) => tb.classList.toggle("is-active", i === activeVid));
+      }
+
+      document.getElementById("vidPrevBtn").addEventListener("click", () => goToVideo(activeVid - 1));
+      document.getElementById("vidNextBtn").addEventListener("click", () => goToVideo(activeVid + 1));
+      vidTabs.forEach((tb) => {
+        tb.addEventListener("click", () => goToVideo(Number(tb.getAttribute("data-vid-idx") || 0)));
+      });
+      vidPlayToggle.addEventListener("click", () => {
+        vidPaused = !vidPaused;
+        const curV = vidSlides[activeVid]?.querySelector("video");
+        if (curV) {
+          if (vidPaused) curV.pause();
+          else curV.play().catch(() => {});
+        }
+        vidPlayLabel.textContent = vidPaused ? "▶ Play" : "❚❚ Pause";
+      });
+
+      // Auto-advance Video Slideshow every 7 seconds while playing
+      setInterval(() => {
+        if (!vidPaused && !document.body.classList.contains("locked")) {
+          goToVideo(activeVid + 1);
+        }
+      }, 7000);
+      goToVideo(0);
+
+      // Swipe support on Video Viewport
+      const vidVp = document.getElementById("videoViewport");
+      let vTouchX = 0;
+      vidVp.addEventListener("touchstart", (e) => { vTouchX = e.touches[0]?.clientX || 0; }, { passive: true });
+      vidVp.addEventListener("touchend", (e) => {
+        const dx = (e.changedTouches[0]?.clientX || 0) - vTouchX;
+        if (Math.abs(dx) > 40) goToVideo(dx < 0 ? activeVid + 1 : activeVid - 1);
+      }, { passive: true });
+
+      // 7. ★ INTERACTIVE PHOTO SLIDESHOW + 8-FRAME CONTACT SHEET + LIGHTBOX ★
+      const phSlides = Array.from(document.querySelectorAll("#photoSlideshow .ph-slide"));
+      const phThumbs = Array.from(document.querySelectorAll("#photoThumbGrid .sheet-cell"));
+      const phCaptionTxt = document.getElementById("phCaptionTxt");
+      const phCounterTxt = document.getElementById("phCounterTxt");
+      let activePh = 0;
+
+      function goToPhoto(idx) {
+        activePh = (idx + phSlides.length) % phSlides.length;
+        phSlides.forEach((s, i) => s.classList.toggle("is-active", i === activePh));
+        phThumbs.forEach((t, i) => t.classList.toggle("is-active", i === activePh));
+        phCaptionTxt.textContent = phSlides[activePh].getAttribute("data-caption") || "";
+        phCounterTxt.textContent = `0${activePh + 1} / 0${phSlides.length}`;
+      }
+
+      document.getElementById("phPrevBtn").addEventListener("click", () => goToPhoto(activePh - 1));
+      document.getElementById("phNextBtn").addEventListener("click", () => goToPhoto(activePh + 1));
+      phThumbs.forEach((th) => {
+        th.addEventListener("click", () => goToPhoto(Number(th.getAttribute("data-ph-idx") || 0)));
+      });
+
+      let phAutoTimer = setInterval(() => {
+        if (!document.body.classList.contains("locked")) goToPhoto(activePh + 1);
+      }, 4200);
+
+      const phStage = document.getElementById("photoSlideshow");
+      let pTouchX = 0;
+      phStage.addEventListener("touchstart", (e) => { pTouchX = e.touches[0]?.clientX || 0; }, { passive: true });
+      phStage.addEventListener("touchend", (e) => {
+        const dx = (e.changedTouches[0]?.clientX || 0) - pTouchX;
+        if (Math.abs(dx) > 40) goToPhoto(dx < 0 ? activePh + 1 : activePh - 1);
+      }, { passive: true });
+
+      const lbModal = document.getElementById("lightboxModal");
+      const lbImg = document.getElementById("lightboxImg");
+      document.querySelectorAll("[data-lightbox]").forEach((im) => {
+        im.style.cursor = "zoom-in";
+        im.addEventListener("click", () => {
+          lbImg.src = im.getAttribute("src");
+          lbModal.hidden = false;
+        });
+      });
+      document.getElementById("lightboxClose").addEventListener("click", () => { lbModal.hidden = true; });
+      lbModal.addEventListener("click", (e) => { if (e.target === lbModal) lbModal.hidden = true; });
+
+      // 8. Segmented Gift Switcher (E-Amplop ⇄ Send Gift) + 1-Click Copy
+      const giftTabs = Array.from(document.querySelectorAll("[data-gift-tab]"));
+      giftTabs.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const target = btn.getAttribute("data-gift-tab");
+          giftTabs.forEach((b) => b.classList.toggle("is-active", b === btn));
+          document.getElementById("panel-eamplop").hidden = target !== "eamplop";
+          document.getElementById("panel-sendgift").hidden = target !== "sendgift";
+        });
+      });
+
+      document.querySelectorAll("[data-copy]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const val = btn.getAttribute("data-copy") || "";
+          navigator.clipboard?.writeText(val);
+          const prev = btn.textContent;
+          btn.textContent = "✓ Tersalin";
+          setTimeout(() => { btn.textContent = prev; }, 1600);
+        });
+      });
+
+      // 9. RSVP & Guestbook Postcard Submission
+      let selectedStatus = "Hadir";
+      const statusChips = Array.from(document.querySelectorAll("#statusPills .status-chip"));
+      statusChips.forEach((ch) => {
+        ch.addEventListener("click", () => {
+          selectedStatus = ch.getAttribute("data-status") || "Hadir";
+          statusChips.forEach((c) => c.classList.toggle("is-selected", c === ch));
+        });
+      });
+
+      document.getElementById("rsvpForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const nameEl = document.getElementById("rsvpName");
+        const msgEl = document.getElementById("rsvpMsg");
+        const name = nameEl.value.trim();
+        const msg = msgEl.value.trim();
+        if (!name || !msg) return;
+        const card = document.createElement("article");
+        card.className = "wish-postcard";
+        card.innerHTML = `<span class="wish-stamp-badge"></span><div class="wish-author"></div><p class="wish-msg"></p>`;
+        card.querySelector(".wish-stamp-badge").textContent = selectedStatus;
+        card.querySelector(".wish-author").textContent = name;
+        card.querySelector(".wish-msg").textContent = msg;
+        document.getElementById("wishesList").prepend(card);
+        msgEl.value = "";
+      });
+
+      // 10. Soft Floating Studio Dust Motes Canvas
+      const cvs = document.getElementById("dustCanvas");
+      const ctx = cvs.getContext("2d");
+      let cw = 0, ch = 0;
+      function resizeCvs() {
+        cw = cvs.width = window.innerWidth;
+        ch = cvs.height = window.innerHeight;
+      }
+      resizeCvs();
+      window.addEventListener("resize", resizeCvs);
+      const motes = Array.from({ length: 22 }, () => ({
+        x: Math.random() * 1400,
+        y: Math.random() * 1000,
+        r: 1 + Math.random() * 2.1,
+        vy: -0.18 - Math.random() * 0.25,
+        vx: (Math.random() - 0.5) * 0.22,
+        a: 0.14 + Math.random() * 0.28
+      }));
+      function drawDust() {
+        ctx.clearRect(0, 0, cw, ch);
+        motes.forEach((m) => {
+          m.x += m.vx;
+          m.y += m.vy;
+          if (m.y < -10) m.y = ch + 10;
+          if (m.x < -10) m.x = cw + 10;
+          if (m.x > cw + 10) m.x = -10;
+          ctx.beginPath();
+          ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(245, 233, 212, ${m.a})`;
+          ctx.fill();
+        });
+        requestAnimationFrame(drawDust);
+      }
+      drawDust();
+    })();
+  </script>
+</body>
+
+</html>

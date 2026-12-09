@@ -1,0 +1,154 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout
+  title="Generator Nama Tamu Undangan — Undangka Studio"
+  description="Buat daftar link nama tamu personal (?to=Nama+Tamu) beserta teks pengantar siap kirim ke WhatsApp."
+>
+  <style is:inline>
+    .gen-container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 40px 24px 80px;
+    }
+    .gen-grid {
+      margin-top: 28px;
+      display: grid;
+      grid-template-columns: 400px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+    .gen-card {
+      border-radius: 24px;
+      background: rgba(14, 17, 31, 0.9);
+      border: 1.2px solid rgba(255, 255, 255, 0.2);
+      padding: 26px;
+      backdrop-filter: blur(22px);
+    }
+    .gen-input,
+    .gen-textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      background: rgba(6, 8, 16, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      margin-top: 6px;
+      margin-bottom: 16px;
+    }
+    .gen-row {
+      padding: 14px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    @media (max-width: 860px) {
+      .gen-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+
+  <div class="ambient-layer" aria-hidden="true">
+    <div class="cyber-grid"></div>
+    <div class="aura aura-hero-cyan"></div>
+    <div class="aura aura-hero-pink"></div>
+  </div>
+
+  <div class="gen-container">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;">
+      <a href="../" class="btn-ghost-chrome btn-xs">← Kembali ke Beranda</a>
+      <a href="../admin/" class="btn-ghost-chrome btn-xs">Buka CMS Admin ↗</a>
+    </div>
+
+    <div class="section-header-center">
+      <div class="section-tag">
+        <span class="tag-dot"></span>
+        <span>UNDANGKA // CLIENT GUEST GENERATOR</span>
+      </div>
+      <h1 class="section-title chrome-text">GENERATOR LINK NAMA TAMU</h1>
+      <p class="section-subtitle">
+        Ketik daftar nama tamu undanganmu (1 baris 1 nama) untuk membuat link personal beserta
+        teks pengantar siap kirim ke WhatsApp.
+      </p>
+    </div>
+
+    <div class="gen-grid">
+      <div class="gen-card holo-border">
+        <label class="mono-cyan" for="clientUrl">1. LINK UNDANGANMU</label>
+        <input type="text" id="clientUrl" class="gen-input" placeholder="https://undangka.id/u/contoh-klien" value="https://undangka.id/u/contoh-klien" />
+
+        <label class="mono-cyan" for="clientCouple">2. NAMA MEMPELAI / ACARA</label>
+        <input type="text" id="clientCouple" class="gen-input" placeholder="Rafa & Nadia" value="Rafa & Nadia" />
+
+        <label class="mono-cyan" for="clientGuests">3. DAFTAR NAMA TAMU (1 BARIS 1 NAMA)</label>
+        <textarea id="clientGuests" class="gen-textarea" style="min-height:160px;" placeholder="Budi Santoso & Partner&#10;Dina Larasati&#10;Keluarga Besar Bapak Ahmad"></textarea>
+
+        <button type="button" class="btn-liquid-silver btn-block" id="generateLinksBtn">
+          <span>Buat Link Tamu ✦</span>
+        </button>
+      </div>
+
+      <div class="gen-card">
+        <span class="mono-cyan">[DAFTAR LINK SIAP SEBAR]</span>
+        <h2 style="font-family:var(--font-display);font-size:20px;margin:6px 0 16px;">Hasil Generator</h2>
+        <div id="clientResults">
+          <p style="color:var(--text-body);font-size:13.5px;">Belum ada nama tamu yang dimasukkan.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script is:inline>
+    document.getElementById("generateLinksBtn").addEventListener("click", () => {
+      const base = document.getElementById("clientUrl").value.trim().replace(/\/+$/, "");
+      const couple = document.getElementById("clientCouple").value.trim() || "Kami";
+      const list = document
+        .getElementById("clientGuests")
+        .value.split("\n")
+        .map((s) => s.trim())
+        .filter(Boolean);
+      const box = document.getElementById("clientResults");
+
+      if (!list.length) {
+        box.innerHTML = `<p style="color:#ff6b81;">Silakan ketik minimal 1 nama tamu.</p>`;
+        return;
+      }
+
+      box.innerHTML = list
+        .map((guest) => {
+          const url = `${base}?to=${encodeURIComponent(guest)}`;
+          const text = `Kepada Yth. ${guest},\n\nTanpa mengurangi rasa hormat, perkenankan kami mengundang Bapak/Ibu/Saudara/i untuk hadir di acara pernikahan kami (${couple}).\n\nInfo lengkap & lokasi acara dapat dilihat pada link berikut:\n${url}\n\nMerupakan suatu kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir.\nTerima kasih.`;
+          const waShare = `https://wa.me/?text=${encodeURIComponent(text)}`;
+          return `
+          <div class="gen-row">
+            <div>
+              <strong style="display:block;font-size:14.5px;">${guest}</strong>
+              <code style="font-size:11px;color:var(--cyan);word-break:break-all;">${url}</code>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn-ghost-chrome btn-xs" data-copy="${url.replace(/"/g, "&quot;")}">Salin Link</button>
+              <button type="button" class="btn-ghost-chrome btn-xs" data-copy="${text.replace(/"/g, "&quot;")}">Salin Teks WA</button>
+              <a href="${waShare}" target="_blank" class="btn-liquid-silver btn-xs">Kirim WA ↗</a>
+            </div>
+          </div>`;
+        })
+        .join("");
+
+      box.querySelectorAll("[data-copy]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          navigator.clipboard?.writeText(btn.getAttribute("data-copy"));
+          const orig = btn.textContent;
+          btn.textContent = "✓ Tersalin!";
+          setTimeout(() => (btn.textContent = orig), 1500);
+        });
+      });
+    });
+  </script>
+</BaseLayout>

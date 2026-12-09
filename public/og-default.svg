@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="40%" r="70%">
+      <stop offset="0%" stop-color="#141D35"/>
+      <stop offset="55%" stop-color="#090D1A"/>
+      <stop offset="100%" stop-color="#05070E"/>
+    </radialGradient>
+    <linearGradient id="chrome" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="50%" stop-color="#E2E8F0"/>
+      <stop offset="100%" stop-color="#94A3B8"/>
+    </linearGradient>
+    <linearGradient id="holo" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="35%" stop-color="#00F0FF"/>
+      <stop offset="70%" stop-color="#D8B4FE"/>
+      <stop offset="100%" stop-color="#FF4FD8"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect x="40" y="40" width="1120" height="550" rx="32" fill="none" stroke="url(#holo)" stroke-width="2.5" opacity="0.75"/>
+
+  <!-- Official Undangka 5-Layer Sacred Digital Portal Emblem -->
+  <g transform="translate(520, 66) scale(2.5)">
+    <path d="M 8 32 A 24 24 0 0 1 56 32 L 56 57 A 8 8 0 0 1 48 65 L 16 65 A 8 8 0 0 1 8 57 Z" fill="#0B1122" stroke="url(#holo)" stroke-width="3"/>
+    <path d="M 12 32 A 20 20 0 0 1 52 32 L 52 55.5 A 5.5 5.5 0 0 1 46.5 61 L 17.5 61 A 5.5 5.5 0 0 1 12 55.5 Z" fill="none" stroke="#00F0FF" stroke-width="0.8" opacity="0.55"/>
+    <path d="M 18 27 L 18 44 C 18 52.2 24.3 57.5 32 57.5 C 39.7 57.5 46 52.2 46 44 L 46 27" fill="none" stroke="url(#chrome)" stroke-width="4" stroke-linecap="round"/>
+    <path d="M 18 28 L 32 39.5 L 46 28" fill="none" stroke="#F5D487" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="32,36.8 34.8,39.6 32,42.4 29.2,39.6" fill="#FFFFFF"/>
+    <circle cx="29.3" cy="20.2" r="5.6" fill="none" stroke="#00F0FF" stroke-width="1.6"/>
+    <circle cx="34.7" cy="20.2" r="5.6" fill="none" stroke="#FF4FD8" stroke-width="1.6"/>
+    <path d="M 32 2.5 L 33.6 7.4 L 38.5 9 L 33.6 10.6 L 32 15.5 L 30.4 10.6 L 25.5 9 L 30.4 7.4 Z" fill="url(#holo)"/>
+  </g>
+
+  <text x="600" y="324" text-anchor="middle" fill="#FFFFFF" font-family="Georgia, serif" font-size="68" font-weight="bold" letter-spacing="10">UNDANGKA</text>
+  <text x="600" y="368" text-anchor="middle" fill="#00F0FF" font-family="sans-serif" font-size="18" font-weight="bold" letter-spacing="7">DIGITAL WEDDING STUDIO</text>
+  <text x="600" y="446" text-anchor="middle" fill="url(#holo)" font-family="sans-serif" font-size="44" font-weight="900">UNDANGAN DIGITAL TERIMA BERES ✦</text>
+  <text x="600" y="508" text-anchor="middle" fill="#94A3B8" font-family="sans-serif" font-size="23">Adat Nusantara × Modern Editorial Luxury · Live Preview &amp; Pesan via WhatsApp</text>
+</svg>

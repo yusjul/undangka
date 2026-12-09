@@ -1,0 +1,746 @@
+---
+/**
+ * ============================================================================
+ * UNDANGANTA — NO-CODE VISUAL ADMIN CMS (/admin)
+ * ============================================================================
+ * Mengelola seluruh website tanpa coding:
+ * 1. Katalog Tema & Upload File HTML Template + Thumbnail
+ * 2. Pesanan Undangan Klien (/u/[slug]) + OpenGraph Thumbnail WhatsApp Otomatis
+ * 3. Nomor WhatsApp, Kategori & FAQ
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import UndangkaLogo from '../components/UndangkaLogo.astro';
+---
+<BaseLayout title="Undangka CMS Studio — Kelola Katalog, Klien & OG WhatsApp Tanpa Coding">
+  <style is:inline>
+    .cms-wrapper { max-width: 1320px; margin: 0 auto; padding: 28px 24px 96px; }
+    .cms-topbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; padding: 18px 26px; border-radius: 22px; background: rgba(14, 17, 30, 0.92); border: 1.2px solid rgba(255, 255, 255, 0.22); backdrop-filter: blur(24px); }
+    .cms-status-badge { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px; background: rgba(0, 255, 163, 0.12); border: 1px solid rgba(0, 255, 163, 0.4); font-family: var(--font-mono); font-size: 11px; font-weight: 700; color: var(--mint); }
+    .cms-topbar-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+    .cms-tabs { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 10px; }
+    .cms-tab-btn { height: 44px; padding: 0 20px; border-radius: 999px; font-size: 13px; font-weight: 600; color: var(--text-body); background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.18); transition: all 0.2s; }
+    .cms-tab-btn.active { background: var(--liquid-silver-btn); color: #06070d; font-weight: 700; border-color: #ffffff; box-shadow: 0 4px 18px rgba(0, 240, 255, 0.3); }
+    .cms-panel { margin-top: 24px; }
+    .cms-panel[hidden] { display: none !important; }
+    .cms-grid-2 { display: grid; grid-template-columns: 430px 1fr; gap: 24px; align-items: start; }
+    .cms-card { border-radius: 24px; background: rgba(14, 17, 31, 0.9); border: 1.2px solid rgba(255, 255, 255, 0.2); padding: 26px; backdrop-filter: blur(22px); box-shadow: 0 20px 40px rgba(0, 0, 0, 0.55); }
+    .cms-card-title { font-family: var(--font-display); font-size: 20px; font-weight: 800; margin-bottom: 6px; }
+    .cms-card-sub { font-size: 13px; color: var(--text-body); margin-bottom: 20px; }
+    .form-group { margin-bottom: 15px; }
+    .form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .form-label { display: block; font-family: var(--font-mono); font-size: 10.5px; font-weight: 700; color: #cbd5e1; margin-bottom: 6px; }
+    .form-input, .form-select, .form-textarea { width: 100%; padding: 10px 14px; border-radius: 12px; background: rgba(6, 8, 16, 0.85); border: 1px solid rgba(255, 255, 255, 0.2); color: var(--text-primary); font-family: var(--font-sans); font-size: 13.5px; outline: none; }
+    .form-input:focus, .form-select:focus, .form-textarea:focus { border-color: var(--cyan); box-shadow: 0 0 12px rgba(0, 240, 255, 0.2); }
+    .form-textarea { min-height: 82px; resize: vertical; }
+    .form-hint { margin-top: 5px; font-size: 11px; color: var(--text-muted); }
+    .upload-box { padding: 12px; border-radius: 12px; background: rgba(255, 255, 255, 0.03); border: 1px dashed rgba(0, 240, 255, 0.4); }
+    .checkbox-line { display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 500; cursor: pointer; margin: 14px 0; }
+    .checkbox-line input { width: 17px; height: 17px; accent-color: var(--cyan); }
+    .cms-theme-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(255px, 1fr)); gap: 18px; }
+    .cms-theme-item { border-radius: 18px; background: rgba(8, 10, 19, 0.9); border: 1px solid rgba(255, 255, 255, 0.16); padding: 14px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
+    .cms-theme-thumb { height: 145px; border-radius: 12px; background: #0d111e; background-size: cover; background-position: center; border: 1px solid rgba(255, 255, 255, 0.12); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 12px; text-align: center; position: relative; }
+    .cms-item-actions { display: flex; gap: 8px; margin-top: 8px; }
+    .btn-danger-ghost { padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 600; color: #ff6b81; background: rgba(255, 107, 129, 0.1); border: 1px solid rgba(255, 107, 129, 0.35); }
+    .cms-empty-box { padding: 44px 24px; border-radius: 18px; border: 1.5px dashed rgba(0, 240, 255, 0.35); text-align: center; background: rgba(255, 255, 255, 0.02); }
+    .toast-bar { position: fixed; bottom: 24px; right: 24px; z-index: 200; padding: 14px 22px; border-radius: 14px; background: #0e1324; border: 1.5px solid var(--mint); color: var(--text-primary); font-weight: 600; font-size: 13.5px; box-shadow: 0 18px 36px rgba(0, 0, 0, 0.75); }
+    .toast-bar[hidden] { display: none !important; }
+    @media (max-width: 960px) { .cms-grid-2 { grid-template-columns: 1fr; } }
+  </style>
+
+  <div class="ambient-layer" aria-hidden="true">
+    <div class="cyber-grid"></div>
+    <div class="aura aura-hero-cyan"></div>
+    <div class="aura aura-hero-pink"></div>
+  </div>
+
+  <div class="cms-wrapper">
+    <header class="cms-topbar holo-border">
+      <div class="brand-group">
+        <span class="brand-emblem" aria-hidden="true">
+          <UndangkaLogo uid="cms" />
+        </span>
+        <div>
+          <div style="display:flex;align-items:center;gap:10px;">
+            <span class="brand-wordmark chrome-text">UNDANGKA CMS</span>
+            <span class="brand-badge">ASTRO + NO-CODE</span>
+          </div>
+          <p style="font-size:12px;color:var(--text-body);margin-top:2px;">
+            Kelola Katalog Tema, Buat Undangan Klien (OG WhatsApp Otomatis) &amp; Pengaturan WhatsApp tanpa coding.
+          </p>
+        </div>
+      </div>
+
+      <div class="cms-topbar-actions">
+        <a href="../" target="_blank" class="btn-ghost-chrome btn-sm">
+          <span>Lihat Website ↗</span>
+        </a>
+        <button type="button" class="btn-ghost-chrome btn-sm" id="downloadDataJsBtn">
+          <span>Unduh themes-data.js ↓</span>
+        </button>
+        <button type="button" class="btn-liquid-silver btn-sm" id="saveAllCmsBtn">
+          <span>Simpan ke Website ✦</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- NAVIGATION TABS -->
+    <nav class="cms-tabs" aria-label="Menu CMS">
+      <button type="button" class="cms-tab-btn active" data-tab="tab-katalog">◈ 1. Katalog &amp; Upload Tema</button>
+      <button type="button" class="cms-tab-btn" data-tab="tab-clients">✦ 2. Undangan Klien (OG WhatsApp)</button>
+      <button type="button" class="cms-tab-btn" data-tab="tab-kontak">⚡ 3. WhatsApp, Kategori &amp; FAQ</button>
+    </nav>
+
+    <!-- TAB 1: KATALOG TEMA -->
+    <section class="cms-panel" id="tab-katalog">
+      <div class="cms-grid-2">
+        <div class="cms-card holo-border">
+          <span class="mono-cyan" id="formModeLabel">[FORM KATALOG // TAMBAH TEMA BARU]</span>
+          <h2 class="cms-card-title chrome-text" id="formTitleHeading">Tambah Tema Undangan</h2>
+          <p class="cms-card-sub">
+            Upload gambar cover &amp; file <code>.html</code> template undangan custom Anda langsung dari sini.
+          </p>
+
+          <form id="themeForm">
+            <input type="hidden" id="editThemeIndex" value="-1" />
+            <div class="form-row-2">
+              <div class="form-group">
+                <label class="form-label" for="themeId">KODE TEMA</label>
+                <input type="text" id="themeId" class="form-input" placeholder="TM-01" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="themeCategory">KATEGORI</label>
+                <select id="themeCategory" class="form-select"></select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="themeTitle">NAMA TEMA UNDANGAN</label>
+              <input type="text" id="themeTitle" class="form-input" placeholder="Contoh: Ivory Blossom 01" required />
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label class="form-label" for="themeBadge">BADGE (OPSIONAL)</label>
+                <input type="text" id="themeBadge" class="form-input" placeholder="BESTSELLER" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="themeRating">RATING</label>
+                <input type="text" id="themeRating" class="form-input" value="4.9" />
+              </div>
+            </div>
+
+            <div class="form-group upload-box">
+              <label class="form-label" for="themeThumbFile">1. GAMBAR COVER / THUMBNAIL TEMA</label>
+              <input type="file" id="themeThumbFile" accept="image/*" class="form-input" style="margin-bottom:8px;" />
+              <input type="text" id="themeThumbnail" class="form-input" placeholder="/templates/tm-01/thumb.jpg" />
+            </div>
+
+            <div class="form-group upload-box">
+              <label class="form-label" for="themeHtmlFile">2. FILE HTML TEMPLATE UNDANGAN (LIVE PREVIEW)</label>
+              <input type="file" id="themeHtmlFile" accept=".html,.htm" class="form-input" style="margin-bottom:8px;" />
+              <input type="text" id="themePreviewUrl" class="form-input" placeholder="/templates/tm-01/index.html" />
+            </div>
+
+            <label class="checkbox-line">
+              <input type="checkbox" id="themeFeatured" />
+              <span>Jadikan Tema Unggulan (Border Holographic &amp; Tampil di HP Hero)</span>
+            </label>
+
+            <div style="display:flex;gap:10px;margin-top:16px;">
+              <button type="submit" class="btn-liquid-silver btn-block" id="submitThemeBtn">
+                <span>+ Tambahkan ke Katalog ✦</span>
+              </button>
+              <button type="button" class="btn-ghost-chrome btn-sm" id="cancelEditBtn" hidden>
+                <span>Batal</span>
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <div class="cms-card">
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:18px;">
+            <div>
+              <span class="mono-cyan">[DAFTAR KATALOG AKTIF]</span>
+              <h2 class="cms-card-title chrome-text">Katalog Tema Saat Ini (<span id="cmsThemeCount">0</span>)</h2>
+            </div>
+            <button type="button" class="btn-danger-ghost" id="clearAllThemesBtn">
+              Kosongkan Semua Katalog
+            </button>
+          </div>
+          <div id="cmsThemesContainer"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: PESANAN UNDANGAN KLIEN (/u/[slug]) + OG WHATSAPP OTOMATIS -->
+    <section class="cms-panel" id="tab-clients" hidden>
+      <div class="cms-grid-2">
+        <div class="cms-card holo-border">
+          <span class="mono-cyan">[CLIENT ORDER // OG WHATSAPP GENERATOR]</span>
+          <h2 class="cms-card-title chrome-text">Buat Undangan Klien</h2>
+          <p class="cms-card-sub">
+            Setiap klien yang ditambahkan di sini otomatis dibuatkan halaman statis
+            <code>/u/slug-klien</code> lengkap dengan <strong>OpenGraph Thumbnail WhatsApp</strong> saat
+            <code>npm run build</code>!
+          </p>
+
+          <form id="clientForm">
+            <div class="form-row-2">
+              <div class="form-group">
+                <label class="form-label" for="clSlug">SLUG LINK URL (/u/...)</label>
+                <input type="text" id="clSlug" class="form-input" placeholder="rafa-nadia" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="clCouple">NAMA PASANGAN</label>
+                <input type="text" id="clCouple" class="form-input" placeholder="Rafa & Nadia" required />
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label class="form-label" for="clDate">TANGGAL ACARA</label>
+                <input type="text" id="clDate" class="form-input" placeholder="Sabtu, 28 Nov 2026" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="clVenue">LOKASI / VENUE</label>
+                <input type="text" id="clVenue" class="form-input" placeholder="The Rinra, Makassar" required />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="clTemplateUrl">FILE TEMPLATE HTML KLIEN (DARI KATALOG / CUSTOM)</label>
+              <input type="text" id="clTemplateUrl" class="form-input" placeholder="/templates/adat-bugis/index.html" />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="clOgTitle">JUDUL SHARE WHATSAPP (OG:TITLE)</label>
+              <input type="text" id="clOgTitle" class="form-input" placeholder="The Wedding of Rafa & Nadia" />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="clOgDesc">DESKRIPSI SHARE WHATSAPP (OG:DESCRIPTION)</label>
+              <textarea id="clOgDesc" class="form-textarea" placeholder="Tanpa mengurangi rasa hormat, kami mengundang Bapak/Ibu/Saudara/i..."></textarea>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="clOgImage">THUMBNAIL SHARE WHATSAPP (OG:IMAGE URL)</label>
+              <input type="text" id="clOgImage" class="form-input" value="/og-default.svg" />
+            </div>
+
+            <button type="submit" class="btn-liquid-silver btn-block">
+              <span>+ Simpan Undangan Klien ✦</span>
+            </button>
+          </form>
+        </div>
+
+        <div class="cms-card">
+          <span class="mono-cyan">[DAFTAR LINK UNDANGAN KLIEN]</span>
+          <h2 class="cms-card-title chrome-text">Pesanan Klien Aktif (<span id="cmsClientCount">0</span>)</h2>
+          <p class="cms-card-sub">
+            Klik <strong>Buka Link</strong> untuk melihat halaman undangan klien.
+          </p>
+          <div id="cmsClientsContainer"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: WHATSAPP, KATEGORI & FAQ -->
+    <section class="cms-panel" id="tab-kontak" hidden>
+      <div class="cms-grid-2">
+        <div class="cms-card holo-border">
+          <span class="mono-cyan">[KONTAK &amp; KATEGORI FILTER]</span>
+          <h2 class="cms-card-title chrome-text">Nomor WhatsApp &amp; Kategori</h2>
+          <div class="form-group">
+            <label class="form-label" for="cfgWaNumber">NOMOR WHATSAPP ADMIN (FORMAT 628...)</label>
+            <input type="text" id="cfgWaNumber" class="form-input" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="cfgWaDisplay">TEKS TAMPILAN WHATSAPP DI FOOTER</label>
+            <input type="text" id="cfgWaDisplay" class="form-input" />
+          </div>
+          <div class="form-row-2">
+            <div class="form-group">
+              <label class="form-label" for="cfgEmail">EMAIL STUDIO</label>
+              <input type="text" id="cfgEmail" class="form-input" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="cfgLocation">LOKASI STUDIO</label>
+              <input type="text" id="cfgLocation" class="form-input" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="cfgCategories">DAFTAR KATEGORI FILTER KATALOG (PISAH KOMA)</label>
+            <textarea id="cfgCategories" class="form-textarea"></textarea>
+          </div>
+        </div>
+
+        <div class="cms-card">
+          <span class="mono-cyan">[EDITOR FAQ]</span>
+          <h2 class="cms-card-title chrome-text">Pertanyaan yang Sering Diajukan (FAQ)</h2>
+          <div id="cmsFaqEditor"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="toast-bar" id="cmsToast" hidden>✓ Perubahan berhasil disimpan!</div>
+
+  <script is:inline src="../js/themes-data.js"></script>
+  <script is:inline>
+    (function () {
+      const STORAGE_KEY = "UNDANGANTA_CMS_DATA_V1";
+      let serverMode = "browser"; // 'astro' | 'php' | 'browser'
+
+      function getInitialConfig() {
+        const base = window.UNDANGANTA_CONFIG || {};
+        try {
+          const saved = localStorage.getItem(STORAGE_KEY);
+          if (saved) {
+            const parsed = JSON.parse(saved);
+            if (Array.isArray(base.themes)) {
+              const savedThemes = Array.isArray(parsed.themes) ? parsed.themes : [];
+              const existingIds = new Set(savedThemes.map((t) => t && t.id));
+              const oldDefaultThumbs = [
+                "cover-bg.jpg",
+                "glasshouse-bg.jpg",
+                "makassar-cover-bg.jpg",
+                "couple-portrait.jpg",
+                "garden-couple.jpg",
+                "makassar-couple.jpg"
+              ];
+              base.themes.forEach((bt) => {
+                if (!bt || !bt.id) return;
+                if (!existingIds.has(bt.id)) {
+                  savedThemes.push(bt);
+                } else {
+                  const sItem = savedThemes.find((t) => t && t.id === bt.id);
+                  if (sItem) {
+                    if (bt.id === "TM-04" && String(sItem.previewUrl || "").includes("royal-andalusia")) {
+                      Object.assign(sItem, bt);
+                    }
+                    if (!sItem.thumbnail || oldDefaultThumbs.some((bg) => String(sItem.thumbnail).endsWith(bg))) {
+                      sItem.thumbnail = bt.thumbnail;
+                    }
+                    if (!sItem.heroImage && bt.heroImage) sItem.heroImage = bt.heroImage;
+                  }
+                }
+              });
+              parsed.themes = savedThemes;
+            }
+            if (parsed.email === "halo@undanganta.id" && base.email) {
+              parsed.email = base.email;
+            }
+            if (
+              Array.isArray(parsed.faqs) &&
+              Array.isArray(base.faqs) &&
+              parsed.faqs.some((f) => /undanganta|custom eksklusif/i.test(`${f?.question || ""} ${f?.answer || ""}`))
+            ) {
+              parsed.faqs = base.faqs;
+            }
+            if (
+              Array.isArray(parsed.reviews) &&
+              Array.isArray(base.reviews) &&
+              parsed.reviews.some((r) => /undanganta|paket pro/i.test(`${r?.quote || ""} ${r?.meta || ""}`))
+            ) {
+              parsed.reviews = base.reviews;
+            }
+            return Object.assign({}, base, parsed);
+          }
+        } catch (e) {}
+        return JSON.parse(JSON.stringify(base));
+      }
+
+      let state = getInitialConfig();
+      if (!Array.isArray(state.themes)) state.themes = [];
+      if (!Array.isArray(state.clients)) state.clients = [];
+      if (!Array.isArray(state.categories) || !state.categories.length) {
+        state.categories = ["Semua Tema", "Floral Romantic", "Luxury Gold", "Adat Nusantara", "Minimalis", "Custom"];
+      }
+
+      function showToast(msg) {
+        const t = document.getElementById("cmsToast");
+        t.textContent = msg;
+        t.hidden = false;
+        setTimeout(() => (t.hidden = true), 3200);
+      }
+
+      async function checkServerMode() {
+        try {
+          const r1 = await fetch("/api/cms?action=status");
+          const d1 = await r1.json();
+          if (d1 && d1.ok) {
+            serverMode = "astro";
+            return;
+          }
+        } catch (e) {}
+        try {
+          const r2 = await fetch("api/cms.php?action=status");
+          const d2 = await r2.json();
+          if (d2 && d2.ok) {
+            serverMode = "php";
+            return;
+          }
+        } catch (e) {}
+        serverMode = "browser";
+      }
+
+      async function persistState(silent = false) {
+        collectSettingsFromInputs();
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+
+        if (serverMode === "astro") {
+          try {
+            const res = await fetch("/api/cms?action=save", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(state)
+            });
+            const d = await res.json();
+            if (d && d.ok) {
+              if (!silent) showToast("✓ Tersimpan langsung ke src/data/cms.json & public/js/themes-data.js!");
+              return;
+            }
+          } catch (e) {}
+        } else if (serverMode === "php") {
+          try {
+            const res = await fetch("api/cms.php?action=save", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(state)
+            });
+            const d = await res.json();
+            if (d && d.ok) {
+              if (!silent) showToast("✓ Tersimpan langsung ke js/themes-data.js!");
+              return;
+            }
+          } catch (e) {}
+        }
+
+        if (!silent) showToast("✓ Tersimpan di browser!");
+      }
+
+      function downloadThemesDataJs() {
+        collectSettingsFromInputs();
+        const pretty = JSON.stringify(state, null, 2);
+        const content = "window.UNDANGANTA_CONFIG = " + pretty + ";\n";
+        const blob = new Blob([content], { type: "application/javascript;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "themes-data.js";
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast("✓ File themes-data.js berhasil diunduh!");
+      }
+
+      function renderCategorySelect() {
+        const sel = document.getElementById("themeCategory");
+        const cats = state.categories.filter((c) => c !== "Semua Tema");
+        sel.innerHTML = cats.map((c) => `<option value="${c}">${c}</option>`).join("");
+      }
+
+      const APP_ROOT = window.location.pathname.replace(/\/admin(\/index\.html|\/)?$/i, "/");
+      function resolveAdminAsset(u) {
+        if (!u) return "";
+        const s = String(u).trim();
+        if (/^(https?:|data:|blob:)/i.test(s)) return s;
+        const clean = s.replace(/^(\.\.\/|\.\/)+/, "").replace(/^\/+/, "");
+        return `${APP_ROOT}${clean}`;
+      }
+
+      function renderCmsThemes() {
+        const container = document.getElementById("cmsThemesContainer");
+        document.getElementById("cmsThemeCount").textContent = state.themes.length;
+
+        if (state.themes.length === 0) {
+          container.innerHTML = `
+            <div class="cms-empty-box">
+              <span class="slot-star">✦</span>
+              <h3 style="margin-top:8px;font-family:var(--font-display);font-size:18px;">Katalog Masih Kosong</h3>
+              <p style="margin-top:6px;font-size:13px;color:var(--text-body);max-width:440px;margin-left:auto;margin-right:auto;">
+                Sesuai permintaan Anda, katalog dikosongkan. Gunakan formulir di sebelah kiri untuk mengunggah tema custom Anda kapan saja tanpa coding.
+              </p>
+            </div>`;
+          return;
+        }
+
+        container.innerHTML = `<div class="cms-theme-list">
+          ${state.themes
+            .map((t, idx) => {
+              const thumbUrl = resolveAdminAsset(t.thumbnail);
+              const bg = thumbUrl ? `style="background-image:url('${thumbUrl}')"` : "";
+              const pvHref = `${APP_ROOT}preview/?id=${encodeURIComponent(t.id || "")}`;
+              return `
+              <div class="cms-theme-item ${t.featured ? "holo-border" : ""}">
+                <div>
+                  <div class="cms-theme-thumb" ${bg}>
+                    ${t.badge ? `<span class="theme-badge-pill">${t.badge}</span>` : ""}
+                    ${!t.thumbnail ? `<span class="slot-star">✦</span><small class="mono-cyan">${t.id}</small>` : ""}
+                  </div>
+                  <div style="margin-top:12px;">
+                    <div style="display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:10px;color:var(--cyan);">
+                      <span>[${t.id}] · ${t.category}</span>
+                      <span style="color:#fde047;">★ ${t.rating || "4.9"}</span>
+                    </div>
+                    <div style="display:flex;justify-content:space-between;align-items:baseline;margin-top:4px;">
+                      <strong style="font-size:16px;">${t.title}</strong>
+                    </div>
+                    <p style="font-size:11px;color:var(--text-muted);margin-top:4px;word-break:break-all;">
+                      Preview: <code>${t.previewUrl || "(Belum diisi)"}</code>
+                    </p>
+                  </div>
+                </div>
+                <div class="cms-item-actions">
+                  <a href="${pvHref}" target="_blank" rel="noopener noreferrer" class="btn-ghost-chrome btn-xs" style="text-align:center;">Preview ↗</a>
+                  <button type="button" class="btn-ghost-chrome btn-xs" style="flex:1;" data-edit-idx="${idx}">Edit Tema</button>
+                  <button type="button" class="btn-danger-ghost" data-del-idx="${idx}">Hapus</button>
+                </div>
+              </div>`;
+            })
+            .join("")}
+        </div>`;
+
+        container.querySelectorAll("[data-edit-idx]").forEach((btn) => {
+          btn.addEventListener("click", () => loadThemeIntoForm(Number(btn.getAttribute("data-edit-idx"))));
+        });
+        container.querySelectorAll("[data-del-idx]").forEach((btn) => {
+          btn.addEventListener("click", async () => {
+            state.themes.splice(Number(btn.getAttribute("data-del-idx")), 1);
+            renderCmsThemes();
+            await persistState();
+          });
+        });
+      }
+
+      function loadThemeIntoForm(idx) {
+        const t = state.themes[idx];
+        if (!t) return;
+        document.getElementById("editThemeIndex").value = String(idx);
+        document.getElementById("themeId").value = t.id || "";
+        document.getElementById("themeCategory").value = t.category || state.categories[1] || "";
+        document.getElementById("themeTitle").value = t.title || "";
+        document.getElementById("themeBadge").value = t.badge || "";
+        document.getElementById("themeRating").value = t.rating || "4.9";
+        document.getElementById("themeThumbnail").value = t.thumbnail || "";
+        document.getElementById("themePreviewUrl").value = t.previewUrl || "";
+        document.getElementById("themeFeatured").checked = Boolean(t.featured);
+        document.getElementById("submitThemeBtn").querySelector("span").textContent = "Update Tema ✦";
+        document.getElementById("cancelEditBtn").hidden = false;
+      }
+
+      function resetThemeForm() {
+        document.getElementById("themeForm").reset();
+        document.getElementById("editThemeIndex").value = "-1";
+        const nextNum = String(state.themes.length + 1).padStart(2, "0");
+        document.getElementById("themeId").value = `TM-${nextNum}`;
+        document.getElementById("themeRating").value = "4.9";
+        document.getElementById("submitThemeBtn").querySelector("span").textContent = "+ Tambahkan ke Katalog ✦";
+        document.getElementById("cancelEditBtn").hidden = true;
+      }
+
+      document.getElementById("themeForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const idx = Number(document.getElementById("editThemeIndex").value);
+        const id = document.getElementById("themeId").value.trim() || "TM-01";
+        const title = document.getElementById("themeTitle").value.trim();
+        const slug = id.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+
+        let thumbnail = document.getElementById("themeThumbnail").value.trim();
+        let previewUrl = document.getElementById("themePreviewUrl").value.trim();
+        const existingMusicUrl = idx >= 0 && state.themes[idx] ? (state.themes[idx].musicUrl || "") : "";
+
+        const thumbFile = document.getElementById("themeThumbFile").files[0];
+        const htmlFile = document.getElementById("themeHtmlFile").files[0];
+
+        // Extract folder slug from existing previewUrl if editing an existing template (e.g. adat-bugis or enchanted-garden)
+        const matchFolder = previewUrl.match(/templates\/([^/]+)\//);
+        const targetSlug = matchFolder ? matchFolder[1] : slug;
+
+        if ((thumbFile || htmlFile) && serverMode === "astro") {
+          const payload = { slug: targetSlug };
+          if (thumbFile) {
+            payload.thumbnailName = thumbFile.name;
+            payload.thumbnailBase64 = await new Promise((res) => {
+              const r = new FileReader();
+              r.onload = () => res(r.result);
+              r.readAsDataURL(thumbFile);
+            });
+          }
+          if (htmlFile) {
+            payload.htmlContent = await htmlFile.text();
+          }
+          try {
+            const up = await fetch("/api/cms?action=upload-json", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(payload)
+            });
+            const upData = await up.json();
+            if (upData && upData.ok) {
+              if (upData.thumbnailUrl) thumbnail = upData.thumbnailUrl;
+              if (upData.previewUrl) previewUrl = upData.previewUrl;
+            }
+          } catch (err) {}
+        }
+
+        const item = {
+          id,
+          title,
+          category: document.getElementById("themeCategory").value,
+          badge: document.getElementById("themeBadge").value.trim(),
+          rating: document.getElementById("themeRating").value.trim() || "4.9",
+          thumbnail,
+          previewUrl,
+          ...(existingMusicUrl ? { musicUrl: existingMusicUrl } : {}),
+          featured: document.getElementById("themeFeatured").checked
+        };
+
+        if (idx >= 0 && idx < state.themes.length) state.themes[idx] = item;
+        else state.themes.push(item);
+
+        resetThemeForm();
+        renderCmsThemes();
+        await persistState();
+      });
+
+      document.getElementById("cancelEditBtn").addEventListener("click", resetThemeForm);
+      document.getElementById("clearAllThemesBtn").addEventListener("click", async () => {
+        state.themes = [];
+        resetThemeForm();
+        renderCmsThemes();
+        await persistState();
+      });
+
+      // Render Clients List (/u/[slug])
+      function renderCmsClients() {
+        const box = document.getElementById("cmsClientsContainer");
+        document.getElementById("cmsClientCount").textContent = state.clients.length;
+
+        if (!state.clients.length) {
+          box.innerHTML = `<div class="cms-empty-box"><p>Belum ada pesanan klien.</p></div>`;
+          return;
+        }
+
+        box.innerHTML = state.clients
+          .map(
+            (c, idx) => `
+          <div style="padding:16px;border-radius:16px;background:rgba(8,10,19,0.88);border:1px solid rgba(255,255,255,0.16);margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+            <div>
+              <span class="mono-cyan">/u/${c.slug}</span>
+              <h4 style="font-size:17px;margin-top:2px;">${c.coupleName}</h4>
+              <p style="font-size:12px;color:var(--text-body);">${c.eventDate} · ${c.venue}</p>
+              <p style="font-size:11px;color:var(--lavender);margin-top:4px;">OG WhatsApp: <code>${c.ogTitle}</code></p>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <a href="/u/${c.slug}" target="_blank" class="btn-ghost-chrome btn-xs">Buka Link ↗</a>
+              <button type="button" class="btn-danger-ghost" data-del-client="${idx}">Hapus</button>
+            </div>
+          </div>`
+          )
+          .join("");
+
+        box.querySelectorAll("[data-del-client]").forEach((btn) => {
+          btn.addEventListener("click", async () => {
+            state.clients.splice(Number(btn.getAttribute("data-del-client")), 1);
+            renderCmsClients();
+            await persistState();
+          });
+        });
+      }
+
+      document.getElementById("clientForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const slug = document.getElementById("clSlug").value.trim().toLowerCase().replace(/[^a-z0-9_-]+/g, "-");
+        const coupleName = document.getElementById("clCouple").value.trim();
+        const eventDate = document.getElementById("clDate").value.trim();
+        const venue = document.getElementById("clVenue").value.trim();
+        const templateUrl = document.getElementById("clTemplateUrl").value.trim();
+        const ogTitle = document.getElementById("clOgTitle").value.trim() || `The Wedding of ${coupleName} — ${eventDate}`;
+        const ogDescription =
+          document.getElementById("clOgDesc").value.trim() ||
+          `Tanpa mengurangi rasa hormat, kami mengundang Bapak/Ibu/Saudara/i untuk hadir di acara pernikahan kami (${coupleName}).`;
+        const ogImage = document.getElementById("clOgImage").value.trim() || "/og-default.svg";
+
+        const existingIdx = state.clients.findIndex((c) => c.slug === slug);
+        const item = { slug, coupleName, eventDate, venue, templateUrl, ogTitle, ogDescription, ogImage };
+        if (existingIdx >= 0) state.clients[existingIdx] = item;
+        else state.clients.push(item);
+
+        document.getElementById("clientForm").reset();
+        document.getElementById("clOgImage").value = "/og-default.svg";
+        renderCmsClients();
+        await persistState();
+      });
+
+      function renderContactAndFaqEditor() {
+        document.getElementById("cfgWaNumber").value = state.whatsappNumber || "6281234567890";
+        document.getElementById("cfgWaDisplay").value = state.whatsappDisplay || "+62 812-3456-7890";
+        document.getElementById("cfgEmail").value = state.email || "halo@undangka.id";
+        document.getElementById("cfgLocation").value = state.location || "Makassar, Indonesia";
+        document.getElementById("cfgCategories").value = (state.categories || []).join(", ");
+
+        const faqBox = document.getElementById("cmsFaqEditor");
+        faqBox.innerHTML = (state.faqs || [])
+          .map(
+            (f, idx) => `
+          <div style="padding:14px;border-radius:14px;background:rgba(8,10,19,0.85);border:1px solid rgba(255,255,255,0.14);margin-bottom:12px;">
+            <div class="form-group">
+              <label class="form-label">PERTANYAAN [0${idx + 1}]</label>
+              <input type="text" class="form-input" data-f-idx="${idx}" data-f-key="question" value="${f.question}" />
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label class="form-label">JAWABAN</label>
+              <textarea class="form-textarea" style="min-height:66px;" data-f-idx="${idx}" data-f-key="answer">${f.answer}</textarea>
+            </div>
+          </div>`
+          )
+          .join("");
+      }
+
+      function collectSettingsFromInputs() {
+        const waNum = document.getElementById("cfgWaNumber")?.value.trim();
+        if (waNum) state.whatsappNumber = waNum;
+        const waDisp = document.getElementById("cfgWaDisplay")?.value.trim();
+        if (waDisp) state.whatsappDisplay = waDisp;
+        const em = document.getElementById("cfgEmail")?.value.trim();
+        if (em) state.email = em;
+        const loc = document.getElementById("cfgLocation")?.value.trim();
+        if (loc) state.location = loc;
+
+        const catsRaw = document.getElementById("cfgCategories")?.value;
+        if (catsRaw) {
+          const parsedCats = catsRaw.split(",").map((c) => c.trim()).filter(Boolean);
+          if (parsedCats.length) state.categories = parsedCats;
+        }
+
+        document.querySelectorAll("[data-f-idx]").forEach((el) => {
+          const idx = Number(el.getAttribute("data-f-idx"));
+          const key = el.getAttribute("data-f-key");
+          if (state.faqs[idx]) state.faqs[idx][key] = el.value.trim();
+        });
+
+        renderCategorySelect();
+      }
+
+      document.querySelectorAll(".cms-tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".cms-tab-btn").forEach((b) => b.classList.remove("active"));
+          document.querySelectorAll(".cms-panel").forEach((p) => (p.hidden = true));
+          btn.classList.add("active");
+          const target = document.getElementById(btn.getAttribute("data-tab"));
+          if (target) target.hidden = false;
+        });
+      });
+
+      document.getElementById("saveAllCmsBtn").addEventListener("click", () => persistState(false));
+      document.getElementById("downloadDataJsBtn").addEventListener("click", downloadThemesDataJs);
+
+      checkServerMode();
+      renderCategorySelect();
+      resetThemeForm();
+      renderCmsThemes();
+      renderCmsClients();
+      renderContactAndFaqEditor();
+    })();
+  </script>
+</BaseLayout>

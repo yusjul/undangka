@@ -1,0 +1,106 @@
+---
+/**
+ * ============================================================================
+ * UNDANGANTA — DYNAMIC CLIENT INVITATION ROUTE (/u/[slug])
+ * ============================================================================
+ * - Saat `npm run build`, halaman ini otomatis membuat file HTML statis untuk
+ *   setiap pesanan klien yang terdaftar di `src/data/cms.json` (`clients`).
+ * - Menghasilkan OpenGraph Meta Tag (`og:title`, `og:description`, `og:image`)
+ *   khusus per pasangan klien sehingga ketika link dibagikan di WhatsApp,
+ *   thumbnail & nama pasangan mempelai langsung muncul otomatis!
+ * - Jika klien sudah dipilihkan `templateUrl` custom Anda, halaman langsung
+ *   memuat template tersebut secara penuh dan meneruskan parameter `?to=Nama+Tamu`.
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import cmsData from '../../data/cms.json';
+
+export function getStaticPaths() {
+  const clients = Array.isArray(cmsData.clients) ? cmsData.clients : [];
+  return clients.map((client) => ({
+    params: { slug: client.slug },
+    props: { client }
+  }));
+}
+
+const { client } = Astro.props;
+const pageTitle = client.ogTitle || `The Wedding of ${client.coupleName}`;
+const pageDesc =
+  client.ogDescription ||
+  `Tanpa mengurangi rasa hormat, kami mengundang Bapak/Ibu/Saudara/i untuk hadir di acara pernikahan ${client.coupleName} (${client.eventDate}).`;
+const pageImage = client.ogImage || '/og-default.svg';
+---
+<BaseLayout title={pageTitle} description={pageDesc} ogImage={pageImage} ogType="article">
+  {client.templateUrl ? (
+    <div style="position:fixed;inset:0;width:100%;height:100vh;background:#05050a;">
+      <iframe
+        id="clientTemplateFrame"
+        src={client.templateUrl}
+        title={pageTitle}
+        style="width:100%;height:100%;border:none;"
+      ></iframe>
+    </div>
+  ) : (
+    <div class="ambient-layer" aria-hidden="true">
+      <div class="cyber-grid"></div>
+      <div class="aura aura-hero-cyan"></div>
+      <div class="aura aura-hero-pink"></div>
+    </div>
+
+    <main class="container" style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:40px 20px;">
+      <article class="holo-border" style="max-width:520px;width:100%;border-radius:32px;background:rgba(14,17,31,0.92);padding:40px 28px;text-align:center;backdrop-filter:blur(24px);">
+        <span class="slot-star" aria-hidden="true">✦</span>
+        <p class="mono-cyan" style="margin-top:8px;letter-spacing:0.18em;">THE WEDDING OF</p>
+        <h1 class="chrome-text" style="font-family:var(--font-serif);font-size:42px;margin-top:10px;">
+          {client.coupleName}
+        </h1>
+        <p style="margin-top:10px;font-family:var(--font-mono);font-size:12px;color:#cbd5e1;">
+          {client.eventDate} · {client.venue}
+        </p>
+
+        <div style="margin:28px 0;padding:18px;border-radius:18px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.14);">
+          <span class="mono-lavender">KEPADA YTH. BAPAK/IBU/SAUDARA/I</span>
+          <strong id="guestNameTarget" style="display:block;font-size:20px;margin-top:6px;">
+            Tamu Undangan
+          </strong>
+        </div>
+
+        <p style="font-size:12.5px;color:var(--text-body);line-height:1.6;margin-bottom:22px;">
+          Halaman ini sudah memiliki <strong>OpenGraph Meta Tag WhatsApp Otomatis</strong> untuk
+          <strong>{client.coupleName}</strong>. Hubungkan ke template HTML custom Anda melalui
+          <a href="/admin" style="color:var(--cyan);text-decoration:underline;">CMS Admin</a>.
+        </p>
+
+        <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+          <a href={`/generator?url=/u/${client.slug}`} class="btn-liquid-silver btn-sm">
+            <span>Generator Link Tamu ✦</span>
+          </a>
+          <a href="/admin" class="btn-ghost-chrome btn-sm">
+            <span>Pilih Template di CMS</span>
+          </a>
+        </div>
+      </article>
+    </main>
+  )}
+
+  <script is:inline define:vars={{ clientData: client }}>
+    window.UNDANGANTA_CLIENT = clientData;
+    const params = new URLSearchParams(window.location.search);
+    const toGuest = params.get("to");
+    const guestEl = document.getElementById("guestNameTarget");
+    if (toGuest && guestEl) {
+      guestEl.textContent = toGuest;
+    }
+    const frame = document.getElementById("clientTemplateFrame");
+    if (frame) {
+      const baseSrc = frame.getAttribute("src") || "";
+      const forwardParams = new URLSearchParams(window.location.search);
+      if (clientData && clientData.musicUrl && !forwardParams.has("music")) {
+        forwardParams.set("music", clientData.musicUrl);
+      }
+      const qs = forwardParams.toString();
+      if (qs) {
+        frame.setAttribute("src", baseSrc + (baseSrc.includes("?") ? "&" : "?") + qs);
+      }
+    }
+  </script>
+</BaseLayout>

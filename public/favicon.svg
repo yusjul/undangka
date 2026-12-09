@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <style>
+    :root {
+      --bg1: #141d35;
+      --bg2: #070a14;
+      --bdr: #293c66;
+      --a1: #ffffff;
+      --a2: #00f0ff;
+      --a3: #d8b4fe;
+      --a4: #ff4fd8;
+      --u1: #ffffff;
+      --u2: #cbd5e1;
+      --chv: #f5d487;
+      --seal: #ffffff;
+      --rl: #00f0ff;
+      --rr: #ff4fd8;
+      --s1: #ffffff;
+      --s2: #00f0ff;
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg1: #ffffff;
+        --bg2: #f6f3ec;
+        --bdr: #d8cbb4;
+        --a1: #16243b;
+        --a2: #1e3252;
+        --a3: #16243b;
+        --a4: #0f172a;
+        --u1: #16243b;
+        --u2: #0f172a;
+        --chv: #b58932;
+        --seal: #9e7422;
+        --rl: #16243b;
+        --rr: #b58932;
+        --s1: #d4a647;
+        --s2: #9e7422;
+      }
+    }
+  </style>
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:var(--bg1)"/>
+      <stop offset="100%" style="stop-color:var(--bg2)"/>
+    </linearGradient>
+    <linearGradient id="arch" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:var(--a1)"/>
+      <stop offset="36%" style="stop-color:var(--a2)"/>
+      <stop offset="72%" style="stop-color:var(--a3)"/>
+      <stop offset="100%" style="stop-color:var(--a4)"/>
+    </linearGradient>
+    <linearGradient id="u" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:var(--u1)"/>
+      <stop offset="100%" style="stop-color:var(--u2)"/>
+    </linearGradient>
+    <linearGradient id="st" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:var(--s1)"/>
+      <stop offset="100%" style="stop-color:var(--s2)"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#bg)" style="stroke:var(--bdr)" stroke-width="1.6"/>
+  <path d="M 13 30 A 19 19 0 0 1 51 30 L 51 50 A 6 6 0 0 1 45 56 L 19 56 A 6 6 0 0 1 13 50 Z" fill="none" stroke="url(#arch)" stroke-width="2.8"/>
+  <path d="M 21 26 L 21 40 C 21 46.5 25.8 50.5 32 50.5 C 38.2 50.5 43 46.5 43 40 L 43 26" fill="none" stroke="url(#u)" stroke-width="3.6" stroke-linecap="round"/>
+  <path d="M 21 27 L 32 36 L 43 27" fill="none" style="stroke:var(--chv)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="32,33.8 34.3,36.1 32,38.4 29.7,36.1" style="fill:var(--seal)"/>
+  <circle cx="29.8" cy="20.2" r="4.4" fill="none" style="stroke:var(--rl)" stroke-width="1.4"/>
+  <circle cx="34.2" cy="20.2" r="4.4" fill="none" style="stroke:var(--rr)" stroke-width="1.4"/>
+  <path d="M 32 5.5 L 33.3 9.4 L 37.2 10.7 L 33.3 12 L 32 15.9 L 30.7 12 L 26.8 10.7 L 30.7 9.4 Z" fill="url(#st)"/>
+</svg>

@@ -1,0 +1,62 @@
+---
+interface Props {
+  title?: string;
+  description?: string;
+  ogImage?: string;
+  ogType?: string;
+}
+
+const {
+  title = "Undangka — Jasa Undangan Digital Terima Beres | Y2K Chrome Studio",
+  description = "Jasa pembuatan undangan pernikahan & acara digital terima beres. Pilih tema di katalog, lihat live preview, dan pesan via WhatsApp.",
+  ogImage = "og-default.svg",
+  ogType = "website"
+} = Astro.props;
+
+const pathSegments = Astro.url.pathname.replace(/^\/+|\/+$/g, "").split("/").filter(Boolean);
+const rootPrefix = pathSegments.length === 0 ? "" : "../".repeat(pathSegments.length);
+const resolvedOgImage = /^(https?:|data:)/i.test(ogImage)
+  ? ogImage
+  : `${rootPrefix}${ogImage.replace(/^\/+/, "")}`;
+---
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="icon" type="image/svg+xml" href={`${rootPrefix}favicon.svg`} />
+
+  <!-- OpenGraph Meta Tags Otomatis untuk Preview Link WhatsApp -->
+  <meta property="og:type" content={ogType} />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:image" content={resolvedOgImage} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={title} />
+  <meta name="twitter:description" content={description} />
+  <meta name="twitter:image" content={resolvedOgImage} />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Montserrat:wght@700;800;900&family=Playfair+Display:ital,wght@0,700;1,600&display=swap" rel="stylesheet" />
+
+  <script is:inline>
+    (function () {
+      try {
+        const savedTheme = localStorage.getItem("UNDANGANTA_UI_THEME");
+        if (savedTheme === "light" || savedTheme === "dark") {
+          document.documentElement.setAttribute("data-theme", savedTheme);
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href={`${rootPrefix}css/style.css`} />
+  <slot name="head" />
+</head>
+<body>
+  <slot />
+</body>
+</html>

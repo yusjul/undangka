@@ -1,0 +1,29 @@
+Options -Indexes
+DirectoryIndex index.html
+DirectorySlash On
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Jika dibuka lewat IP LAN (VirtualHost yang DocumentRoot-nya sudah di undanganta-hosting),
+  # pastikan URL /undanganta-hosting/... tidak 404 dan tetap memuat semua aset dengan mulus:
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^undanganta-hosting$ /undanganta-hosting/ [R=301,L,QSA]
+
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^undanganta-hosting/$ index.html [L,QSA]
+
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^undanganta-hosting/(.+)$ $1 [L,QSA]
+
+  # Pastikan akses tanpa trailing slash ke subfolder halaman diarahkan ke trailing slash
+  # agar path relatif ../css dan ../js selalu terbaca dari kedalaman yang tepat:
+  RewriteRule ^(admin|generator|preview)$ %{REQUEST_URI}/ [R=301,L,QSA]
+
+  RewriteRule ^admin/$ admin/index.html [L,QSA]
+  RewriteRule ^generator/$ generator/index.html [L,QSA]
+  RewriteRule ^preview/$ preview/index.html [L,QSA]
+</IfModule>
