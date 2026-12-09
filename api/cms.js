@@ -3,13 +3,25 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const COOKIE_NAME = 'undangka_admin_session';
-const DEFAULT_REPO = process.env.GITHUB_REPO || 'yusjul/undangka';
-const DEFAULT_BRANCH = process.env.GITHUB_BRANCH || 'main';
+const DEFAULT_REPO = (process.env.GITHUB_REPO || 'yusjul/undangka').trim();
+const DEFAULT_BRANCH = (process.env.GITHUB_BRANCH || 'main').trim();
 const CMS_PATH = 'src/data/cms.json';
 const THEMES_JS_PATH = 'public/js/themes-data.js';
 
+function getEnvToken() {
+  return String(process.env.GITHUB_TOKEN || '').trim();
+}
+
+function getEnvPassword() {
+  return String(process.env.ADMIN_PASSWORD || '').trim();
+}
+
 function getSecret() {
-  const base = process.env.ADMIN_SESSION_SECRET || process.env.ADMIN_PASSWORD || process.env.GITHUB_TOKEN || 'undangka-local-secret';
+  const base =
+    String(process.env.ADMIN_SESSION_SECRET || '').trim() ||
+    getEnvPassword() ||
+    getEnvToken() ||
+    'undangka-local-secret';
   return crypto.createHash('sha256').update(base).digest();
 }
 
@@ -71,47 +83,128 @@ function readBundledCms() {
   return {};
 }
 
-async function fetchGithubFile(filePath) {
-  const token = process.env.GITHUB_TOKEN;
-  if (!token) return null;
-  const url = `https://api.github.com/repos/${DEFAULT_REPO}/contents/${filePath}?ref=${encodeURIComponent(DEFAULT_BRANCH)}`;
-  const res = await fetch(url, {
-    headers: {
-      Authorization: `Bearer ${token}`,
-      Accept: 'application/vnd.github+json',
-      'User-Agent': 'Undangka-CMS-Vercel'
-    }
-  });
-  if (!res.ok) return null;
-  return res.json();
+function ghHeaders(token) {
+  return {
+    Authorization: `Bearer ${token}`,
+    Accept: 'application/vnd.github+json',
+    'X-GitHub-Api-Version': '2022-11-28',
+    'User-Agent': 'Undangka-CMS-Vercel'
+  };
 }
 
-async function putGithubFile(filePath, utf8Content, message) {
-  const token = process.env.GITHUB_TOKEN;
+async function checkGithubAccess() {
+  const token = getEnvToken();
+  if (!token) {
+    return {
+      connected: false,
+      canPush: false,
+      error: 'GITHUB_TOKEN belum ditambahkan di Vercel Environment Variables.'
+    };
+  }
+  try {
+    const res = await fetch(`https://api.github.com/repos/${DEFAULT_REPO}`, {
+      headers: ghHeaders(token),
+      cache: 'no-store'
+    });
+    if (!res.ok) {
+      let detail = `HTTP ${res.status}`;
+      try {
+        const j = await res.json();
+        if (j && j.message) detail = `${res.status}: ${j.message}`;
+      } catch {}
+      return {
+        connected: false,
+        canPush: false,
+        error: `GITHUB_TOKEN gagal mengakses repo ${DEFAULT_REPO} (${detail}). Pastikan token valid dan memilih repo ${DEFAULT_REPO}.`
+      };
+    }
+    const repo = await res.json();
+    const canPush = Boolean(repo && repo.permissions && repo.permissions.push);
+    return {
+      connected: true,
+      canPush,
+      error: canPush
+        ? ''
+        : `GITHUB_TOKEN hanya punya izin baca pada ${DEFAULT_REPO}. Ubah izin Contents menjadi Read and write lalu perbarui GITHUB_TOKEN di Vercel.`
+    };
+  } catch (err) {
+    return {
+      connected: false,
+      canPush: false,
+      error: `Gagal menghubungi GitHub API: ${String(err.message || err)}`
+    };
+  }
+}
+
+async function fetchGithubFile(filePath) {
+  const token = getEnvToken();
+  if (!token) return { ok: false, status: 0, error: 'GITHUB_TOKEN kosong', data: null };
+  const url = `https://api.github.com/repos/${DEFAULT_REPO}/contents/${filePath}?ref=${encodeURIComponent(DEFAULT_BRANCH)}`;
+  const res = await fetch(url, {
+    headers: ghHeaders(token),
+    cache: 'no-store'
+  });
+  if (!res.ok) {
+    let msg = `GitHub GET ${res.status}`;
+    try {
+      const j = await res.json();
+      if (j && j.message) msg = `GitHub GET ${res.status}: ${j.message}`;
+    } catch {}
+    return { ok: false, status: res.status, error: msg, data: null };
+  }
+  const data = await res.json();
+  return { ok: true, status: res.status, error: '', data };
+}
+
+async function putGithubFile(filePath, utf8Content, message, attempt = 0) {
+  const token = getEnvToken();
   if (!token) throw new Error('GITHUB_TOKEN belum diatur di Vercel Environment Variables.');
 
   const existing = await fetchGithubFile(filePath);
+  if (!existing.ok && existing.status !== 404) {
+    throw new Error(
+      `Gagal membaca ${filePath} dari GitHub (${existing.error}). Periksa izin Contents: Read and write pada GITHUB_TOKEN.`
+    );
+  }
+
   const body = {
     message,
     content: Buffer.from(utf8Content, 'utf-8').toString('base64'),
     branch: DEFAULT_BRANCH
   };
-  if (existing && existing.sha) body.sha = existing.sha;
+  if (existing.ok && existing.data && existing.data.sha) {
+    body.sha = existing.data.sha;
+  }
 
   const url = `https://api.github.com/repos/${DEFAULT_REPO}/contents/${filePath}`;
   const res = await fetch(url, {
     method: 'PUT',
     headers: {
-      Authorization: `Bearer ${token}`,
-      Accept: 'application/vnd.github+json',
-      'Content-Type': 'application/json',
-      'User-Agent': 'Undangka-CMS-Vercel'
+      ...ghHeaders(token),
+      'Content-Type': 'application/json'
     },
-    body: JSON.stringify(body)
+    body: JSON.stringify(body),
+    cache: 'no-store'
   });
+
+  if (res.status === 409 && attempt < 1) {
+    return putGithubFile(filePath, utf8Content, message, attempt + 1);
+  }
+
   if (!res.ok) {
-    const errTxt = await res.text();
-    throw new Error(`GitHub API ${res.status}: ${errTxt.slice(0, 220)}`);
+    let errDetail = `HTTP ${res.status}`;
+    try {
+      const j = await res.json();
+      if (j && j.message) errDetail = `${res.status}: ${j.message}`;
+    } catch {
+      errDetail = `${res.status}: ${(await res.text()).slice(0, 180)}`;
+    }
+    if (res.status === 403) {
+      throw new Error(
+        `GitHub menolak penyimpanan (${errDetail}). Pastikan GITHUB_TOKEN memiliki izin Repository Permissions -> Contents: Read and write untuk repo ${DEFAULT_REPO}.`
+      );
+    }
+    throw new Error(`GitHub API gagal menyimpan ${filePath} (${errDetail})`);
   }
   return res.json();
 }
@@ -119,12 +212,12 @@ async function putGithubFile(filePath, utf8Content, message) {
 async function getLiveCmsData() {
   try {
     const ghFile = await fetchGithubFile(CMS_PATH);
-    if (ghFile && ghFile.content) {
-      const decoded = Buffer.from(ghFile.content.replace(/\n/g, ''), 'base64').toString('utf-8');
-      return JSON.parse(decoded);
+    if (ghFile.ok && ghFile.data && ghFile.data.content) {
+      const decoded = Buffer.from(ghFile.data.content.replace(/\n/g, ''), 'base64').toString('utf-8');
+      return { source: 'github', data: JSON.parse(decoded) };
     }
   } catch {}
-  return readBundledCms();
+  return { source: 'bundled', data: readBundledCms() };
 }
 
 function sendJson(res, status, obj) {
@@ -140,40 +233,50 @@ async function readBodyJson(req) {
     let raw = '';
     req.on('data', (c) => (raw += c));
     req.on('end', () => {
-      try { resolve(JSON.parse(raw || '{}')); } catch (e) { reject(e); }
+      try {
+        resolve(JSON.parse(raw || '{}'));
+      } catch (e) {
+        reject(e);
+      }
     });
     req.on('error', reject);
   });
 }
 
 export default async function handler(req, res) {
-  const urlObj = new URL(req.url, 'https://undangka.vercel.app');
+  const urlObj = new URL(req.url, 'https://undangka.my.id');
   const action = urlObj.searchParams.get('action') || 'status';
 
-  const hasAdminPassword = Boolean(process.env.ADMIN_PASSWORD);
-  const hasGitHubToken = Boolean(process.env.GITHUB_TOKEN);
+  const hasAdminPassword = Boolean(getEnvPassword());
+  const hasGitHubToken = Boolean(getEnvToken());
   const cookies = parseCookies(req.headers.cookie || '');
   const session = verifyToken(cookies[COOKIE_NAME]);
   const authenticated = Boolean(session && session.role === 'admin');
 
   if (action === 'public' && req.method === 'GET') {
-    const data = await getLiveCmsData();
+    const live = await getLiveCmsData();
     const isFresh = urlObj.searchParams.get('fresh') === '1';
     res.setHeader(
       'Cache-Control',
-      isFresh ? 'no-store' : 'public, s-maxage=8, stale-while-revalidate=45'
+      isFresh ? 'no-store, max-age=0' : 'public, s-maxage=5, stale-while-revalidate=30'
     );
-    return sendJson(res, 200, { ok: true, data });
+    return sendJson(res, 200, { ok: true, source: live.source, data: live.data });
   }
 
   if (action === 'status' && req.method === 'GET') {
-    res.setHeader('Cache-Control', 'no-store');
+    res.setHeader('Cache-Control', 'no-store, max-age=0');
+    const gh = hasGitHubToken
+      ? await checkGithubAccess()
+      : { connected: false, canPush: false, error: 'GITHUB_TOKEN belum diatur.' };
     return sendJson(res, 200, {
       ok: true,
       mode: 'vercel-github',
-      writable: hasGitHubToken,
+      writable: Boolean(hasGitHubToken && gh.connected && gh.canPush),
       hasGitHubToken,
       hasAdminPassword,
+      githubConnected: gh.connected,
+      githubCanPush: gh.canPush,
+      githubError: gh.error,
       authenticated,
       repo: DEFAULT_REPO
     });
@@ -188,8 +291,8 @@ export default async function handler(req, res) {
     }
     try {
       const body = await readBodyJson(req);
-      const inputPass = String(body.password || '');
-      const expectedPass = String(process.env.ADMIN_PASSWORD || '');
+      const inputPass = String(body.password || '').trim();
+      const expectedPass = getEnvPassword();
       const a = crypto.createHash('sha256').update(inputPass).digest();
       const b = crypto.createHash('sha256').update(expectedPass).digest();
       if (!crypto.timingSafeEqual(a, b)) {
@@ -226,12 +329,30 @@ export default async function handler(req, res) {
         pretty +
         ';\n';
 
-      await putGithubFile(CMS_PATH, pretty + '\n', 'cms: update website content & settings from /admin');
-      await putGithubFile(THEMES_JS_PATH, jsBanner, 'cms: sync public/js/themes-data.js from /admin');
+      const commitRes = await putGithubFile(
+        CMS_PATH,
+        pretty + '\n',
+        'cms: update website content & clients from /admin'
+      );
+
+      // Sinkronisasi mirror themes-data.js (non-blocking agar tidak membatalkan simpan utama jika terjadi 409)
+      let jsSyncWarning = '';
+      try {
+        await putGithubFile(
+          THEMES_JS_PATH,
+          jsBanner,
+          'cms: sync public/js/themes-data.js from /admin'
+        );
+      } catch (e) {
+        jsSyncWarning = String(e.message || e);
+      }
 
       return sendJson(res, 200, {
         ok: true,
-        message: 'Tersimpan permanen ke GitHub & langsung tayang di website!'
+        commitSha: commitRes?.commit?.sha || '',
+        clientsCount: Array.isArray(data.clients) ? data.clients.length : 0,
+        warning: jsSyncWarning,
+        message: 'Tersimpan permanen ke GitHub dan langsung aktif di website.'
       });
     } catch (err) {
       return sendJson(res, 500, { ok: false, error: String(err.message || err) });

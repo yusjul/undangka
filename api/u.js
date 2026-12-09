@@ -1,8 +1,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-const DEFAULT_REPO = process.env.GITHUB_REPO || 'yusjul/undangka';
-const DEFAULT_BRANCH = process.env.GITHUB_BRANCH || 'main';
+const DEFAULT_REPO = (process.env.GITHUB_REPO || 'yusjul/undangka').trim();
+const DEFAULT_BRANCH = (process.env.GITHUB_BRANCH || 'main').trim();
 
 function escapeHtml(str) {
   return String(str || '')
@@ -13,7 +13,7 @@ function escapeHtml(str) {
 }
 
 async function getLiveCmsData() {
-  const token = process.env.GITHUB_TOKEN;
+  const token = String(process.env.GITHUB_TOKEN || '').trim();
   if (token) {
     try {
       const url = `https://api.github.com/repos/${DEFAULT_REPO}/contents/src/data/cms.json?ref=${encodeURIComponent(DEFAULT_BRANCH)}`;
@@ -21,13 +21,18 @@ async function getLiveCmsData() {
         headers: {
           Authorization: `Bearer ${token}`,
           Accept: 'application/vnd.github+json',
+          'X-GitHub-Api-Version': '2022-11-28',
           'User-Agent': 'Undangka-Client-Route'
-        }
+        },
+        cache: 'no-store'
       });
       if (res.ok) {
         const json = await res.json();
         if (json && json.content) {
-          return JSON.parse(Buffer.from(json.content.replace(/\n/g, ''), 'base64').toString('utf-8'));
+          return {
+            source: 'github',
+            data: JSON.parse(Buffer.from(json.content.replace(/\n/g, ''), 'base64').toString('utf-8'))
+          };
         }
       }
     } catch {}
@@ -35,28 +40,41 @@ async function getLiveCmsData() {
   try {
     const localPath = path.join(process.cwd(), 'src', 'data', 'cms.json');
     if (fs.existsSync(localPath)) {
-      return JSON.parse(fs.readFileSync(localPath, 'utf-8'));
+      return { source: 'bundled', data: JSON.parse(fs.readFileSync(localPath, 'utf-8')) };
     }
   } catch {}
-  return { clients: [] };
+  return { source: 'empty', data: { clients: [] } };
+}
+
+function extractSlug(urlObj) {
+  let raw = (urlObj.searchParams.get('slug') || '').trim();
+  if (!raw) {
+    const m = urlObj.pathname.match(/^\/u\/([^/?#]+)/i);
+    if (m) raw = decodeURIComponent(m[1]);
+  }
+  return raw.replace(/^\/+|\/+$/g, '').toLowerCase();
 }
 
 export default async function handler(req, res) {
-  const host = req.headers['x-forwarded-host'] || req.headers.host || 'undangka.vercel.app';
+  const host = req.headers['x-forwarded-host'] || req.headers.host || 'undangka.my.id';
   const proto = req.headers['x-forwarded-proto'] || 'https';
   const origin = `${proto}://${host}`;
 
   const urlObj = new URL(req.url, origin);
-  const slug = (urlObj.searchParams.get('slug') || '').trim().toLowerCase();
+  const slug = extractSlug(urlObj);
 
-  const cms = await getLiveCmsData();
+  const live = await getLiveCmsData();
+  const cms = live.data || {};
   const clients = Array.isArray(cms.clients) ? cms.clients : [];
-  const client = clients.find((c) => c && String(c.slug || '').toLowerCase() === slug);
+  const client = clients.find(
+    (c) => c && String(c.slug || '').trim().replace(/^\/+|\/+$/g, '').toLowerCase() === slug
+  );
 
   if (!client) {
     res.statusCode = 404;
     res.setHeader('Content-Type', 'text/html; charset=utf-8');
-    res.end(`<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>Undangan Tidak Ditemukan — Undangka Studio</title></head><body style="margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#070a14;color:#f8fafc;font-family:sans-serif;text-align:center;padding:24px;"><div><h1 style="font-size:28px;margin-bottom:8px;">Undangan Tidak Ditemukan</h1><p style="color:#94a3b8;margin-bottom:20px;">Link <code>/u/${escapeHtml(slug)}</code> belum terdaftar di CMS Admin.</p><a href="/" style="display:inline-block;padding:10px 22px;border-radius:999px;background:#ffffff;color:#060811;text-decoration:none;font-weight:700;">Kembali ke Beranda</a></div></body></html>`);
+    res.setHeader('Cache-Control', 'no-store, max-age=0');
+    res.end(`<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>Undangan Tidak Ditemukan — Undangka Studio</title></head><body style="margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#09090b;color:#fafafa;font-family:Inter,system-ui,sans-serif;text-align:center;padding:24px;"><div style="max-width:440px;"><h1 style="font-size:24px;margin:0 0 8px;">Undangan Tidak Ditemukan</h1><p style="color:#a1a1aa;font-size:14px;line-height:1.6;margin:0 0 20px;">Link <code style="background:#18181b;border:1px solid #27272a;padding:2px 6px;border-radius:5px;color:#fafafa;">/u/${escapeHtml(slug)}</code> belum tersimpan di server CMS (${escapeHtml(live.source)} · ${clients.length} klien terdaftar). Pastikan Anda sudah menyimpan melalui halaman Admin tanpa pesan error.</p><a href="/" style="display:inline-block;padding:10px 20px;border-radius:8px;background:#fafafa;color:#09090b;text-decoration:none;font-weight:600;font-size:14px;">Kembali ke Beranda</a></div></body></html>`);
     return;
   }
 
@@ -88,7 +106,7 @@ export default async function handler(req, res) {
 
   res.statusCode = 200;
   res.setHeader('Content-Type', 'text/html; charset=utf-8');
-  res.setHeader('Cache-Control', 'public, s-maxage=15, stale-while-revalidate=60');
+  res.setHeader('Cache-Control', 'no-cache, max-age=0, must-revalidate');
   res.end(`<!DOCTYPE html>
 <html lang="id">
 <head>

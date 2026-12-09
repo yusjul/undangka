@@ -447,6 +447,11 @@ import UndangkaLogo from '../components/UndangkaLogo.astro';
           <span id="cmsSetupBannerText"></span>
         </div>
 
+        <div class="adm-alert-err" id="cmsErrorBanner" hidden style="margin-bottom:20px;display:flex;align-items:flex-start;justify-content:space-between;gap:12px;">
+          <span id="cmsErrorBannerText"></span>
+          <button type="button" class="adm-btn adm-btn-sm adm-btn-danger" id="closeErrorBannerBtn" style="flex-shrink:0;">Tutup</button>
+        </div>
+
         <!-- 1. BERANDA & HERO -->
         <section class="adm-panel" id="tab-hero">
           <div class="adm-page-head">
@@ -879,6 +884,23 @@ import UndangkaLogo from '../components/UndangkaLogo.astro';
       let serverMode = "browser";
       let isAuthenticated = true;
       let statusMeta = {};
+      let serverCheckReady = Promise.resolve();
+
+      function showPersistentError(msg) {
+        const b = document.getElementById("cmsErrorBanner");
+        const txt = document.getElementById("cmsErrorBannerText");
+        if (!b || !txt) return;
+        txt.textContent = msg;
+        b.hidden = false;
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function clearPersistentError() {
+        const b = document.getElementById("cmsErrorBanner");
+        if (b) b.hidden = true;
+      }
+
+      document.getElementById("closeErrorBannerBtn")?.addEventListener("click", clearPersistentError);
 
       // SVG Icon strings (Lucide-style 1.75px stroke, zero emojis)
       const ICON_SUN = '<svg class="adm-ico adm-ico-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>';
@@ -1022,11 +1044,11 @@ import UndangkaLogo from '../components/UndangkaLogo.astro';
           if (statusMeta.writable) {
             badgeText.textContent = "Online · Vercel Live";
           } else {
-            badgeText.textContent = "GITHUB_TOKEN belum diatur";
+            badgeText.textContent = statusMeta.hasGitHubToken ? "Izin GITHUB_TOKEN kurang" : "GITHUB_TOKEN belum diatur";
             badge.classList.add("warn");
             setupBanner.hidden = false;
             setupBannerText.innerHTML =
-              "<strong>Mode Baca-Saja:</strong> Tambahkan <code>GITHUB_TOKEN</code> di Vercel → Settings → Environment Variables lalu klik <strong>Redeploy</strong> agar perubahan tersimpan permanen.";
+              `<strong>Penyimpanan Belum Aktif:</strong> ${escHtml(statusMeta.githubError || "Tambahkan GITHUB_TOKEN dengan izin Contents: Read and write di Vercel Environment Variables lalu Redeploy.")}`;
           }
         } else if (serverMode === "astro") {
           badgeText.textContent = "Lokal · Astro Dev";
@@ -1160,8 +1182,9 @@ import UndangkaLogo from '../components/UndangkaLogo.astro';
 
       // SAVE STATE
       async function persistState(silent = false) {
+        await serverCheckReady;
+        clearPersistentError();
         collectAllSettingsFromInputs();
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
 
         const saveBtn = document.getElementById("saveAllCmsBtn");
         const saveSpan = saveBtn?.querySelector("span");
@@ -1179,11 +1202,12 @@ import UndangkaLogo from '../components/UndangkaLogo.astro';
             });
             const d = await res.json().catch(() => ({}));
             if (res.ok && d && d.ok) {
+              localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
               markDirty(false);
               if (!silent) {
                 showToast(
                   serverMode === "vercel-github"
-                    ? "Tersimpan permanen dan langsung tayang di website."
+                    ? "Tersimpan permanen ke server dan langsung aktif."
                     : "Tersimpan ke file proyek lokal."
                 );
               }
@@ -1195,10 +1219,14 @@ import UndangkaLogo from '../components/UndangkaLogo.astro';
               showLoginGate("Sesi login habis. Silakan login kembali untuk menyimpan.");
               return false;
             }
-            showToast(d.error || "Gagal menyimpan ke server.", true);
+            const errMsg = d.error || `Gagal menyimpan ke server (HTTP ${res.status}).`;
+            showPersistentError(errMsg);
+            showToast(errMsg, true);
             return false;
           } catch (e) {
-            showToast("Koneksi ke server gagal. Data disimpan sementara di browser.", true);
+            const errMsg = "Koneksi ke server gagal saat menyimpan. Periksa koneksi internet lalu coba lagi.";
+            showPersistentError(errMsg);
+            showToast(errMsg, true);
             return false;
           } finally {
             if (saveBtn) saveBtn.disabled = false;
@@ -1206,6 +1234,7 @@ import UndangkaLogo from '../components/UndangkaLogo.astro';
           }
         }
 
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
         markDirty(false);
         if (!silent) showToast("Tersimpan di browser lokal.");
         return true;
@@ -1543,9 +1572,11 @@ import UndangkaLogo from '../components/UndangkaLogo.astro';
         box.querySelectorAll("[data-del-client]").forEach((btn) => {
           btn.addEventListener("click", async () => {
             if (!confirm("Hapus link klien ini?")) return;
+            const prev = JSON.parse(JSON.stringify(state.clients));
             state.clients.splice(Number(btn.getAttribute("data-del-client")), 1);
+            const ok = await persistState();
+            if (!ok) state.clients = prev;
             renderCmsClients();
-            await persistState();
           });
         });
       }
@@ -1568,6 +1599,13 @@ import UndangkaLogo from '../components/UndangkaLogo.astro';
           `Tanpa mengurangi rasa hormat, kami mengundang Bapak/Ibu/Saudara/i untuk hadir di acara pernikahan kami (${coupleName}).`;
         const ogImage = document.getElementById("clOgImage").value.trim() || "/og-default.jpg";
 
+        const prevClients = JSON.parse(JSON.stringify(state.clients));
+        const submitBtn = document.getElementById("submitClientBtn");
+        const submitSpan = submitBtn.querySelector("span");
+        const origLabel = submitSpan.textContent;
+        submitBtn.disabled = true;
+        submitSpan.textContent = "Menyimpan ke server...";
+
         const item = { slug, coupleName, eventDate, venue, templateUrl, ogTitle, ogDescription, ogImage };
         if (editIdx >= 0 && editIdx < state.clients.length) {
           state.clients[editIdx] = item;
@@ -1577,9 +1615,18 @@ import UndangkaLogo from '../components/UndangkaLogo.astro';
           else state.clients.push(item);
         }
 
+        const ok = await persistState();
+        submitBtn.disabled = false;
+        submitSpan.textContent = origLabel;
+
+        if (!ok) {
+          state.clients = prevClients;
+          renderCmsClients();
+          return;
+        }
+
         resetClientForm();
         renderCmsClients();
-        await persistState();
       });
 
       document.getElementById("cancelClientEditBtn").addEventListener("click", resetClientForm);
@@ -1781,7 +1828,7 @@ import UndangkaLogo from '../components/UndangkaLogo.astro';
 
       renderAllEditors();
       resetThemeForm();
-      checkServerMode();
+      serverCheckReady = checkServerMode();
     })();
   </script>
 </BaseLayout>
