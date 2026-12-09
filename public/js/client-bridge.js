@@ -540,16 +540,12 @@
   }
 
   function initLiveWishes() {
-    const origForm = document.getElementById("rsvpForm") || document.getElementById("wishForm");
+    const form = document.getElementById("rsvpForm") || document.getElementById("wishForm");
     const listEl = document.getElementById("wishesList") || document.getElementById("wishList");
-    if (!origForm || !listEl) return;
+    if (!form || !listEl) return;
 
     const tplKey = detectTemplateKey();
     const isDark = Boolean(PROFILES[tplKey] && PROFILES[tplKey].darkWish);
-
-    // Clone form to remove template's localStorage-only submit handler cleanly
-    const form = origForm.cloneNode(true);
-    origForm.parentNode.replaceChild(form, origForm);
 
     const nameInput = form.querySelector("#rsvpName, #wishName, input[type='text']");
     const msgInput = form.querySelector("#rsvpMsg, #wishMessage, #wishText, #wishMsg, textarea");
@@ -557,23 +553,20 @@
     const pillsWrap = form.querySelector("#statusPills, #attPills");
     const submitBtn = form.querySelector("button[type='submit']");
 
-    let selectedStatus = "Hadir";
-    if (pillsWrap) {
-      const pills = [...pillsWrap.querySelectorAll("button")];
-      const activeInit = pills.find((p) => p.classList.contains("active"));
-      if (activeInit) {
-        selectedStatus = activeInit.getAttribute("data-status") || activeInit.getAttribute("data-att") || activeInit.textContent.trim();
+    function getSelectedStatus() {
+      if (attendSelect) return attendSelect.value || "Hadir";
+      if (pillsWrap) {
+        const activeBtn = pillsWrap.querySelector("button.active, button[aria-pressed='true']");
+        if (activeBtn) {
+          return (
+            activeBtn.getAttribute("data-status") ||
+            activeBtn.getAttribute("data-att") ||
+            activeBtn.textContent.trim() ||
+            "Hadir"
+          );
+        }
       }
-      pills.forEach((btn) => {
-        btn.addEventListener("click", () => {
-          pills.forEach((b) => b.classList.remove("active"));
-          btn.classList.add("active");
-          selectedStatus =
-            btn.getAttribute("data-status") ||
-            btn.getAttribute("data-att") ||
-            btn.textContent.trim();
-        });
-      });
+      return "Hadir";
     }
 
     // Pre-fill guest name from ?to=...
@@ -634,46 +627,56 @@
       } catch {}
     }
 
-    form.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const name = (nameInput?.value || "").trim();
-      const msg = (msgInput?.value || "").trim();
-      const status = attendSelect ? attendSelect.value : selectedStatus;
+    // Intercept submit in CAPTURE phase on document so the original <form> node
+    // (and its scroll-reveal IntersectionObserver + pill handlers) stays 100% intact!
+    document.addEventListener(
+      "submit",
+      async (e) => {
+        if (e.target !== form) return;
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        e.stopPropagation();
 
-      if (name.length < 2 || msg.length < 2) {
-        showInlineToast("Isi nama dan ucapan minimal 2 karakter.");
-        return;
-      }
+        const name = (nameInput?.value || "").trim();
+        const msg = (msgInput?.value || "").trim();
+        const status = getSelectedStatus();
 
-      const origBtnText = submitBtn ? submitBtn.textContent : "";
-      if (submitBtn) {
-        submitBtn.disabled = true;
-        submitBtn.textContent = "Mengirim ucapan...";
-      }
-
-      try {
-        const res = await fetch(`/api/wishes?slug=${encodeURIComponent(clientSlug)}`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ name, status, msg })
-        });
-        const json = await res.json().catch(() => ({}));
-        if (res.ok && json && json.ok && Array.isArray(json.wishes)) {
-          renderWishes(json.wishes);
-          if (msgInput) msgInput.value = "";
-          showInlineToast("Terima kasih! Ucapan Anda berhasil terkirim.");
-        } else {
-          showInlineToast(json.error || "Gagal mengirim ucapan. Coba lagi.");
+        if (name.length < 2 || msg.length < 2) {
+          showInlineToast("Isi nama dan ucapan minimal 2 karakter.");
+          return;
         }
-      } catch {
-        showInlineToast("Koneksi gagal. Periksa internet lalu coba lagi.");
-      } finally {
+
+        const origBtnText = submitBtn ? submitBtn.textContent : "";
         if (submitBtn) {
-          submitBtn.disabled = false;
-          submitBtn.textContent = origBtnText;
+          submitBtn.disabled = true;
+          submitBtn.textContent = "Mengirim ucapan...";
         }
-      }
-    });
+
+        try {
+          const res = await fetch(`/api/wishes?slug=${encodeURIComponent(clientSlug)}`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ name, status, msg })
+          });
+          const json = await res.json().catch(() => ({}));
+          if (res.ok && json && json.ok && Array.isArray(json.wishes)) {
+            renderWishes(json.wishes);
+            if (msgInput) msgInput.value = "";
+            showInlineToast("Terima kasih! Ucapan Anda berhasil terkirim.");
+          } else {
+            showInlineToast(json.error || "Gagal mengirim ucapan. Coba lagi.");
+          }
+        } catch {
+          showInlineToast("Koneksi gagal. Periksa internet lalu coba lagi.");
+        } finally {
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = origBtnText;
+          }
+        }
+      },
+      true
+    );
 
     loadWishes();
     document.addEventListener("visibilitychange", () => {
