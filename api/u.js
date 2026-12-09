@@ -62,6 +62,7 @@ export default async function handler(req, res) {
 
   const urlObj = new URL(req.url, origin);
   const slug = extractSlug(urlObj);
+  const format = (urlObj.searchParams.get('format') || '').toLowerCase();
 
   const live = await getLiveCmsData();
   const cms = live.data || {};
@@ -69,6 +70,19 @@ export default async function handler(req, res) {
   const client = clients.find(
     (c) => c && String(c.slug || '').trim().replace(/^\/+|\/+$/g, '').toLowerCase() === slug
   );
+
+  if (format === 'json') {
+    res.setHeader('Content-Type', 'application/json; charset=utf-8');
+    res.setHeader('Cache-Control', 'no-store, max-age=0');
+    if (!client) {
+      res.statusCode = 404;
+      res.end(JSON.stringify({ ok: false, error: 'Client not found' }));
+      return;
+    }
+    res.statusCode = 200;
+    res.end(JSON.stringify({ ok: true, source: live.source, client }));
+    return;
+  }
 
   if (!client) {
     res.statusCode = 404;
@@ -84,22 +98,27 @@ export default async function handler(req, res) {
     `Tanpa mengurangi rasa hormat, kami mengundang Bapak/Ibu/Saudara/i untuk hadir di acara pernikahan ${client.coupleName} (${client.eventDate || ''}).`;
 
   const rawOg = String(client.ogImage || '/og-default.jpg').replace(/\.svg$/i, '.jpg');
-  const absOgImg = /^https?:\/\//i.test(rawOg) ? rawOg : `${origin}/${rawOg.replace(/^\/+/, '')}`;
+  const absOgImg = /^https?:\/\//i.test(rawOg)
+    ? rawOg
+    : rawOg.startsWith('/')
+      ? `${origin}${rawOg}`
+      : `${origin}/${rawOg}`;
   const canonicalUrl = `${origin}/u/${encodeURIComponent(client.slug)}`;
 
   const rawTpl = String(client.templateUrl || '/templates/adat-jawa/index.html').trim();
   const cleanTpl = rawTpl.replace(/^(\.\.\/|\.\/)+/, '').replace(/^\/+/, '');
   const baseTpl = /^https?:\/\//i.test(rawTpl) ? rawTpl : `/${cleanTpl}`;
 
-  // Forward ?to=Nama+Tamu and optional ?music=... into template iframe
+  // Forward ?to=Nama+Tamu, ?client=<slug> and optional ?music=... into template iframe
   const forwardQs = new URLSearchParams();
   for (const [k, v] of urlObj.searchParams.entries()) {
-    if (k !== 'slug') forwardQs.set(k, v);
+    if (k !== 'slug' && k !== 'format') forwardQs.set(k, v);
   }
+  forwardQs.set('client', client.slug);
   const matchedTheme = (Array.isArray(cms.themes) ? cms.themes : []).find(
     (t) => t && String(t.previewUrl || '').replace(/^\/+/, '') === cleanTpl
   );
-  const rawMusic = client.musicUrl || (matchedTheme && matchedTheme.musicUrl) || '';
+  const rawMusic = (client.content && client.content.musicUrl) || client.musicUrl || (matchedTheme && matchedTheme.musicUrl) || '';
   if (rawMusic && !forwardQs.has('music')) {
     const absMusic = /^https?:\/\//i.test(rawMusic)
       ? rawMusic
@@ -109,6 +128,7 @@ export default async function handler(req, res) {
 
   const qsStr = forwardQs.toString();
   const iframeSrc = qsStr ? `${baseTpl}${baseTpl.includes('?') ? '&' : '?'}${qsStr}` : baseTpl;
+  const safeClientJson = JSON.stringify(client).replace(/</g, '\\u003c');
 
   res.statusCode = 200;
   res.setHeader('Content-Type', 'text/html; charset=utf-8');
@@ -136,6 +156,7 @@ export default async function handler(req, res) {
   <meta name="twitter:description" content="${escapeHtml(pageDesc)}" />
   <meta name="twitter:image" content="${escapeHtml(absOgImg)}" />
   <style>html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#05060c;}iframe{width:100%;height:100%;border:0;display:block;}</style>
+  <script>window.__UNDANGKA_CLIENT__ = ${safeClientJson};</script>
 </head>
 <body>
   <iframe src="${escapeHtml(iframeSrc)}" title="${escapeHtml(pageTitle)}" allow="autoplay; clipboard-write; fullscreen"></iframe>

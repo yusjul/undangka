@@ -251,6 +251,39 @@ import UndangkaLogo from '../components/UndangkaLogo.astro';
       text-align: center; background: var(--adm-surface-2);
     }
 
+    /* CLIENT SUBTABS & MEDIA UPLOADER */
+    .adm-subtabs {
+      display: flex; gap: 4px; flex-wrap: wrap;
+      padding: 4px; border-radius: 9px;
+      background: var(--adm-surface-2); border: 1px solid var(--adm-border);
+      margin-bottom: 16px;
+    }
+    .adm-subtab-btn {
+      flex: 1; min-width: 74px; height: 30px; padding: 0 10px; border-radius: 6px;
+      border: 0; background: transparent; color: var(--adm-muted);
+      font-size: 12px; font-weight: 500; cursor: pointer; transition: all 0.12s;
+    }
+    .adm-subtab-btn:hover { color: var(--adm-text); }
+    .adm-subtab-btn.active {
+      background: var(--adm-surface); color: var(--adm-text); font-weight: 600;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.14);
+    }
+    .adm-upload-row {
+      display: flex; align-items: center; gap: 8px;
+    }
+    .adm-thumb-sm {
+      width: 38px; height: 38px; border-radius: 7px; flex-shrink: 0;
+      background: var(--adm-surface-2); border: 1px solid var(--adm-border);
+      background-size: cover; background-position: center;
+    }
+    .adm-stat-row {
+      display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px;
+    }
+    .adm-stat-chip {
+      padding: 5px 11px; border-radius: 7px; font-size: 12px; font-weight: 500;
+      background: var(--adm-surface-2); border: 1px solid var(--adm-border); color: var(--adm-text-2);
+    }
+
     /* SAVE BAR & TOAST */
     .adm-save-row {
       display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
@@ -421,6 +454,10 @@ import UndangkaLogo from '../components/UndangkaLogo.astro';
           <button type="button" class="adm-nav-btn" data-tab="tab-clients">
             <svg class="adm-ico" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
             <span>Link Klien &amp; Tamu</span>
+          </button>
+          <button type="button" class="adm-nav-btn" data-tab="tab-wishes">
+            <svg class="adm-ico" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            <span>Ucapan Tamu</span>
           </button>
           <button type="button" class="adm-nav-btn" data-tab="tab-konten">
             <svg class="adm-ico" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
@@ -713,54 +750,276 @@ import UndangkaLogo from '../components/UndangkaLogo.astro';
               <form id="clientForm">
                 <input type="hidden" id="editClientIndex" value="-1" />
 
-                <div class="adm-field">
-                  <label class="adm-label" for="clThemePreset">Pilih Tema</label>
-                  <select id="clThemePreset" class="adm-select"></select>
+                <div class="adm-subtabs" role="tablist">
+                  <button type="button" class="adm-subtab-btn active" data-cl-subtab="cl-pane-basic">Dasar</button>
+                  <button type="button" class="adm-subtab-btn" data-cl-subtab="cl-pane-couple">Mempelai</button>
+                  <button type="button" class="adm-subtab-btn" data-cl-subtab="cl-pane-event">Acara &amp; Amplop</button>
+                  <button type="button" class="adm-subtab-btn" data-cl-subtab="cl-pane-media">Foto &amp; Musik</button>
                 </div>
 
-                <div class="adm-grid-2">
+                <!-- SUBTAB 1: DASAR & SHARE WA -->
+                <div class="cl-subpane" id="cl-pane-basic">
                   <div class="adm-field">
-                    <label class="adm-label" for="clSlug">Slug (/u/...)</label>
-                    <input type="text" id="clSlug" class="adm-input" placeholder="rafa-nadia" required />
+                    <label class="adm-label" for="clThemePreset">Pilih Tema</label>
+                    <select id="clThemePreset" class="adm-select"></select>
+                  </div>
+
+                  <div class="adm-grid-2">
+                    <div class="adm-field">
+                      <label class="adm-label" for="clSlug">Slug (/u/...)</label>
+                      <input type="text" id="clSlug" class="adm-input" placeholder="rafa-nadia" required />
+                    </div>
+                    <div class="adm-field">
+                      <label class="adm-label" for="clCouple">Nama Pasangan</label>
+                      <input type="text" id="clCouple" class="adm-input" placeholder="Rafa &amp; Nadia" required />
+                    </div>
+                  </div>
+
+                  <div class="adm-grid-2">
+                    <div class="adm-field">
+                      <label class="adm-label" for="clDate">Tanggal Tampil</label>
+                      <input type="text" id="clDate" class="adm-input" placeholder="Sabtu, 28 Nov 2026" required />
+                    </div>
+                    <div class="adm-field">
+                      <label class="adm-label" for="clVenue">Lokasi</label>
+                      <input type="text" id="clVenue" class="adm-input" placeholder="The Rinra, Makassar" required />
+                    </div>
+                  </div>
+
+                  <div class="adm-field">
+                    <label class="adm-label" for="clTemplateUrl">Template</label>
+                    <input type="text" id="clTemplateUrl" class="adm-input" placeholder="templates/adat-bugis/index.html" required />
+                  </div>
+
+                  <div class="adm-field">
+                    <label class="adm-label" for="clOgTitle">Judul Share WA</label>
+                    <input type="text" id="clOgTitle" class="adm-input" placeholder="The Wedding of Rafa &amp; Nadia" />
+                  </div>
+
+                  <div class="adm-field">
+                    <label class="adm-label" for="clOgDesc">Deskripsi WA</label>
+                    <textarea id="clOgDesc" class="adm-textarea" style="min-height:60px;" placeholder="Kami mengundang Anda di acara pernikahan kami..."></textarea>
+                  </div>
+
+                  <div class="adm-field">
+                    <label class="adm-label" for="clOgImage">Gambar Share WA</label>
+                    <div class="adm-upload-row">
+                      <span class="adm-thumb-sm" id="thumb-clOgImage"></span>
+                      <input type="text" id="clOgImage" class="adm-input" value="/og-default.jpg" />
+                      <label class="adm-btn adm-btn-sm" style="cursor:pointer;">
+                        <span>Upload</span>
+                        <input type="file" accept="image/*" hidden data-upload-target="clOgImage" data-upload-slot="og" />
+                      </label>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- SUBTAB 2: MEMPELAI & ORANG TUA -->
+                <div class="cl-subpane" id="cl-pane-couple" hidden>
+                  <div class="adm-grid-2">
+                    <div class="adm-field">
+                      <label class="adm-label" for="clGroomShort">Panggilan Pria</label>
+                      <input type="text" id="clGroomShort" class="adm-input" placeholder="Reski" />
+                    </div>
+                    <div class="adm-field">
+                      <label class="adm-label" for="clBrideShort">Panggilan Wanita</label>
+                      <input type="text" id="clBrideShort" class="adm-input" placeholder="Fadiah" />
+                    </div>
+                  </div>
+
+                  <div class="adm-field">
+                    <label class="adm-label" for="clGroomFull">Nama Lengkap Pria</label>
+                    <input type="text" id="clGroomFull" class="adm-input" placeholder="Reski Pratama, S.T." />
                   </div>
                   <div class="adm-field">
-                    <label class="adm-label" for="clCouple">Nama Pasangan</label>
-                    <input type="text" id="clCouple" class="adm-input" placeholder="Rafa &amp; Nadia" required />
-                  </div>
-                </div>
-
-                <div class="adm-grid-2">
-                  <div class="adm-field">
-                    <label class="adm-label" for="clDate">Tanggal</label>
-                    <input type="text" id="clDate" class="adm-input" placeholder="Sabtu, 28 Nov 2026" required />
+                    <label class="adm-label" for="clGroomParents">Orang Tua Pria</label>
+                    <input type="text" id="clGroomParents" class="adm-input" placeholder="Putra Pertama dari Bapak ... &amp; Ibu ..." />
                   </div>
                   <div class="adm-field">
-                    <label class="adm-label" for="clVenue">Lokasi</label>
-                    <input type="text" id="clVenue" class="adm-input" placeholder="The Rinra, Makassar" required />
+                    <label class="adm-label" for="clGroomIg">Instagram Pria</label>
+                    <input type="text" id="clGroomIg" class="adm-input" placeholder="@reski" />
+                  </div>
+
+                  <div class="adm-field">
+                    <label class="adm-label" for="clBrideFull">Nama Lengkap Wanita</label>
+                    <input type="text" id="clBrideFull" class="adm-input" placeholder="Fadiah Ramadhani, S.E." />
+                  </div>
+                  <div class="adm-field">
+                    <label class="adm-label" for="clBrideParents">Orang Tua Wanita</label>
+                    <input type="text" id="clBrideParents" class="adm-input" placeholder="Putri Kedua dari Bapak ... &amp; Ibu ..." />
+                  </div>
+                  <div class="adm-field">
+                    <label class="adm-label" for="clBrideIg">Instagram Wanita</label>
+                    <input type="text" id="clBrideIg" class="adm-input" placeholder="@fadiah" />
+                  </div>
+
+                  <div class="adm-field">
+                    <label class="adm-label" for="clQuote">Kutipan / Ayat (Opsional)</label>
+                    <textarea id="clQuote" class="adm-textarea" style="min-height:58px;" placeholder="Kosongkan untuk memakai kutipan bawaan tema"></textarea>
                   </div>
                 </div>
 
-                <div class="adm-field">
-                  <label class="adm-label" for="clTemplateUrl">Template</label>
-                  <input type="text" id="clTemplateUrl" class="adm-input" placeholder="templates/adat-bugis/index.html" required />
+                <!-- SUBTAB 3: ACARA, COUNTDOWN & AMPLOP -->
+                <div class="cl-subpane" id="cl-pane-event" hidden>
+                  <div class="adm-field">
+                    <label class="adm-label" for="clEventIso">Tanggal &amp; Jam Countdown</label>
+                    <input type="datetime-local" id="clEventIso" class="adm-input" />
+                  </div>
+
+                  <div class="adm-sub-card">
+                    <div class="adm-grid-2">
+                      <div class="adm-field">
+                        <label class="adm-label" for="clEv1Title">Acara 1</label>
+                        <input type="text" id="clEv1Title" class="adm-input" placeholder="Akad Nikah" />
+                      </div>
+                      <div class="adm-field">
+                        <label class="adm-label" for="clEv1Time">Jam Acara 1</label>
+                        <input type="text" id="clEv1Time" class="adm-input" placeholder="08.30 – 10.30 WITA" />
+                      </div>
+                    </div>
+                    <div class="adm-field">
+                      <label class="adm-label" for="clEv1Venue">Tempat Acara 1</label>
+                      <input type="text" id="clEv1Venue" class="adm-input" placeholder="The Rinra Makassar" />
+                    </div>
+                    <div class="adm-field">
+                      <label class="adm-label" for="clEv1Addr">Alamat Acara 1</label>
+                      <input type="text" id="clEv1Addr" class="adm-input" placeholder="Jl. Metro Tanjung Bunga No. 2" />
+                    </div>
+                    <div class="adm-field">
+                      <label class="adm-label" for="clEv1Maps">Google Maps Acara 1</label>
+                      <input type="text" id="clEv1Maps" class="adm-input" placeholder="https://maps.google.com/?q=..." />
+                    </div>
+                  </div>
+
+                  <div class="adm-sub-card">
+                    <div class="adm-grid-2">
+                      <div class="adm-field">
+                        <label class="adm-label" for="clEv2Title">Acara 2</label>
+                        <input type="text" id="clEv2Title" class="adm-input" placeholder="Resepsi" />
+                      </div>
+                      <div class="adm-field">
+                        <label class="adm-label" for="clEv2Time">Jam Acara 2</label>
+                        <input type="text" id="clEv2Time" class="adm-input" placeholder="11.00 – 15.00 WITA" />
+                      </div>
+                    </div>
+                    <div class="adm-field">
+                      <label class="adm-label" for="clEv2Venue">Tempat Acara 2</label>
+                      <input type="text" id="clEv2Venue" class="adm-input" placeholder="Ballroom The Rinra" />
+                    </div>
+                    <div class="adm-field">
+                      <label class="adm-label" for="clEv2Addr">Alamat Acara 2</label>
+                      <input type="text" id="clEv2Addr" class="adm-input" placeholder="Jl. Metro Tanjung Bunga No. 2" />
+                    </div>
+                    <div class="adm-field">
+                      <label class="adm-label" for="clEv2Maps">Google Maps Acara 2</label>
+                      <input type="text" id="clEv2Maps" class="adm-input" placeholder="https://maps.google.com/?q=..." />
+                    </div>
+                  </div>
+
+                  <div class="adm-sub-card">
+                    <div class="adm-grid-2">
+                      <div class="adm-field">
+                        <label class="adm-label" for="clBank1Name">Bank 1</label>
+                        <input type="text" id="clBank1Name" class="adm-input" placeholder="BANK BCA" />
+                      </div>
+                      <div class="adm-field">
+                        <label class="adm-label" for="clBank1Num">No. Rekening 1</label>
+                        <input type="text" id="clBank1Num" class="adm-input" placeholder="1234 5678 90" />
+                      </div>
+                    </div>
+                    <div class="adm-field">
+                      <label class="adm-label" for="clBank1Holder">Atas Nama 1</label>
+                      <input type="text" id="clBank1Holder" class="adm-input" placeholder="Reski Pratama" />
+                    </div>
+                    <div class="adm-grid-2">
+                      <div class="adm-field">
+                        <label class="adm-label" for="clBank2Name">Bank 2</label>
+                        <input type="text" id="clBank2Name" class="adm-input" placeholder="BANK MANDIRI" />
+                      </div>
+                      <div class="adm-field">
+                        <label class="adm-label" for="clBank2Num">No. Rekening 2</label>
+                        <input type="text" id="clBank2Num" class="adm-input" placeholder="0987 6543 21" />
+                      </div>
+                    </div>
+                    <div class="adm-field">
+                      <label class="adm-label" for="clBank2Holder">Atas Nama 2</label>
+                      <input type="text" id="clBank2Holder" class="adm-input" placeholder="Fadiah Ramadhani" />
+                    </div>
+                    <div class="adm-field">
+                      <label class="adm-label" for="clGiftAddr">Alamat Kirim Kado</label>
+                      <input type="text" id="clGiftAddr" class="adm-input" placeholder="Alamat lengkap penerima kado" />
+                    </div>
+                  </div>
                 </div>
 
-                <div class="adm-field">
-                  <label class="adm-label" for="clOgTitle">Judul Share WA</label>
-                  <input type="text" id="clOgTitle" class="adm-input" placeholder="The Wedding of Rafa &amp; Nadia" />
+                <!-- SUBTAB 4: FOTO & MUSIK -->
+                <div class="cl-subpane" id="cl-pane-media" hidden>
+                  <div class="adm-field">
+                    <label class="adm-label" for="clCoverPhoto">Foto Cover / Latar</label>
+                    <div class="adm-upload-row">
+                      <span class="adm-thumb-sm" id="thumb-clCoverPhoto"></span>
+                      <input type="text" id="clCoverPhoto" class="adm-input" placeholder="Upload atau tempel URL foto" />
+                      <label class="adm-btn adm-btn-sm" style="cursor:pointer;">
+                        <span>Upload</span>
+                        <input type="file" accept="image/*" hidden data-upload-target="clCoverPhoto" data-upload-slot="cover" />
+                      </label>
+                    </div>
+                  </div>
+
+                  <div class="adm-field">
+                    <label class="adm-label" for="clCouplePhoto">Foto Pasangan</label>
+                    <div class="adm-upload-row">
+                      <span class="adm-thumb-sm" id="thumb-clCouplePhoto"></span>
+                      <input type="text" id="clCouplePhoto" class="adm-input" placeholder="Upload atau tempel URL foto" />
+                      <label class="adm-btn adm-btn-sm" style="cursor:pointer;">
+                        <span>Upload</span>
+                        <input type="file" accept="image/*" hidden data-upload-target="clCouplePhoto" data-upload-slot="couple" />
+                      </label>
+                    </div>
+                  </div>
+
+                  <div class="adm-field">
+                    <label class="adm-label" for="clGroomPhoto">Foto Mempelai Pria</label>
+                    <div class="adm-upload-row">
+                      <span class="adm-thumb-sm" id="thumb-clGroomPhoto"></span>
+                      <input type="text" id="clGroomPhoto" class="adm-input" placeholder="Upload atau tempel URL foto" />
+                      <label class="adm-btn adm-btn-sm" style="cursor:pointer;">
+                        <span>Upload</span>
+                        <input type="file" accept="image/*" hidden data-upload-target="clGroomPhoto" data-upload-slot="groom" />
+                      </label>
+                    </div>
+                  </div>
+
+                  <div class="adm-field">
+                    <label class="adm-label" for="clBridePhoto">Foto Mempelai Wanita</label>
+                    <div class="adm-upload-row">
+                      <span class="adm-thumb-sm" id="thumb-clBridePhoto"></span>
+                      <input type="text" id="clBridePhoto" class="adm-input" placeholder="Upload atau tempel URL foto" />
+                      <label class="adm-btn adm-btn-sm" style="cursor:pointer;">
+                        <span>Upload</span>
+                        <input type="file" accept="image/*" hidden data-upload-target="clBridePhoto" data-upload-slot="bride" />
+                      </label>
+                    </div>
+                  </div>
+
+                  <div class="adm-field">
+                    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+                      <label class="adm-label" for="clGalleryPhotos" style="margin:0;">Galeri Foto (1 URL per baris)</label>
+                      <label class="adm-btn adm-btn-sm" style="cursor:pointer;">
+                        <span>Upload Galeri</span>
+                        <input type="file" accept="image/*" multiple hidden id="clGalleryUploadInput" />
+                      </label>
+                    </div>
+                    <textarea id="clGalleryPhotos" class="adm-textarea" style="min-height:76px;" placeholder="Upload beberapa foto atau tempel URL (1 per baris)"></textarea>
+                  </div>
+
+                  <div class="adm-field">
+                    <label class="adm-label" for="clMusicUrl">URL Musik MP3 (Opsional)</label>
+                    <input type="text" id="clMusicUrl" class="adm-input" placeholder="Kosongkan untuk pakai musik bawaan tema" />
+                  </div>
                 </div>
 
-                <div class="adm-field">
-                  <label class="adm-label" for="clOgDesc">Deskripsi WA</label>
-                  <textarea id="clOgDesc" class="adm-textarea" placeholder="Kami mengundang Anda di acara pernikahan kami..."></textarea>
-                </div>
-
-                <div class="adm-field">
-                  <label class="adm-label" for="clOgImage">Gambar Share WA</label>
-                  <input type="text" id="clOgImage" class="adm-input" value="/og-default.jpg" />
-                </div>
-
-                <div style="display:flex;gap:8px;">
+                <div style="display:flex;gap:8px;margin-top:16px;">
                   <button type="submit" class="adm-btn adm-btn-primary adm-btn-block" id="submitClientBtn">
                     <span>Simpan Link Klien</span>
                   </button>
@@ -774,6 +1033,27 @@ import UndangkaLogo from '../components/UndangkaLogo.astro';
                 <h2>Klien Aktif (<span id="cmsClientCount">0</span>)</h2>
               </div>
               <div id="cmsClientsContainer"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5B. UCAPAN & RSVP TAMU LIVE -->
+        <section class="adm-panel" id="tab-wishes" hidden>
+          <div class="adm-page-head">
+            <h1>Ucapan Tamu</h1>
+          </div>
+
+          <div class="adm-card">
+            <div class="adm-card-head">
+              <div style="display:flex;align-items:center;gap:10px;flex:1;min-width:220px;">
+                <select id="wishClientSelect" class="adm-select" style="max-width:340px;"></select>
+              </div>
+              <button type="button" class="adm-btn adm-btn-sm" id="refreshWishesBtn">Muat Ulang</button>
+            </div>
+
+            <div class="adm-stat-row" id="wishStatsRow"></div>
+            <div id="adminWishesContainer">
+              <div class="adm-empty"><p>Pilih klien untuk melihat ucapan tamu.</p></div>
             </div>
           </div>
         </section>
@@ -1441,7 +1721,135 @@ import UndangkaLogo from '../components/UndangkaLogo.astro';
         await persistState();
       });
 
-      // CLIENTS
+      // CLIENTS: SUBTABS + IMAGE COMPRESSOR & UPLOAD + CONTENT FIELDS
+      document.querySelectorAll("[data-cl-subtab]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("[data-cl-subtab]").forEach((b) => b.classList.remove("active"));
+          document.querySelectorAll(".cl-subpane").forEach((p) => (p.hidden = true));
+          btn.classList.add("active");
+          const pane = document.getElementById(btn.getAttribute("data-cl-subtab"));
+          if (pane) pane.hidden = false;
+        });
+      });
+
+      function updateThumbPreview(inputId) {
+        const inp = document.getElementById(inputId);
+        const thumb = document.getElementById(`thumb-${inputId}`);
+        if (!inp || !thumb) return;
+        const val = inp.value.trim();
+        thumb.style.backgroundImage = val ? `url('${resolveAdminAsset(val)}')` : "none";
+      }
+
+      ["clOgImage", "clCoverPhoto", "clCouplePhoto", "clGroomPhoto", "clBridePhoto"].forEach((id) => {
+        document.getElementById(id)?.addEventListener("input", () => updateThumbPreview(id));
+      });
+
+      function compressImageFile(file, maxSide = 1400, quality = 0.82) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onerror = () => reject(new Error("Gagal membaca file gambar."));
+          reader.onload = () => {
+            const img = new Image();
+            img.onerror = () => reject(new Error("Format gambar tidak valid."));
+            img.onload = () => {
+              let { width, height } = img;
+              if (width > maxSide || height > maxSide) {
+                if (width >= height) {
+                  height = Math.round((height * maxSide) / width);
+                  width = maxSide;
+                } else {
+                  width = Math.round((width * maxSide) / height);
+                  height = maxSide;
+                }
+              }
+              const canvas = document.createElement("canvas");
+              canvas.width = width;
+              canvas.height = height;
+              const ctx = canvas.getContext("2d");
+              ctx.drawImage(img, 0, 0, width, height);
+              resolve(canvas.toDataURL("image/jpeg", quality));
+            };
+            img.src = reader.result;
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+
+      async function uploadClientMediaFile(file, slot) {
+        await serverCheckReady;
+        const slug =
+          (document.getElementById("clSlug").value.trim().toLowerCase().replace(/[^a-z0-9_-]+/g, "-").replace(/^-+|-+$/g, "")) ||
+          "klien";
+        const dataUrl = await compressImageFile(file, 1400, 0.82);
+
+        if (serverMode === "vercel-github" || serverMode === "astro") {
+          const res = await fetch("/api/cms?action=upload-media", {
+            method: "POST",
+            credentials: "same-origin",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ slug, slot, dataUrl })
+          });
+          const j = await res.json().catch(() => ({}));
+          if (!res.ok || !j.ok) {
+            throw new Error(j.error || `Gagal upload foto (HTTP ${res.status})`);
+          }
+          return j.url;
+        }
+        return dataUrl;
+      }
+
+      document.querySelectorAll("[data-upload-target]").forEach((fileInput) => {
+        fileInput.addEventListener("change", async () => {
+          const file = fileInput.files && fileInput.files[0];
+          if (!file) return;
+          const targetId = fileInput.getAttribute("data-upload-target");
+          const slot = fileInput.getAttribute("data-upload-slot") || "photo";
+          const lblSpan = fileInput.parentElement?.querySelector("span");
+          const orig = lblSpan ? lblSpan.textContent : "Upload";
+          if (lblSpan) lblSpan.textContent = "...";
+          try {
+            const url = await uploadClientMediaFile(file, slot);
+            const targetInp = document.getElementById(targetId);
+            if (targetInp) {
+              targetInp.value = url;
+              updateThumbPreview(targetId);
+            }
+            showToast("Foto berhasil diunggah.");
+          } catch (err) {
+            showPersistentError(String(err.message || err));
+            showToast(String(err.message || err), true);
+          } finally {
+            fileInput.value = "";
+            if (lblSpan) lblSpan.textContent = orig;
+          }
+        });
+      });
+
+      document.getElementById("clGalleryUploadInput")?.addEventListener("change", async (e) => {
+        const files = [...(e.target.files || [])];
+        if (!files.length) return;
+        const lblSpan = e.target.parentElement?.querySelector("span");
+        const orig = lblSpan ? lblSpan.textContent : "Upload Galeri";
+        const area = document.getElementById("clGalleryPhotos");
+        let uploaded = 0;
+        try {
+          for (let i = 0; i < files.length; i++) {
+            if (lblSpan) lblSpan.textContent = `${i + 1}/${files.length}`;
+            const url = await uploadClientMediaFile(files[i], `gal-${i + 1}`);
+            const cur = area.value.trim();
+            area.value = cur ? `${cur}\n${url}` : url;
+            uploaded++;
+          }
+          showToast(`${uploaded} foto galeri berhasil diunggah.`);
+        } catch (err) {
+          showPersistentError(String(err.message || err));
+          showToast(String(err.message || err), true);
+        } finally {
+          e.target.value = "";
+          if (lblSpan) lblSpan.textContent = orig;
+        }
+      });
+
       document.getElementById("clThemePreset").addEventListener("change", (e) => {
         const idx = e.target.value;
         if (idx === "") return;
@@ -1451,15 +1859,23 @@ import UndangkaLogo from '../components/UndangkaLogo.astro';
         const m = String(t.previewUrl || "").match(/templates\/([^/]+)\//);
         if (m) document.getElementById("clOgImage").value = `/templates/${m[1]}/assets/og-share.jpg`;
         else if (t.thumbnail) document.getElementById("clOgImage").value = t.thumbnail.startsWith("/") ? t.thumbnail : `/${t.thumbnail}`;
+        updateThumbPreview("clOgImage");
       });
+
+      function setVal(id, v) {
+        const el = document.getElementById(id);
+        if (el) el.value = v || "";
+      }
+      function getVal(id) {
+        return (document.getElementById(id)?.value || "").trim();
+      }
 
       function resetClientForm() {
         document.getElementById("clientForm").reset();
         document.getElementById("editClientIndex").value = "-1";
         document.getElementById("clOgImage").value = "/og-default.jpg";
+        ["clOgImage", "clCoverPhoto", "clCouplePhoto", "clGroomPhoto", "clBridePhoto"].forEach(updateThumbPreview);
         document.getElementById("clientFormHeading").textContent = "Buat Link Klien";
-        const cm = document.getElementById("clientFormModeLabel");
-        if (cm) cm.textContent = "";
         document.getElementById("submitClientBtn").querySelector("span").textContent = "Simpan Link Klien";
         document.getElementById("cancelClientEditBtn").hidden = true;
       }
@@ -1467,28 +1883,162 @@ import UndangkaLogo from '../components/UndangkaLogo.astro';
       function loadClientIntoForm(idx) {
         const c = state.clients[idx];
         if (!c) return;
+        const ct = c.content || {};
         document.getElementById("editClientIndex").value = String(idx);
-        document.getElementById("clientFormHeading").textContent = `Edit Link /u/${c.slug}`;
-        const cm = document.getElementById("clientFormModeLabel");
-        if (cm) cm.textContent = "";
-        document.getElementById("clSlug").value = c.slug || "";
-        document.getElementById("clCouple").value = c.coupleName || "";
-        document.getElementById("clDate").value = c.eventDate || "";
-        document.getElementById("clVenue").value = c.venue || "";
-        document.getElementById("clTemplateUrl").value = c.templateUrl || "";
-        document.getElementById("clOgTitle").value = c.ogTitle || "";
-        document.getElementById("clOgDesc").value = c.ogDescription || "";
-        document.getElementById("clOgImage").value = c.ogImage || "/og-default.jpg";
+        document.getElementById("clientFormHeading").textContent = `Edit /u/${c.slug}`;
+        setVal("clSlug", c.slug);
+        setVal("clCouple", c.coupleName);
+        setVal("clDate", c.eventDate);
+        setVal("clVenue", c.venue);
+        setVal("clTemplateUrl", c.templateUrl);
+        setVal("clOgTitle", c.ogTitle);
+        setVal("clOgDesc", c.ogDescription);
+        setVal("clOgImage", c.ogImage || "/og-default.jpg");
+
+        setVal("clGroomShort", ct.groomShort);
+        setVal("clBrideShort", ct.brideShort);
+        setVal("clGroomFull", ct.groomFull);
+        setVal("clGroomParents", ct.groomParents);
+        setVal("clGroomIg", ct.groomIg);
+        setVal("clBrideFull", ct.brideFull);
+        setVal("clBrideParents", ct.brideParents);
+        setVal("clBrideIg", ct.brideIg);
+        setVal("clQuote", ct.quote);
+
+        setVal("clEventIso", ct.eventDateIso ? String(ct.eventDateIso).slice(0, 16) : "");
+        setVal("clEv1Title", ct.event1Title);
+        setVal("clEv1Time", ct.event1Time);
+        setVal("clEv1Venue", ct.event1Venue);
+        setVal("clEv1Addr", ct.event1Address);
+        setVal("clEv1Maps", ct.event1Maps);
+        setVal("clEv2Title", ct.event2Title);
+        setVal("clEv2Time", ct.event2Time);
+        setVal("clEv2Venue", ct.event2Venue);
+        setVal("clEv2Addr", ct.event2Address);
+        setVal("clEv2Maps", ct.event2Maps);
+        setVal("clBank1Name", ct.bank1Name);
+        setVal("clBank1Num", ct.bank1Number);
+        setVal("clBank1Holder", ct.bank1Holder);
+        setVal("clBank2Name", ct.bank2Name);
+        setVal("clBank2Num", ct.bank2Number);
+        setVal("clBank2Holder", ct.bank2Holder);
+        setVal("clGiftAddr", ct.giftAddress);
+
+        setVal("clCoverPhoto", ct.coverPhoto);
+        setVal("clCouplePhoto", ct.couplePhoto);
+        setVal("clGroomPhoto", ct.groomPhoto);
+        setVal("clBridePhoto", ct.bridePhoto);
+        setVal("clGalleryPhotos", Array.isArray(ct.galleryPhotos) ? ct.galleryPhotos.join("\n") : "");
+        setVal("clMusicUrl", ct.musicUrl || c.musicUrl);
+
+        ["clOgImage", "clCoverPhoto", "clCouplePhoto", "clGroomPhoto", "clBridePhoto"].forEach(updateThumbPreview);
         document.getElementById("submitClientBtn").querySelector("span").textContent = "Update Link Klien";
         document.getElementById("cancelClientEditBtn").hidden = false;
       }
 
+      function renderWishClientSelect() {
+        const sel = document.getElementById("wishClientSelect");
+        if (!sel) return;
+        const prev = sel.value;
+        if (!state.clients.length) {
+          sel.innerHTML = '<option value="">Belum ada klien terdaftar</option>';
+          return;
+        }
+        sel.innerHTML = state.clients
+          .map((c) => `<option value="${escAttr(c.slug)}">/u/${escHtml(c.slug)} — ${escHtml(c.coupleName)}</option>`)
+          .join("");
+        if (prev && state.clients.some((c) => c.slug === prev)) sel.value = prev;
+      }
+
+      async function loadAdminWishes(slug) {
+        const box = document.getElementById("adminWishesContainer");
+        const stats = document.getElementById("wishStatsRow");
+        if (!slug) {
+          if (stats) stats.innerHTML = "";
+          if (box) box.innerHTML = '<div class="adm-empty"><p>Pilih klien untuk melihat ucapan tamu.</p></div>';
+          return;
+        }
+        box.innerHTML = '<div class="adm-empty"><p>Memuat ucapan tamu...</p></div>';
+        try {
+          const res = await fetch(`/api/wishes?slug=${encodeURIComponent(slug)}`, { credentials: "same-origin", cache: "no-store" });
+          const json = await res.json().catch(() => ({}));
+          const list = Array.isArray(json.wishes) ? json.wishes : [];
+          const hadir = list.filter((w) => w.status === "Hadir").length;
+          const tidak = list.filter((w) => w.status === "Tidak Hadir").length;
+          const ragu = list.filter((w) => w.status === "Masih Ragu").length;
+
+          stats.innerHTML = `
+            <span class="adm-stat-chip">Total: ${list.length}</span>
+            <span class="adm-stat-chip">Hadir: ${hadir}</span>
+            <span class="adm-stat-chip">Tidak Hadir: ${tidak}</span>
+            <span class="adm-stat-chip">Ragu: ${ragu}</span>
+          `;
+
+          if (!list.length) {
+            box.innerHTML = `<div class="adm-empty"><p>Belum ada ucapan masuk untuk <code>/u/${escHtml(slug)}</code>.</p></div>`;
+            return;
+          }
+
+          box.innerHTML = list
+            .map((w) => {
+              const dt = w.createdAt ? new Date(w.createdAt).toLocaleString("id-ID", { dateStyle: "medium", timeStyle: "short" }) : "";
+              return `
+              <div class="adm-sub-card" style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;">
+                <div style="flex:1;min-width:220px;">
+                  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                    <strong style="font-size:14px;color:var(--adm-text);">${escHtml(w.name)}</strong>
+                    <span class="adm-stat-chip" style="padding:2px 8px;font-size:11px;">${escHtml(w.status || "Hadir")}</span>
+                    <span style="font-size:11.5px;color:var(--adm-muted);">${escHtml(dt)}</span>
+                  </div>
+                  <p style="margin-top:6px;font-size:13px;color:var(--adm-text-2);line-height:1.5;">${escHtml(w.msg)}</p>
+                </div>
+                <button type="button" class="adm-btn adm-btn-danger adm-btn-sm" data-del-wish="${escAttr(w.id)}">Hapus</button>
+              </div>`;
+            })
+            .join("");
+
+          box.querySelectorAll("[data-del-wish]").forEach((btn) => {
+            btn.addEventListener("click", async () => {
+              if (!confirm("Hapus ucapan tamu ini?")) return;
+              const id = btn.getAttribute("data-del-wish");
+              btn.disabled = true;
+              try {
+                const delRes = await fetch(`/api/wishes?slug=${encodeURIComponent(slug)}&id=${encodeURIComponent(id)}`, {
+                  method: "DELETE",
+                  credentials: "same-origin"
+                });
+                const delJson = await delRes.json().catch(() => ({}));
+                if (delRes.ok && delJson.ok) {
+                  showToast("Ucapan berhasil dihapus.");
+                  loadAdminWishes(slug);
+                } else {
+                  showToast(delJson.error || "Gagal menghapus ucapan.", true);
+                  btn.disabled = false;
+                }
+              } catch {
+                showToast("Koneksi gagal saat menghapus ucapan.", true);
+                btn.disabled = false;
+              }
+            });
+          });
+        } catch {
+          box.innerHTML = '<div class="adm-empty"><p>Gagal memuat ucapan dari server.</p></div>';
+        }
+      }
+
+      document.getElementById("wishClientSelect")?.addEventListener("change", (e) => loadAdminWishes(e.target.value));
+      document.getElementById("refreshWishesBtn")?.addEventListener("click", () => {
+        const slug = document.getElementById("wishClientSelect")?.value;
+        loadAdminWishes(slug);
+      });
+
       function renderCmsClients() {
         const box = document.getElementById("cmsClientsContainer");
         document.getElementById("cmsClientCount").textContent = state.clients.length;
+        renderWishClientSelect();
 
         if (!state.clients.length) {
-          box.innerHTML = `<div class="adm-empty"><p>Belum ada link klien. Isi formulir di samping untuk membuat tautan <code>/u/nama-pasangan</code>.</p></div>`;
+          box.innerHTML = `<div class="adm-empty"><p>Belum ada link klien.</p></div>`;
           return;
         }
 
@@ -1508,6 +2058,7 @@ import UndangkaLogo from '../components/UndangkaLogo.astro';
               <div style="display:flex;gap:6px;flex-wrap:wrap;">
                 <a href="${escAttr(clientPath)}" target="_blank" class="adm-btn adm-btn-sm"><span>Buka</span>${ICON_EXT}</a>
                 <a href="${escAttr(genUrl)}" target="_blank" class="adm-btn adm-btn-primary adm-btn-sm"><span>Generator Tamu</span>${ICON_EXT}</a>
+                <button type="button" class="adm-btn adm-btn-sm" data-open-wishes="${escAttr(c.slug)}">Ucapan</button>
                 <button type="button" class="adm-btn adm-btn-sm" data-copy-client="${escAttr(fullUrl)}">Salin</button>
                 <button type="button" class="adm-btn adm-btn-sm" data-edit-client="${idx}">Edit</button>
                 <button type="button" class="adm-btn adm-btn-danger adm-btn-sm" data-del-client="${idx}">Hapus</button>
@@ -1516,6 +2067,15 @@ import UndangkaLogo from '../components/UndangkaLogo.astro';
           })
           .join("");
 
+        box.querySelectorAll("[data-open-wishes]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const slug = btn.getAttribute("data-open-wishes");
+            document.querySelector('[data-tab="tab-wishes"]')?.click();
+            const sel = document.getElementById("wishClientSelect");
+            if (sel) sel.value = slug;
+            loadAdminWishes(slug);
+          });
+        });
         box.querySelectorAll("[data-copy-client]").forEach((btn) => {
           btn.addEventListener("click", () => {
             navigator.clipboard?.writeText(btn.getAttribute("data-copy-client"));
@@ -1540,20 +2100,61 @@ import UndangkaLogo from '../components/UndangkaLogo.astro';
       document.getElementById("clientForm").addEventListener("submit", async (e) => {
         e.preventDefault();
         const editIdx = Number(document.getElementById("editClientIndex").value);
-        const slug = document.getElementById("clSlug").value.trim().toLowerCase().replace(/[^a-z0-9_-]+/g, "-").replace(/^-+|-+$/g, "");
+        const slug = getVal("clSlug").toLowerCase().replace(/[^a-z0-9_-]+/g, "-").replace(/^-+|-+$/g, "");
         if (!slug) {
           showToast("Nama link (slug) tidak valid.", true);
           return;
         }
-        const coupleName = document.getElementById("clCouple").value.trim();
-        const eventDate = document.getElementById("clDate").value.trim();
-        const venue = document.getElementById("clVenue").value.trim();
-        const templateUrl = document.getElementById("clTemplateUrl").value.trim();
-        const ogTitle = document.getElementById("clOgTitle").value.trim() || `The Wedding of ${coupleName} — ${eventDate}`;
+        const coupleName = getVal("clCouple");
+        const eventDate = getVal("clDate");
+        const venue = getVal("clVenue");
+        const templateUrl = getVal("clTemplateUrl");
+        const ogTitle = getVal("clOgTitle") || `The Wedding of ${coupleName} — ${eventDate}`;
         const ogDescription =
-          document.getElementById("clOgDesc").value.trim() ||
+          getVal("clOgDesc") ||
           `Tanpa mengurangi rasa hormat, kami mengundang Bapak/Ibu/Saudara/i untuk hadir di acara pernikahan kami (${coupleName}).`;
-        const ogImage = document.getElementById("clOgImage").value.trim() || "/og-default.jpg";
+        const ogImage = getVal("clOgImage") || "/og-default.jpg";
+
+        const galleryPhotos = (document.getElementById("clGalleryPhotos")?.value || "")
+          .split("\n")
+          .map((s) => s.trim())
+          .filter(Boolean);
+
+        const content = {
+          groomShort: getVal("clGroomShort"),
+          brideShort: getVal("clBrideShort"),
+          groomFull: getVal("clGroomFull"),
+          groomParents: getVal("clGroomParents"),
+          groomIg: getVal("clGroomIg"),
+          brideFull: getVal("clBrideFull"),
+          brideParents: getVal("clBrideParents"),
+          brideIg: getVal("clBrideIg"),
+          quote: getVal("clQuote"),
+          eventDateIso: getVal("clEventIso"),
+          event1Title: getVal("clEv1Title"),
+          event1Time: getVal("clEv1Time"),
+          event1Venue: getVal("clEv1Venue"),
+          event1Address: getVal("clEv1Addr"),
+          event1Maps: getVal("clEv1Maps"),
+          event2Title: getVal("clEv2Title"),
+          event2Time: getVal("clEv2Time"),
+          event2Venue: getVal("clEv2Venue"),
+          event2Address: getVal("clEv2Addr"),
+          event2Maps: getVal("clEv2Maps"),
+          bank1Name: getVal("clBank1Name"),
+          bank1Number: getVal("clBank1Num"),
+          bank1Holder: getVal("clBank1Holder"),
+          bank2Name: getVal("clBank2Name"),
+          bank2Number: getVal("clBank2Num"),
+          bank2Holder: getVal("clBank2Holder"),
+          giftAddress: getVal("clGiftAddr"),
+          coverPhoto: getVal("clCoverPhoto"),
+          couplePhoto: getVal("clCouplePhoto"),
+          groomPhoto: getVal("clGroomPhoto"),
+          bridePhoto: getVal("clBridePhoto"),
+          galleryPhotos,
+          musicUrl: getVal("clMusicUrl")
+        };
 
         const prevClients = JSON.parse(JSON.stringify(state.clients));
         const submitBtn = document.getElementById("submitClientBtn");
@@ -1562,7 +2163,7 @@ import UndangkaLogo from '../components/UndangkaLogo.astro';
         submitBtn.disabled = true;
         submitSpan.textContent = "Menyimpan ke server...";
 
-        const item = { slug, coupleName, eventDate, venue, templateUrl, ogTitle, ogDescription, ogImage };
+        const item = { slug, coupleName, eventDate, venue, templateUrl, ogTitle, ogDescription, ogImage, content };
         if (editIdx >= 0 && editIdx < state.clients.length) {
           state.clients[editIdx] = item;
         } else {
@@ -1772,8 +2373,13 @@ import UndangkaLogo from '../components/UndangkaLogo.astro';
           document.querySelectorAll(".adm-nav-btn").forEach((b) => b.classList.remove("active"));
           document.querySelectorAll(".adm-panel").forEach((p) => (p.hidden = true));
           btn.classList.add("active");
-          const target = document.getElementById(btn.getAttribute("data-tab"));
+          const tabId = btn.getAttribute("data-tab");
+          const target = document.getElementById(tabId);
           if (target) target.hidden = false;
+          if (tabId === "tab-wishes") {
+            const sel = document.getElementById("wishClientSelect");
+            if (sel && sel.value) loadAdminWishes(sel.value);
+          }
           window.scrollTo({ top: 0, behavior: "smooth" });
         });
       });

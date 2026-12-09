@@ -96,6 +96,7 @@ const defaultMusicUrl = client.musicUrl || (matchedTheme && matchedTheme.musicUr
 
   <script is:inline define:vars={{ clientData: client, cleanTplPath: cleanTpl, fallbackMusic: defaultMusicUrl }}>
     window.UNDANGANTA_CLIENT = clientData;
+    window.__UNDANGKA_CLIENT__ = clientData;
     const params = new URLSearchParams(window.location.search);
     const toGuest = params.get("to");
     const guestEl = document.getElementById("guestNameTarget");
@@ -109,7 +110,12 @@ const defaultMusicUrl = client.musicUrl || (matchedTheme && matchedTheme.musicUr
         ? clientData.templateUrl
         : `${window.location.origin}${appRoot}${cleanTplPath}`;
       const forwardParams = new URLSearchParams(window.location.search);
-      const rawMusic = (clientData && clientData.musicUrl) || fallbackMusic || "";
+      if (clientData && clientData.slug) forwardParams.set("client", clientData.slug);
+      const rawMusic =
+        (clientData && clientData.content && clientData.content.musicUrl) ||
+        (clientData && clientData.musicUrl) ||
+        fallbackMusic ||
+        "";
       if (rawMusic && !forwardParams.has("music")) {
         const cleanMusic = String(rawMusic).replace(/^(\.\.\/|\.\/)+/, "").replace(/^\/+/, "");
         const absMusic = /^https?:\/\//i.test(rawMusic) ? rawMusic : `${window.location.origin}${appRoot}${cleanMusic}`;

@@ -359,5 +359,79 @@ export default async function handler(req, res) {
     }
   }
 
+  if (action === 'upload-media' && req.method === 'POST') {
+    if (!authenticated) {
+      return sendJson(res, 401, { ok: false, error: 'Sesi admin belum login atau sudah habis.' });
+    }
+    if (!hasGitHubToken) {
+      return sendJson(res, 503, {
+        ok: false,
+        error: 'GITHUB_TOKEN belum ditambahkan di Vercel Environment Variables.'
+      });
+    }
+    try {
+      const body = await readBodyJson(req);
+      const slug = String(body.slug || 'klien')
+        .trim()
+        .toLowerCase()
+        .replace(/[^a-z0-9_-]+/g, '-')
+        .replace(/^-+|-+$/g, '') || 'klien';
+      const slot = String(body.slot || 'photo')
+        .trim()
+        .toLowerCase()
+        .replace(/[^a-z0-9_-]+/g, '-')
+        .slice(0, 32) || 'photo';
+      const dataUrl = String(body.dataUrl || '');
+      const match = dataUrl.match(/^data:image\/(jpeg|jpg|png|webp);base64,([A-Za-z0-9+/=\s]+)$/i);
+      if (!match) {
+        return sendJson(res, 400, { ok: false, error: 'Format gambar harus JPG, PNG, atau WEBP.' });
+      }
+      const rawExt = match[1].toLowerCase() === 'jpeg' ? 'jpg' : match[1].toLowerCase();
+      const base64Clean = match[2].replace(/\s+/g, '');
+      const byteSize = Math.floor((base64Clean.length * 3) / 4);
+      if (byteSize > 2 * 1024 * 1024) {
+        return sendJson(res, 413, { ok: false, error: 'Ukuran foto terlalu besar (maksimal 2 MB).' });
+      }
+
+      const fileName = `${slot}-${Date.now()}.${rawExt}`;
+      const relPath = `uploads/clients/${slug}/${fileName}`;
+      const ghPath = `public/${relPath}`;
+
+      const token = getEnvToken();
+      const existing = await fetchGithubFile(ghPath);
+      const putBody = {
+        message: `media(${slug}): upload ${fileName} from /admin`,
+        content: base64Clean,
+        branch: DEFAULT_BRANCH
+      };
+      if (existing.ok && existing.data && existing.data.sha) {
+        putBody.sha = existing.data.sha;
+      }
+
+      const ghRes = await fetch(`https://api.github.com/repos/${DEFAULT_REPO}/contents/${ghPath}`, {
+        method: 'PUT',
+        headers: { ...ghHeaders(token), 'Content-Type': 'application/json' },
+        body: JSON.stringify(putBody),
+        cache: 'no-store'
+      });
+
+      if (!ghRes.ok) {
+        const errTxt = await ghRes.text().catch(() => '');
+        return sendJson(res, 500, {
+          ok: false,
+          error: `Gagal upload foto ke GitHub (${ghRes.status}): ${errTxt.slice(0, 160)}`
+        });
+      }
+
+      return sendJson(res, 200, {
+        ok: true,
+        url: `/api/media?p=${encodeURIComponent(relPath)}`,
+        staticPath: `/${relPath}`
+      });
+    } catch (err) {
+      return sendJson(res, 500, { ok: false, error: String(err.message || err) });
+    }
+  }
+
   return sendJson(res, 404, { ok: false, error: 'Action tidak dikenal.' });
 }

@@ -1,0 +1,713 @@
+/**
+ * ============================================================================
+ * UNDANGKA STUDIO — UNIVERSAL CLIENT HYDRATION & LIVE WISHES BRIDGE
+ * ============================================================================
+ * Aktif otomatis ketika template dibuka melalui rute klien (/u/<slug>)
+ * dengan parameter ?client=<slug>.
+ *
+ * Fitur:
+ * 1. Menghidrasi seluruh teks & konten undangan klien (nama mempelai, orang tua,
+ *    tanggal & countdown, jadwal acara, alamat, Google Maps, amplop digital/bank,
+ *    alamat kirim kado, kutipan, foto cover/mempelai/galeri) pada ke-7 tema.
+ * 2. Mengganti form Ucapan & RSVP dari localStorage lokal menjadi Live Server
+ *    (/api/wishes?slug=<slug>) sehingga pesan dari HP tamu mana pun langsung
+ *    terlihat oleh semua tamu dan mempelai.
+ */
+(function () {
+  const params = new URLSearchParams(window.location.search);
+  const clientSlug = (params.get("client") || "").trim().toLowerCase();
+  if (!clientSlug) return; // Mode Preview Katalog: biarkan demo asli template
+
+  const PROFILES = {
+    "mocha-atelier": {
+      coupleDisplay: ["Rafka & Nabila"],
+      groomShort: ["Rafka"],
+      brideShort: ["Nabila"],
+      groomFull: ["Rafka Pratama"],
+      brideFull: ["Nabila Ayudia"],
+      groomParents: ["Putra Pertama dari Bpk. H. Hendra Wijaya & Ibu Hj. Ratna Sari"],
+      brideParents: ["Putri Kedua dari Bpk. Ir. Darmawan & Ibu Dra. Laila Kusuma"],
+      groomIg: ["@rafkapratama"],
+      brideIg: ["@nabilaayudia"],
+      dates: ["27 . 02 . 2027", "27 . 02 . 27"],
+      bank1Name: ["BANK BCA"],
+      bank1Num: ["7840 2918 55", "7840291855"],
+      bank1Holder: ["Rafka Pratama"],
+      bank2Name: ["BANK MANDIRI"],
+      bank2Num: ["1310 0482 9910", "131004829910"],
+      bank2Holder: ["Nabila Ayudia"],
+      giftAddr: [
+        "Rafka & Nabila — Cluster Dago Pakar Resort Blok C-14, Cimenyan, Bandung 40198 (0812-3456-7890)",
+        "Cluster Dago Pakar Resort Blok C-14, Cimenyan, Bandung 40198"
+      ],
+      coverImgs: ["street-walk.jpg", "mocha-glasshouse.jpg"],
+      coupleImgs: ["studio-standing.jpg", "studio-seated.jpg"],
+      groomImgs: ["groom-studio.jpg"],
+      brideImgs: ["bride-studio.jpg"],
+      wishCardClass: "wish-postcard",
+      darkWish: true
+    },
+    "adat-bugis": {
+      coupleDisplay: ["Raka & Aulia", "Andi Raka & Besse Aulia"],
+      groomShort: ["Raka"],
+      brideShort: ["Aulia"],
+      groomFull: ["Andi Raka Pratama, S.T.", "Andi Raka Pratama"],
+      brideFull: ["Besse Aulia Putri, S.Ked.", "Besse Aulia Putri"],
+      groomIg: ["@andiraka"],
+      brideIg: ["@besseaulia"],
+      dates: ["Sabtu, 28 November 2026", "28 November 2026", "28 . 11 . 2026"],
+      bank1Name: ["Bank Central Asia (BCA)"],
+      bank1Num: ["8824 0012 3456", "882400123456"],
+      bank1Holder: ["Andi Raka Pratama"],
+      bank2Name: ["Bank Sulselbar"],
+      bank2Num: ["1302 0100 8899", "130201008899"],
+      bank2Holder: ["Besse Aulia Putri"],
+      coverImgs: ["cover-bg.jpg"],
+      coupleImgs: ["couple-portrait.jpg"],
+      groomImgs: ["groom-portrait.jpg"],
+      brideImgs: ["bride-portrait.jpg"],
+      darkWish: false
+    },
+    "adat-jawa": {
+      coupleDisplay: ["Arjuna & Sekar"],
+      groomShort: ["Arjuna"],
+      brideShort: ["Sekar"],
+      groomFull: ["R.M. Arjuna Wiratama, S.Ars.", "R.M. Arjuna Wiratama"],
+      brideFull: ["dr. R.A. Sekar Ayuningtyas", "Sekar Ayuningtyas"],
+      groomParents: ["Putra Pertama dari Bapak H. Bambang Suryoatmojo & Ibu Hj. Retno Wulandari"],
+      groomIg: ["@arjunawiratama"],
+      brideIg: ["@sekarayuningtyas"],
+      dates: ["Minggu, 24 Januari 2027", "24 Januari 2027", "24 . 01 . 2027"],
+      bank1Name: ["BANK CENTRAL ASIA (BCA)"],
+      bank1Num: ["4560 8821 94", "4560882194"],
+      bank1Holder: ["R.M. Arjuna Wiratama"],
+      bank2Name: ["BANK MANDIRI"],
+      bank2Num: ["1370 0219 4810", "137002194810"],
+      bank2Holder: ["Sekar Ayuningtyas"],
+      coverImgs: ["joglo-toile-scene.jpg"],
+      coupleImgs: ["jawa-couple.jpg"],
+      groomImgs: ["groom-portrait.jpg"],
+      brideImgs: ["bride-portrait.jpg"],
+      darkWish: false
+    },
+    "adat-makassar": {
+      coupleDisplay: ["Karaeng Reza & Daeng Nadia", "Reza & Nadia"],
+      groomShort: ["Karaeng Reza", "Reza"],
+      brideShort: ["Daeng Nadia", "Nadia"],
+      groomFull: ["dr. Andi Reza Pahlevi Karaeng Tinggi, Sp.PD", "dr. Andi Reza Pahlevi Karaeng Tinggi"],
+      brideFull: ["Andi Nadia Kusuma Daeng Bau, S.Ars.", "Andi Nadia Kusuma"],
+      groomParents: ["Putra Pertama dari Bapak H. Andi Mallombassang Karaeng Tinggi & Ibu Hj. Siti Aminah Daeng Ngugi"],
+      groomIg: ["@karaeng.reza"],
+      brideIg: ["@daeng.nadia"],
+      dates: ["Minggu, 20 Desember 2026", "Minggu · 20 Desember 2026 · Makassar", "20 Desember 2026"],
+      bank1Name: ["BANK MANDIRI · PASSOLO'"],
+      bank1Num: ["1520 0988 7721 4", "1520098877214"],
+      bank1Holder: ["dr. Andi Reza Pahlevi Karaeng Tinggi"],
+      bank2Name: ["BANK SULSELBAR · MAKASSAR"],
+      bank2Num: ["0130 2026 8891 0", "0130202688910"],
+      giftAddr: ["Jl. Sultan Alauddin No. 88, Kec. Tamalate, Kota Makassar, Sulawesi Selatan 90221"],
+      coverImgs: ["makassar-cover-bg.jpg"],
+      coupleImgs: ["makassar-couple.jpg"],
+      groomImgs: ["groom-portrait.jpg"],
+      brideImgs: ["bride-portrait.jpg"],
+      darkWish: false
+    },
+    "enchanted-garden": {
+      coupleDisplay: ["Keenan & Clarissa"],
+      groomShort: ["Keenan"],
+      brideShort: ["Clarissa"],
+      groomFull: ["dr. Keenan Alvaro Wijaya, Sp.JP", "Keenan Alvaro Wijaya", "Keenan Alvaro"],
+      brideFull: ["Clarissa Maharani Putri, S.Ars.", "Clarissa Maharani Putri"],
+      dates: ["Minggu, 14 Desember 2026", "14 Desember 2026", "14 . 12 . 2026"],
+      bank1Name: ["Bank Central Asia (BCA)"],
+      bank1Num: ["7710 8824 9901", "771088249901"],
+      bank1Holder: ["Keenan Alvaro Wijaya"],
+      bank2Name: ["Bank Mandiri"],
+      bank2Num: ["1520 0988 1234", "152009881234"],
+      bank2Holder: ["Clarissa Maharani Putri"],
+      coverImgs: ["glasshouse-bg.jpg"],
+      coupleImgs: ["garden-couple.jpg"],
+      groomImgs: ["groom-portrait.jpg"],
+      brideImgs: ["bride-portrait.jpg"],
+      darkWish: false
+    },
+    "phinisi-pink": {
+      coupleDisplay: ["Ardi & Sitti"],
+      groomShort: ["Ardi"],
+      brideShort: ["Sitti"],
+      groomFull: ["Andi Ardiansyah, S.T.", "Andi Ardiansyah"],
+      brideFull: ["Sitti Aulia Rahma, S.E.", "Sitti Aulia Rahma"],
+      groomParents: ["Putra pertama dari Bapak H. Andi Mappatoba & Ibu Hj. St. Nurhayati"],
+      groomIg: ["@ardi.mappatoba"],
+      brideIg: ["@sittiaulia"],
+      dates: ["24 JANUARI 2027", "Minggu, 24 Januari 2027", "24 Januari 2027"],
+      bank1Name: ["BANK SYARIAH INDONESIA"],
+      bank1Num: ["7190 4428 15", "7190442815"],
+      bank1Holder: ["Andi Ardiansyah"],
+      bank2Name: ["BANK CENTRAL ASIA"],
+      bank2Num: ["8824 1903 77", "8824190377"],
+      bank2Holder: ["Sitti Aulia Rahma"],
+      coverImgs: ["phinisi-sunset-bg.jpg"],
+      coupleImgs: ["phinisi-couple.jpg"],
+      groomImgs: ["groom-portrait.jpg"],
+      brideImgs: ["bride-portrait.jpg"],
+      darkWish: false
+    },
+    "royal-andalusia": {
+      coupleDisplay: ["Zayd & Nabila"],
+      groomShort: ["Zayd"],
+      brideShort: ["Nabila"],
+      groomFull: ["dr. Zayd Al-Mansur, M.Kes.", "Zayd Al-Mansur"],
+      brideFull: ["Nabila Zahra, S.Ars.", "Nabila Zahra"],
+      groomParents: ["Putra pertama dari Bapak H. Irfan Al-Mansur & Ibu Hj. Salma Rahayu"],
+      groomIg: ["@zaydalmansur"],
+      brideIg: ["@nabilazahra"],
+      dates: ["16 JANUARI 2027", "Sabtu, 16 Januari 2027", "16 Januari 2027"],
+      bank1Name: ["BANK SYARIAH INDONESIA"],
+      bank1Num: ["7204 8819 52", "7204881952"],
+      bank1Holder: ["Zayd Al-Mansur"],
+      bank2Name: ["BANK MANDIRI"],
+      bank2Num: ["1520 0194 7812", "152001947812"],
+      bank2Holder: ["Nabila Zahra"],
+      coverImgs: ["andalusia-courtyard.jpg"],
+      coupleImgs: ["andalusia-couple.jpg"],
+      groomImgs: ["groom-portrait.jpg"],
+      brideImgs: ["bride-portrait.jpg"],
+      darkWish: false
+    }
+  };
+
+  function detectTemplateKey() {
+    const m = window.location.pathname.match(/\/templates\/([^/]+)\//i);
+    return m ? m[1].toLowerCase() : "";
+  }
+
+  function resolveUrl(u) {
+    if (!u) return "";
+    const s = String(u).trim();
+    if (/^(https?:|data:|blob:)/i.test(s)) return s;
+    if (s.startsWith("/")) return `${window.location.origin}${s}`;
+    const appRoot = window.location.pathname.replace(/\/templates\/[^/]+\/.*$/i, "/");
+    return `${window.location.origin}${appRoot}${s.replace(/^(\.\.\/|\.\/)+/, "")}`;
+  }
+
+  function escapeHtml(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function replaceTextNodes(root, replacements) {
+    if (!root || !replacements.length) return;
+    const valid = replacements
+      .filter((r) => r.from && r.to && r.from !== r.to)
+      .sort((a, b) => b.from.length - a.from.length);
+    if (!valid.length) return;
+
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+      acceptNode(node) {
+        const p = node.parentElement;
+        if (!p) return NodeFilter.FILTER_REJECT;
+        const tag = p.tagName;
+        if (tag === "SCRIPT" || tag === "STYLE" || tag === "NOSCRIPT") return NodeFilter.FILTER_REJECT;
+        if (!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+
+    const nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+
+    nodes.forEach((node) => {
+      let text = node.nodeValue;
+      let changed = false;
+      for (const { from, to, exact } of valid) {
+        if (exact) {
+          if (text.trim() === from) {
+            text = text.replace(from, to);
+            changed = true;
+          }
+        } else if (text.includes(from)) {
+          text = text.split(from).join(to);
+          changed = true;
+        }
+      }
+      if (changed) node.nodeValue = text;
+    });
+  }
+
+  function parseClientNames(client) {
+    const c = (client && client.content) || {};
+    const coupleName = String(client.coupleName || "").trim();
+    const parts = coupleName.split(/\s*(?:&|dan|&amp;)\s*/i).filter(Boolean);
+    const groomShort = String(c.groomShort || parts[0] || "").trim();
+    const brideShort = String(c.brideShort || parts[1] || "").trim();
+    const displayCouple =
+      coupleName || (groomShort && brideShort ? `${groomShort} & ${brideShort}` : "");
+    return { groomShort, brideShort, displayCouple };
+  }
+
+  function hydrateCountdown(isoDateStr) {
+    if (!isoDateStr) return;
+    const targetMs = Date.parse(isoDateStr);
+    if (Number.isNaN(targetMs)) return;
+
+    const dEl = document.getElementById("cdDays");
+    const hEl = document.getElementById("cdHours");
+    const mEl = document.getElementById("cdMins");
+    const sEl = document.getElementById("cdSecs");
+    if (!dEl || !hEl || !mEl || !sEl) return;
+
+    const pad = (n) => String(Math.max(0, Math.floor(n))).padStart(2, "0");
+    function tick() {
+      const diff = Math.max(0, targetMs - Date.now());
+      const days = Math.floor(diff / 86400000);
+      const hours = Math.floor((diff % 86400000) / 3600000);
+      const mins = Math.floor((diff % 3600000) / 60000);
+      const secs = Math.floor((diff % 60000) / 1000);
+      dEl.textContent = pad(days);
+      hEl.textContent = pad(hours);
+      mEl.textContent = pad(mins);
+      sEl.textContent = pad(secs);
+    }
+
+    tick();
+    // Run every 300ms so it overrides any hardcoded template setInterval cleanly
+    if (window.__UNDANGKA_CD_TIMER__) clearInterval(window.__UNDANGKA_CD_TIMER__);
+    window.__UNDANGKA_CD_TIMER__ = setInterval(tick, 300);
+  }
+
+  function hydrateEventSection(client, c) {
+    const acara = document.getElementById("acara");
+    if (!acara) return;
+
+    // Update Google Maps buttons sequentially
+    const mapLinks = [...acara.querySelectorAll('a[href*="maps"], a[href*="goo.gl"]')];
+    if (c.event1Maps && mapLinks[0]) mapLinks[0].setAttribute("href", c.event1Maps);
+    if ((c.event2Maps || c.event1Maps) && mapLinks[1]) {
+      mapLinks[1].setAttribute("href", c.event2Maps || c.event1Maps);
+    }
+    if ((c.event2Maps || c.event1Maps) && mapLinks[2]) {
+      mapLinks[2].setAttribute("href", c.event2Maps || c.event1Maps);
+    }
+
+    // Update event cards generically when custom event fields are filled
+    const cards = [
+      ...acara.querySelectorAll(
+        ".quarter-ticket-card, .event-card, .acara-card, .session-card, .schedule-card, .tl-card, article"
+      )
+    ];
+    const events = [
+      {
+        title: c.event1Title,
+        date: c.event1Date || client.eventDate,
+        time: c.event1Time,
+        venue: c.event1Venue || client.venue,
+        addr: c.event1Address
+      },
+      {
+        title: c.event2Title,
+        date: c.event2Date || client.eventDate,
+        time: c.event2Time,
+        venue: c.event2Venue || client.venue,
+        addr: c.event2Address
+      }
+    ];
+
+    // If only 2 events filled on a 2-or-3 card layout, update matching cards
+    const startIdx = cards.length === 3 ? 1 : 0;
+    events.forEach((ev, i) => {
+      const card = cards[startIdx + i] || cards[i];
+      if (!card) return;
+      if (ev.title) {
+        const h = card.querySelector("h3, h4, .event-title, .ticket-title, .session-title");
+        if (h) h.textContent = ev.title;
+      }
+      if (ev.venue) {
+        const vEl = card.querySelector(".event-venue, .ticket-venue, .acara-venue, .venue-name, strong.venue");
+        if (vEl) vEl.textContent = ev.venue;
+      }
+      if (ev.addr) {
+        const aEl = card.querySelector(".event-address, .ticket-addr, .acara-addr, .venue-addr");
+        if (aEl) aEl.textContent = ev.addr;
+      }
+      if (ev.time) {
+        const tEl = card.querySelector(".event-time, .ticket-time, .acara-time, .session-time");
+        if (tEl) tEl.textContent = ev.time;
+      }
+    });
+  }
+
+  function hydratePhotos(profile, c) {
+    const coverUrl = resolveUrl(c.coverPhoto);
+    const coupleUrl = resolveUrl(c.couplePhoto);
+    const groomUrl = resolveUrl(c.groomPhoto);
+    const brideUrl = resolveUrl(c.bridePhoto);
+
+    document.querySelectorAll("img").forEach((img) => {
+      const src = (img.getAttribute("src") || "").toLowerCase();
+      if (groomUrl && profile.groomImgs?.some((k) => src.includes(k))) {
+        img.src = groomUrl;
+      } else if (brideUrl && profile.brideImgs?.some((k) => src.includes(k))) {
+        img.src = brideUrl;
+      } else if (coupleUrl && profile.coupleImgs?.some((k) => src.includes(k))) {
+        img.src = coupleUrl;
+      } else if (coverUrl && profile.coverImgs?.some((k) => src.includes(k))) {
+        img.src = coverUrl;
+      }
+    });
+
+    if (coverUrl) {
+      const bgTargets = [
+        document.getElementById("coverOverlay"),
+        document.getElementById("desktopParallaxBg")
+      ].filter(Boolean);
+      bgTargets.forEach((el) => {
+        if (getComputedStyle(el).backgroundImage !== "none") {
+          el.style.backgroundImage = `linear-gradient(rgba(10,10,14,0.45), rgba(10,10,14,0.6)), url("${coverUrl}")`;
+        }
+      });
+    }
+
+    // Gallery photos array (optional)
+    const galList = Array.isArray(c.galleryPhotos)
+      ? c.galleryPhotos.map(resolveUrl).filter(Boolean)
+      : [];
+    if (galList.length) {
+      const galSec = document.getElementById("galeri");
+      if (galSec) {
+        const galImgs = [...galSec.querySelectorAll(".ph-slide img, .ph-thumb img, .gal-item img, .gallery-card img, .mosaic-card img")];
+        galImgs.forEach((img, i) => {
+          const nextSrc = galList[i % galList.length];
+          img.src = nextSrc;
+          if (img.dataset && img.dataset.full) img.dataset.full = nextSrc;
+        });
+      }
+    }
+  }
+
+  function hydrateClientContent(client) {
+    if (!client) return;
+    const tplKey = detectTemplateKey();
+    const profile = PROFILES[tplKey] || {};
+    const c = client.content || {};
+    const { groomShort, brideShort, displayCouple } = parseClientNames(client);
+
+    if (client.ogTitle || displayCouple) {
+      document.title = client.ogTitle || `The Wedding of ${displayCouple}`;
+    }
+
+    const reps = [];
+    if (displayCouple && profile.coupleDisplay) {
+      profile.coupleDisplay.forEach((from) => reps.push({ from, to: displayCouple }));
+    }
+    if (c.groomFull && profile.groomFull) {
+      profile.groomFull.forEach((from) => reps.push({ from, to: c.groomFull }));
+    } else if (groomShort && profile.groomFull) {
+      profile.groomFull.forEach((from) => reps.push({ from, to: groomShort }));
+    }
+    if (c.brideFull && profile.brideFull) {
+      profile.brideFull.forEach((from) => reps.push({ from, to: c.brideFull }));
+    } else if (brideShort && profile.brideFull) {
+      profile.brideFull.forEach((from) => reps.push({ from, to: brideShort }));
+    }
+    if (groomShort && profile.groomShort) {
+      profile.groomShort.forEach((from) => reps.push({ from, to: groomShort, exact: true }));
+    }
+    if (brideShort && profile.brideShort) {
+      profile.brideShort.forEach((from) => reps.push({ from, to: brideShort, exact: true }));
+    }
+    if (c.groomParents && profile.groomParents) {
+      profile.groomParents.forEach((from) => reps.push({ from, to: c.groomParents }));
+    }
+    if (c.brideParents && profile.brideParents) {
+      profile.brideParents.forEach((from) => reps.push({ from, to: c.brideParents }));
+    }
+    if (c.groomIg && profile.groomIg) {
+      profile.groomIg.forEach((from) => reps.push({ from, to: c.groomIg }));
+    }
+    if (c.brideIg && profile.brideIg) {
+      profile.brideIg.forEach((from) => reps.push({ from, to: c.brideIg }));
+    }
+    if (client.eventDate && profile.dates) {
+      profile.dates.forEach((from) => reps.push({ from, to: client.eventDate }));
+    }
+
+    // Bank 1 & Bank 2 + Gift Address
+    if (c.bank1Name && profile.bank1Name) {
+      profile.bank1Name.forEach((from) => reps.push({ from, to: c.bank1Name }));
+    }
+    if (c.bank1Number && profile.bank1Num) {
+      profile.bank1Num.forEach((from) => reps.push({ from, to: c.bank1Number }));
+    }
+    if (c.bank1Holder && profile.bank1Holder) {
+      profile.bank1Holder.forEach((from) => reps.push({ from, to: c.bank1Holder }));
+    }
+    if (c.bank2Name && profile.bank2Name) {
+      profile.bank2Name.forEach((from) => reps.push({ from, to: c.bank2Name }));
+    }
+    if (c.bank2Number && profile.bank2Num) {
+      profile.bank2Num.forEach((from) => reps.push({ from, to: c.bank2Number }));
+    }
+    if (c.bank2Holder && profile.bank2Holder) {
+      profile.bank2Holder.forEach((from) => reps.push({ from, to: c.bank2Holder }));
+    }
+    if (c.giftAddress && profile.giftAddr) {
+      profile.giftAddr.forEach((from) => reps.push({ from, to: c.giftAddress }));
+    }
+
+    replaceTextNodes(document.body, reps);
+
+    // Update parent bio paragraphs inside #mempelai even if template parent text differed
+    const mempelai = document.getElementById("mempelai");
+    if (mempelai) {
+      const parentNodes = [...mempelai.querySelectorAll("p")].filter((p) =>
+        /putra|putri/i.test(p.textContent || "")
+      );
+      if (c.groomParents && parentNodes[0]) parentNodes[0].textContent = c.groomParents;
+      if (c.brideParents && parentNodes[1]) parentNodes[1].textContent = c.brideParents;
+    }
+
+    // Update data-copy attributes for bank accounts & gift address
+    const copyBtns = [...document.querySelectorAll("[data-copy]")];
+    const cleanNum = (v) => String(v || "").replace(/\s+/g, "");
+    if (c.bank1Number && copyBtns[0]) copyBtns[0].setAttribute("data-copy", cleanNum(c.bank1Number));
+    if (c.bank2Number && copyBtns[1]) copyBtns[1].setAttribute("data-copy", cleanNum(c.bank2Number));
+    if (c.giftAddress && copyBtns[2]) copyBtns[2].setAttribute("data-copy", c.giftAddress);
+
+    // Update Google Calendar link if present
+    document.querySelectorAll('a[href*="calendar.google.com"]').forEach((a) => {
+      if (displayCouple) {
+        const href = a.getAttribute("href") || "";
+        a.setAttribute(
+          "href",
+          href.replace(/text=[^&]+/, `text=${encodeURIComponent(`The Wedding of ${displayCouple}`)}`)
+        );
+      }
+    });
+
+    // Update Quote if custom quote provided
+    if (c.quote) {
+      const qEl = document.querySelector(".desk-quote, .quote-text, blockquote");
+      if (qEl) qEl.textContent = c.quote;
+    }
+
+    hydrateEventSection(client, c);
+    hydrateCountdown(c.eventDateIso);
+    hydratePhotos(profile, c);
+  }
+
+  // =========================================================================
+  // LIVE SHARED WISHES & RSVP (/api/wishes?slug=<slug>)
+  // =========================================================================
+  function formatRelativeTime(iso) {
+    if (!iso) return "";
+    const diffSec = Math.floor((Date.now() - Date.parse(iso)) / 1000);
+    if (Number.isNaN(diffSec) || diffSec < 0) return "Baru saja";
+    if (diffSec < 60) return "Baru saja";
+    if (diffSec < 3600) return `${Math.floor(diffSec / 60)} menit lalu`;
+    if (diffSec < 86400) return `${Math.floor(diffSec / 3600)} jam lalu`;
+    const d = new Date(iso);
+    return d.toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric" });
+  }
+
+  function showInlineToast(msg) {
+    const existing =
+      document.getElementById("toast") ||
+      document.getElementById("toastMsg") ||
+      document.getElementById("toastPill") ||
+      document.getElementById("toastBar");
+    if (existing) {
+      existing.textContent = msg;
+      existing.classList.add("show");
+      setTimeout(() => existing.classList.remove("show"), 3200);
+      return;
+    }
+    let t = document.getElementById("undangkaLiveToast");
+    if (!t) {
+      t = document.createElement("div");
+      t.id = "undangkaLiveToast";
+      t.style.cssText =
+        "position:fixed;bottom:84px;left:50%;transform:translateX(-50%);z-index:9999;padding:10px 18px;border-radius:999px;background:#111114;color:#fafafa;border:1px solid rgba(255,255,255,0.2);font-family:Inter,sans-serif;font-size:13px;font-weight:600;box-shadow:0 10px 26px rgba(0,0,0,0.4);";
+      document.body.appendChild(t);
+    }
+    t.textContent = msg;
+    t.style.display = "block";
+    clearTimeout(t._timer);
+    t._timer = setTimeout(() => (t.style.display = "none"), 3400);
+  }
+
+  function initLiveWishes() {
+    const origForm = document.getElementById("rsvpForm") || document.getElementById("wishForm");
+    const listEl = document.getElementById("wishesList") || document.getElementById("wishList");
+    if (!origForm || !listEl) return;
+
+    const tplKey = detectTemplateKey();
+    const isDark = Boolean(PROFILES[tplKey] && PROFILES[tplKey].darkWish);
+
+    // Clone form to remove template's localStorage-only submit handler cleanly
+    const form = origForm.cloneNode(true);
+    origForm.parentNode.replaceChild(form, origForm);
+
+    const nameInput = form.querySelector("#rsvpName, #wishName, input[type='text']");
+    const msgInput = form.querySelector("#rsvpMsg, #wishMessage, #wishText, #wishMsg, textarea");
+    const attendSelect = form.querySelector("#wishAttend, select");
+    const pillsWrap = form.querySelector("#statusPills, #attPills");
+    const submitBtn = form.querySelector("button[type='submit']");
+
+    let selectedStatus = "Hadir";
+    if (pillsWrap) {
+      const pills = [...pillsWrap.querySelectorAll("button")];
+      const activeInit = pills.find((p) => p.classList.contains("active"));
+      if (activeInit) {
+        selectedStatus = activeInit.getAttribute("data-status") || activeInit.getAttribute("data-att") || activeInit.textContent.trim();
+      }
+      pills.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          pills.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          selectedStatus =
+            btn.getAttribute("data-status") ||
+            btn.getAttribute("data-att") ||
+            btn.textContent.trim();
+        });
+      });
+    }
+
+    // Pre-fill guest name from ?to=...
+    const guestParam = params.get("to");
+    if (guestParam && nameInput && !nameInput.value) {
+      nameInput.value = guestParam;
+    }
+
+    function renderWishes(wishes) {
+      const countEl = document.getElementById("wishCountPill");
+      if (countEl) countEl.textContent = `${wishes.length} Ucapan`;
+
+      if (!wishes.length) {
+        listEl.innerHTML = `<div style="padding:20px;text-align:center;font-size:13px;opacity:0.75;border-radius:12px;border:1px dashed currentColor;">Belum ada ucapan. Jadilah yang pertama mengirim doa restu.</div>`;
+        return;
+      }
+
+      const bg = isDark ? "rgba(255,255,255,0.06)" : "rgba(255,255,255,0.82)";
+      const border = isDark ? "rgba(255,255,255,0.14)" : "rgba(15,23,42,0.12)";
+      const textCol = isDark ? "#f7f3ed" : "#1e293b";
+      const mutedCol = isDark ? "rgba(247,243,237,0.68)" : "rgba(30,41,59,0.65)";
+
+      listEl.innerHTML = wishes
+        .map((w) => {
+          const badgeBg =
+            w.status === "Tidak Hadir"
+              ? "rgba(239,68,68,0.16)"
+              : w.status === "Masih Ragu"
+                ? "rgba(245,158,11,0.16)"
+                : "rgba(34,197,94,0.16)";
+          const badgeCol =
+            w.status === "Tidak Hadir"
+              ? isDark ? "#fca5a5" : "#991b1b"
+              : w.status === "Masih Ragu"
+                ? isDark ? "#fde68a" : "#92400e"
+                : isDark ? "#86efac" : "#166534";
+          return `
+            <article style="padding:14px 16px;border-radius:14px;background:${bg};border:1px solid ${border};margin-bottom:10px;text-align:left;color:${textCol};">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
+                <strong style="font-size:14px;color:${textCol};">${escapeHtml(w.name)}</strong>
+                <span style="font-size:11px;font-weight:600;padding:3px 9px;border-radius:999px;background:${badgeBg};color:${badgeCol};">${escapeHtml(w.status || "Hadir")}</span>
+              </div>
+              <p style="margin:0;font-size:13px;line-height:1.55;color:${textCol};opacity:0.92;">${escapeHtml(w.msg)}</p>
+              <div style="margin-top:6px;font-size:11px;color:${mutedCol};">${escapeHtml(formatRelativeTime(w.createdAt))}</div>
+            </article>`;
+        })
+        .join("");
+    }
+
+    async function loadWishes() {
+      try {
+        const res = await fetch(`/api/wishes?slug=${encodeURIComponent(clientSlug)}`, { cache: "no-store" });
+        if (!res.ok) return;
+        const json = await res.json();
+        if (json && json.ok && Array.isArray(json.wishes)) {
+          renderWishes(json.wishes);
+        }
+      } catch {}
+    }
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const name = (nameInput?.value || "").trim();
+      const msg = (msgInput?.value || "").trim();
+      const status = attendSelect ? attendSelect.value : selectedStatus;
+
+      if (name.length < 2 || msg.length < 2) {
+        showInlineToast("Isi nama dan ucapan minimal 2 karakter.");
+        return;
+      }
+
+      const origBtnText = submitBtn ? submitBtn.textContent : "";
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Mengirim ucapan...";
+      }
+
+      try {
+        const res = await fetch(`/api/wishes?slug=${encodeURIComponent(clientSlug)}`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ name, status, msg })
+        });
+        const json = await res.json().catch(() => ({}));
+        if (res.ok && json && json.ok && Array.isArray(json.wishes)) {
+          renderWishes(json.wishes);
+          if (msgInput) msgInput.value = "";
+          showInlineToast("Terima kasih! Ucapan Anda berhasil terkirim.");
+        } else {
+          showInlineToast(json.error || "Gagal mengirim ucapan. Coba lagi.");
+        }
+      } catch {
+        showInlineToast("Koneksi gagal. Periksa internet lalu coba lagi.");
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = origBtnText;
+        }
+      }
+    });
+
+    loadWishes();
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible") loadWishes();
+    });
+  }
+
+  async function boot() {
+    // 1. Fast synchronous paint from parent window if available
+    try {
+      const parentClient = window.parent && window.parent.__UNDANGKA_CLIENT__;
+      if (parentClient && String(parentClient.slug || "").toLowerCase() === clientSlug) {
+        hydrateClientContent(parentClient);
+      }
+    } catch {}
+
+    // 2. Always wire live server wishes
+    initLiveWishes();
+
+    // 3. Fetch latest authoritative client data from /api/u?slug=<slug>&format=json
+    try {
+      const res = await fetch(`/api/u?slug=${encodeURIComponent(clientSlug)}&format=json`, { cache: "no-store" });
+      if (res.ok) {
+        const json = await res.json();
+        if (json && json.ok && json.client) {
+          hydrateClientContent(json.client);
+        }
+      }
+    } catch {}
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", boot);
+  } else {
+    boot();
+  }
+})();
