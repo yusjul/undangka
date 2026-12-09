@@ -659,7 +659,7 @@ import UndangkaLogo from '../components/UndangkaLogo.astro';
         const ogDescription =
           document.getElementById("clOgDesc").value.trim() ||
           `Tanpa mengurangi rasa hormat, kami mengundang Bapak/Ibu/Saudara/i untuk hadir di acara pernikahan kami (${coupleName}).`;
-        const ogImage = document.getElementById("clOgImage").value.trim() || "/og-default.svg";
+        const ogImage = document.getElementById("clOgImage").value.trim() || "/og-default.jpg";
 
         const existingIdx = state.clients.findIndex((c) => c.slug === slug);
         const item = { slug, coupleName, eventDate, venue, templateUrl, ogTitle, ogDescription, ogImage };
@@ -667,7 +667,7 @@ import UndangkaLogo from '../components/UndangkaLogo.astro';
         else state.clients.push(item);
 
         document.getElementById("clientForm").reset();
-        document.getElementById("clOgImage").value = "/og-default.svg";
+        document.getElementById("clOgImage").value = "/og-default.jpg";
         renderCmsClients();
         await persistState();
       });

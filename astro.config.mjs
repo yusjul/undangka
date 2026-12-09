@@ -119,8 +119,61 @@ function undangantaCmsDevPlugin() {
   };
 }
 
+const rawSiteUrl =
+  process.env.SITE_URL ||
+  process.env.VERCEL_PROJECT_PRODUCTION_URL ||
+  process.env.VERCEL_URL ||
+  'undangka.vercel.app';
+
+const siteOrigin = rawSiteUrl.startsWith('http')
+  ? rawSiteUrl.replace(/\/+$/, '')
+  : `https://${rawSiteUrl.replace(/\/+$/, '')}`;
+
+function whatsappOgTemplatesIntegration() {
+  return {
+    name: 'whatsapp-og-templates',
+    hooks: {
+      'astro:build:done': ({ dir }) => {
+        const distDir = dir instanceof URL ? decodeURIComponent(dir.pathname).replace(/^\/([A-Za-z]:)/, '$1') : String(dir);
+        const tplRoot = path.join(distDir, 'templates');
+        if (!fs.existsSync(tplRoot)) return;
+        for (const entry of fs.readdirSync(tplRoot, { withFileTypes: true })) {
+          if (!entry.isDirectory()) continue;
+          const slug = entry.name;
+          const htmlPath = path.join(tplRoot, slug, 'index.html');
+          const ogFile = path.join(tplRoot, slug, 'assets', 'og-share.jpg');
+          if (!fs.existsSync(htmlPath) || !fs.existsSync(ogFile)) continue;
+
+          const absUrl = `${siteOrigin}/templates/${slug}/index.html`;
+          const absOgImg = `${siteOrigin}/templates/${slug}/assets/og-share.jpg`;
+          const ogBlock = [
+            `  <meta property="og:type" content="website" />`,
+            `  <meta property="og:url" content="${absUrl}" />`,
+            `  <meta property="og:image" content="${absOgImg}" />`,
+            `  <meta property="og:image:secure_url" content="${absOgImg}" />`,
+            `  <meta property="og:image:type" content="image/jpeg" />`,
+            `  <meta property="og:image:width" content="1200" />`,
+            `  <meta property="og:image:height" content="630" />`,
+            `  <meta name="twitter:card" content="summary_large_image" />`,
+            `  <meta name="twitter:image" content="${absOgImg}" />`
+          ].join('\n');
+
+          let html = fs.readFileSync(htmlPath, 'utf-8');
+          // Strip old relative og:image / duplicate twitter/og tags before injecting crisp absolute WhatsApp tags
+          html = html
+            .replace(/^\s*<meta\s+(?:property|name)="(?:og:image(?::secure_url|:type|:width|:height)?|og:url|og:type|twitter:card|twitter:image)"[^>]*>\r?\n?/gim, '');
+          html = html.replace(/<\/head>/i, `${ogBlock}\n</head>`);
+          fs.writeFileSync(htmlPath, html, 'utf-8');
+        }
+      }
+    }
+  };
+}
+
 export default defineConfig({
+  site: siteOrigin,
   output: 'static',
+  integrations: [whatsappOgTemplatesIntegration()],
   vite: {
     plugins: [tailwindcss(), undangantaCmsDevPlugin()]
   }

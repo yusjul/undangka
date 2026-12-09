@@ -9,15 +9,21 @@ interface Props {
 const {
   title = "Undangka — Jasa Undangan Digital Terima Beres | Y2K Chrome Studio",
   description = "Jasa pembuatan undangan pernikahan & acara digital terima beres. Pilih tema di katalog, lihat live preview, dan pesan via WhatsApp.",
-  ogImage = "og-default.svg",
+  ogImage = "og-default.jpg",
   ogType = "website"
 } = Astro.props;
 
 const pathSegments = Astro.url.pathname.replace(/^\/+|\/+$/g, "").split("/").filter(Boolean);
 const rootPrefix = pathSegments.length === 0 ? "" : "../".repeat(pathSegments.length);
-const resolvedOgImage = /^(https?:|data:)/i.test(ogImage)
+const siteOrigin = (Astro.site ? Astro.site.toString() : "https://undangka.vercel.app").replace(/\/+$/, "");
+const cleanOgPath = String(ogImage || "og-default.jpg")
+  .replace(/\.svg$/i, ".jpg")
+  .replace(/^(\.\.\/|\.\/|\/)+/, "");
+const resolvedOgImage = /^(https?:)/i.test(ogImage)
   ? ogImage
-  : `${rootPrefix}${ogImage.replace(/^\/+/, "")}`;
+  : `${siteOrigin}/${cleanOgPath}`;
+const canonicalUrl = `${siteOrigin}${Astro.url.pathname}`;
+const ogImageMime = /\.png(\?|$)/i.test(resolvedOgImage) ? "image/png" : "image/jpeg";
 ---
 <!DOCTYPE html>
 <html lang="id" class="scroll-smooth">
@@ -28,11 +34,18 @@ const resolvedOgImage = /^(https?:|data:)/i.test(ogImage)
   <meta name="description" content={description} />
   <link rel="icon" type="image/svg+xml" href={`${rootPrefix}favicon.svg`} />
 
-  <!-- OpenGraph Meta Tags Otomatis untuk Preview Link WhatsApp -->
+  <!-- OpenGraph Meta Tags Absolut (HTTPS + JPEG 1200x630) untuk Preview Link WhatsApp -->
+  <meta property="og:site_name" content="Undangka Studio" />
   <meta property="og:type" content={ogType} />
+  <meta property="og:url" content={canonicalUrl} />
   <meta property="og:title" content={title} />
   <meta property="og:description" content={description} />
   <meta property="og:image" content={resolvedOgImage} />
+  <meta property="og:image:secure_url" content={resolvedOgImage} />
+  <meta property="og:image:type" content={ogImageMime} />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content={title} />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content={title} />
   <meta name="twitter:description" content={description} />

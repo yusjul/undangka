@@ -27,7 +27,7 @@ const pageTitle = client.ogTitle || `The Wedding of ${client.coupleName}`;
 const pageDesc =
   client.ogDescription ||
   `Tanpa mengurangi rasa hormat, kami mengundang Bapak/Ibu/Saudara/i untuk hadir di acara pernikahan ${client.coupleName} (${client.eventDate}).`;
-const pageImage = client.ogImage || '/og-default.svg';
+const pageImage = client.ogImage || '/og-default.jpg';
 ---
 <BaseLayout title={pageTitle} description={pageDesc} ogImage={pageImage} ogType="article">
   {client.templateUrl ? (
