@@ -455,16 +455,12 @@ import UndangkaLogo from '../components/UndangkaLogo.astro';
         <!-- 1. BERANDA & HERO -->
         <section class="adm-panel" id="tab-hero">
           <div class="adm-page-head">
-            <h1>Beranda &amp; Hero Utama</h1>
-            <p>Atur nama brand, warna tampilan default pengunjung, dan judul besar di bagian atas website.</p>
+            <h1>Beranda &amp; Hero</h1>
           </div>
 
           <div class="adm-card">
             <div class="adm-card-head">
-              <div>
-                <h2>Identitas Brand &amp; Mode Default</h2>
-                <p>Tampil di navbar, footer, dan menentukan mode warna awal bagi pengunjung baru.</p>
-              </div>
+              <h2>Brand &amp; Mode Default</h2>
             </div>
             <div class="adm-grid-3">
               <div class="adm-field">
@@ -472,14 +468,14 @@ import UndangkaLogo from '../components/UndangkaLogo.astro';
                 <input type="text" id="appBrandName" class="adm-input" placeholder="UNDANGKA" />
               </div>
               <div class="adm-field">
-                <label class="adm-label" for="appBrandBadge">Label Samping Brand</label>
+                <label class="adm-label" for="appBrandBadge">Badge</label>
                 <input type="text" id="appBrandBadge" class="adm-input" placeholder="STUDIO" />
               </div>
               <div class="adm-field">
-                <label class="adm-label" for="appDefaultThemeMode">Mode Warna Awal Website</label>
+                <label class="adm-label" for="appDefaultThemeMode">Mode Awal</label>
                 <select id="appDefaultThemeMode" class="adm-select">
-                  <option value="dark">Gelap (Dark Mode)</option>
-                  <option value="light">Terang (Light Mode)</option>
+                  <option value="dark">Gelap</option>
+                  <option value="light">Terang</option>
                 </select>
               </div>
             </div>
@@ -487,37 +483,33 @@ import UndangkaLogo from '../components/UndangkaLogo.astro';
 
           <div class="adm-card">
             <div class="adm-card-head">
-              <div>
-                <h2>Judul Besar &amp; Deskripsi Utama</h2>
-                <p>Teks utama yang pertama kali dibaca pengunjung di bagian atas beranda.</p>
-              </div>
+              <h2>Hero Utama</h2>
             </div>
             <div class="adm-grid-3">
               <div class="adm-field">
-                <label class="adm-label" for="appHeroLine1">Judul Baris 1</label>
+                <label class="adm-label" for="appHeroLine1">Baris 1</label>
                 <input type="text" id="appHeroLine1" class="adm-input" placeholder="UNDANGAN" />
               </div>
               <div class="adm-field">
-                <label class="adm-label" for="appHeroLine2">Judul Baris 2</label>
+                <label class="adm-label" for="appHeroLine2">Baris 2</label>
                 <input type="text" id="appHeroLine2" class="adm-input" placeholder="DIGITAL" />
               </div>
               <div class="adm-field">
-                <label class="adm-label" for="appHeroLine3">Judul Baris 3 (Aksen)</label>
+                <label class="adm-label" for="appHeroLine3">Baris 3</label>
                 <input type="text" id="appHeroLine3" class="adm-input" placeholder="TERIMA BERES." />
               </div>
             </div>
             <div class="adm-field">
-              <label class="adm-label" for="appHeroSubtitle">Deskripsi Singkat di Bawah Judul</label>
+              <label class="adm-label" for="appHeroSubtitle">Subjudul</label>
               <textarea id="appHeroSubtitle" class="adm-textarea"></textarea>
             </div>
             <div class="adm-field">
-              <label class="adm-label" for="appHeroCtaText">Teks Tombol Utama</label>
-              <input type="text" id="appHeroCtaText" class="adm-input" placeholder="Lihat Katalog Tema" />
+              <label class="adm-label" for="appHeroCtaText">Teks Tombol</label>
+              <input type="text" id="appHeroCtaText" class="adm-input" placeholder="Lihat Katalog" />
             </div>
           </div>
 
-          <div class="adm-save-row">
-            <p style="font-size:13px;">Simpan perubahan agar langsung tampil di halaman utama.</p>
+          <div style="display:flex;justify-content:flex-end;">
             <button type="button" class="adm-btn adm-btn-primary" data-quick-save>Simpan Perubahan</button>
           </div>
         </section>
@@ -525,34 +517,28 @@ import UndangkaLogo from '../components/UndangkaLogo.astro';
         <!-- 2. KONTAK & SOSMED -->
         <section class="adm-panel" id="tab-kontak" hidden>
           <div class="adm-page-head">
-            <h1>Kontak &amp; Media Sosial</h1>
-            <p>Nomor WhatsApp di sini dipakai oleh seluruh tombol pesan dan ikon WhatsApp mengambang.</p>
+            <h1>Kontak &amp; Sosmed</h1>
           </div>
 
           <div class="adm-card">
             <div class="adm-card-head">
-              <div>
-                <h2>Nomor WhatsApp &amp; Informasi Studio</h2>
-                <p>Gunakan awalan 62 tanpa spasi atau tanda + untuk nomor WhatsApp.</p>
-              </div>
+              <h2>WhatsApp &amp; Studio</h2>
             </div>
             <div class="adm-grid-2">
               <div class="adm-field">
-                <label class="adm-label" for="cfgWaNumber">Nomor WhatsApp Admin (628...)</label>
+                <label class="adm-label" for="cfgWaNumber">No. WhatsApp (628...)</label>
                 <input type="text" id="cfgWaNumber" class="adm-input" placeholder="6281234567890" />
-                <p class="adm-hint">Contoh: 6285212345678</p>
               </div>
               <div class="adm-field">
-                <label class="adm-label" for="cfgWaDisplay">Tampilan Nomor di Footer</label>
+                <label class="adm-label" for="cfgWaDisplay">Tampilan WA</label>
                 <input type="text" id="cfgWaDisplay" class="adm-input" placeholder="+62 812-3456-7890" />
-                <p class="adm-hint">Format yang terlihat oleh pengunjung di bagian bawah website.</p>
               </div>
               <div class="adm-field">
-                <label class="adm-label" for="cfgEmail">Email Studio</label>
+                <label class="adm-label" for="cfgEmail">Email</label>
                 <input type="text" id="cfgEmail" class="adm-input" placeholder="halo@undangka.id" />
               </div>
               <div class="adm-field">
-                <label class="adm-label" for="cfgLocation">Kota / Lokasi Studio</label>
+                <label class="adm-label" for="cfgLocation">Lokasi</label>
                 <input type="text" id="cfgLocation" class="adm-input" placeholder="Makassar, Indonesia" />
               </div>
             </div>
@@ -560,25 +546,21 @@ import UndangkaLogo from '../components/UndangkaLogo.astro';
 
           <div class="adm-card">
             <div class="adm-card-head">
-              <div>
-                <h2>Tautan Media Sosial</h2>
-                <p>Masukkan URL lengkap profil Instagram dan TikTok (isi <code>#</code> jika belum digunakan).</p>
-              </div>
+              <h2>Media Sosial</h2>
             </div>
             <div class="adm-grid-2">
               <div class="adm-field">
-                <label class="adm-label" for="cfgInstagramUrl">Link Instagram</label>
-                <input type="text" id="cfgInstagramUrl" class="adm-input" placeholder="https://instagram.com/undangka.id" />
+                <label class="adm-label" for="cfgInstagramUrl">Instagram</label>
+                <input type="text" id="cfgInstagramUrl" class="adm-input" placeholder="https://instagram.com/..." />
               </div>
               <div class="adm-field">
-                <label class="adm-label" for="cfgTiktokUrl">Link TikTok</label>
-                <input type="text" id="cfgTiktokUrl" class="adm-input" placeholder="https://tiktok.com/@undangka.id" />
+                <label class="adm-label" for="cfgTiktokUrl">TikTok</label>
+                <input type="text" id="cfgTiktokUrl" class="adm-input" placeholder="https://tiktok.com/@..." />
               </div>
             </div>
           </div>
 
-          <div class="adm-save-row">
-            <p style="font-size:13px;">Simpan perubahan kontak dan media sosial ke website.</p>
+          <div style="display:flex;justify-content:flex-end;">
             <button type="button" class="adm-btn adm-btn-primary" data-quick-save>Simpan Perubahan</button>
           </div>
         </section>
@@ -586,60 +568,53 @@ import UndangkaLogo from '../components/UndangkaLogo.astro';
         <!-- 3. TEKS WEBSITE & STATISTIK -->
         <section class="adm-panel" id="tab-teks" hidden>
           <div class="adm-page-head">
-            <h1>Teks Website &amp; Angka Statistik</h1>
-            <p>Ubah kalimat ajakan katalog, banner bawah, catatan footer, dan 4 kartu angka keunggulan.</p>
+            <h1>Teks &amp; Statistik</h1>
           </div>
 
           <div class="adm-card">
             <div class="adm-card-head">
-              <div>
-                <h2>4 Kartu Statistik Keunggulan</h2>
-                <p>Tampil berjejer di bawah bagian Hero beranda.</p>
-              </div>
+              <h2>Statistik</h2>
             </div>
             <div class="adm-grid-2" id="cmsMetricsEditor"></div>
           </div>
 
           <div class="adm-card">
             <div class="adm-card-head">
-              <div>
-                <h2>Teks Katalog, Banner Bawah &amp; Footer</h2>
-              </div>
+              <h2>Katalog, CTA &amp; Footer</h2>
             </div>
             <div class="adm-field">
-              <label class="adm-label" for="appCatalogTitle">Judul Bagian Katalog</label>
+              <label class="adm-label" for="appCatalogTitle">Judul Katalog</label>
               <input type="text" id="appCatalogTitle" class="adm-input" />
             </div>
             <div class="adm-field">
-              <label class="adm-label" for="appCatalogSubtitle">Deskripsi Bagian Katalog</label>
+              <label class="adm-label" for="appCatalogSubtitle">Subjudul Katalog</label>
               <textarea id="appCatalogSubtitle" class="adm-textarea"></textarea>
             </div>
             <div class="adm-field">
-              <label class="adm-label" for="appCustomCalloutText">Kalimat Ajakan Request Desain Custom</label>
+              <label class="adm-label" for="appCustomCalloutText">Banner Custom</label>
               <textarea id="appCustomCalloutText" class="adm-textarea"></textarea>
             </div>
             <div class="adm-grid-2">
               <div class="adm-field">
-                <label class="adm-label" for="appCtaTitle">Judul Banner Ajakan WA (Bawah)</label>
+                <label class="adm-label" for="appCtaTitle">Judul CTA Bawah</label>
                 <input type="text" id="appCtaTitle" class="adm-input" />
               </div>
               <div class="adm-field">
-                <label class="adm-label" for="appFooterCopyright">Teks Copyright Footer</label>
+                <label class="adm-label" for="appFooterCopyright">Copyright</label>
                 <input type="text" id="appFooterCopyright" class="adm-input" />
               </div>
             </div>
             <div class="adm-field">
-              <label class="adm-label" for="appCtaDesc">Deskripsi Banner Ajakan WA (Bawah)</label>
+              <label class="adm-label" for="appCtaDesc">Deskripsi CTA Bawah</label>
               <textarea id="appCtaDesc" class="adm-textarea"></textarea>
             </div>
             <div class="adm-field">
-              <label class="adm-label" for="appFooterTagline">Deskripsi Singkat Studio di Footer</label>
+              <label class="adm-label" for="appFooterTagline">Tagline Footer</label>
               <textarea id="appFooterTagline" class="adm-textarea"></textarea>
             </div>
           </div>
 
-          <div class="adm-save-row">
-            <p style="font-size:13px;">Simpan perubahan teks dan statistik ke website.</p>
+          <div style="display:flex;justify-content:flex-end;">
             <button type="button" class="adm-btn adm-btn-primary" data-quick-save>Simpan Perubahan</button>
           </div>
         </section>
@@ -647,24 +622,20 @@ import UndangkaLogo from '../components/UndangkaLogo.astro';
         <!-- 4. KATALOG TEMA -->
         <section class="adm-panel" id="tab-katalog" hidden>
           <div class="adm-page-head">
-            <h1>Katalog Tema Undangan</h1>
-            <p>Kelola daftar tema yang tampil di beranda. Pilih Edit pada kartu tema untuk memperbarui detailnya.</p>
+            <h1>Katalog Tema</h1>
           </div>
 
           <div class="adm-split">
             <div class="adm-card">
               <div class="adm-card-head">
-                <div>
-                  <h2 id="formTitleHeading">Tambah Tema Baru</h2>
-                  <p id="formModeLabel">Lengkapi data tema lalu simpan</p>
-                </div>
+                <h2 id="formTitleHeading">Tambah Tema</h2>
               </div>
 
               <form id="themeForm">
                 <input type="hidden" id="editThemeIndex" value="-1" />
                 <div class="adm-grid-2">
                   <div class="adm-field">
-                    <label class="adm-label" for="themeId">Kode Tema</label>
+                    <label class="adm-label" for="themeId">Kode</label>
                     <input type="text" id="themeId" class="adm-input" placeholder="TM-08" required />
                   </div>
                   <div class="adm-field">
@@ -680,7 +651,7 @@ import UndangkaLogo from '../components/UndangkaLogo.astro';
 
                 <div class="adm-grid-2">
                   <div class="adm-field">
-                    <label class="adm-label" for="themeBadge">Label Badge</label>
+                    <label class="adm-label" for="themeBadge">Badge</label>
                     <input type="text" id="themeBadge" class="adm-input" placeholder="TERBARU" />
                   </div>
                   <div class="adm-field">
@@ -690,20 +661,20 @@ import UndangkaLogo from '../components/UndangkaLogo.astro';
                 </div>
 
                 <div class="adm-field">
-                  <label class="adm-label" for="themeThumbnail">Gambar Cover / Thumbnail</label>
+                  <label class="adm-label" for="themeThumbnail">Thumbnail</label>
                   <input type="file" id="themeThumbFile" accept="image/*" class="adm-input" style="margin-bottom:6px;padding:6px;" />
-                  <input type="text" id="themeThumbnail" class="adm-input" placeholder="templates/nama-tema/assets/thumb-showcase.png" />
+                  <input type="text" id="themeThumbnail" class="adm-input" placeholder="templates/.../thumb-showcase.png" />
                 </div>
 
                 <div class="adm-field">
-                  <label class="adm-label" for="themePreviewUrl">File HTML Template</label>
+                  <label class="adm-label" for="themePreviewUrl">File Template</label>
                   <input type="file" id="themeHtmlFile" accept=".html,.htm" class="adm-input" style="margin-bottom:6px;padding:6px;" />
-                  <input type="text" id="themePreviewUrl" class="adm-input" placeholder="templates/nama-tema/index.html" />
+                  <input type="text" id="themePreviewUrl" class="adm-input" placeholder="templates/.../index.html" />
                 </div>
 
                 <label class="adm-check">
                   <input type="checkbox" id="themeFeatured" />
-                  <span>Tandai sebagai Tema Unggulan</span>
+                  <span>Tema Unggulan</span>
                 </label>
 
                 <div style="display:flex;gap:8px;margin-top:12px;">
@@ -717,11 +688,9 @@ import UndangkaLogo from '../components/UndangkaLogo.astro';
 
             <div class="adm-card">
               <div class="adm-card-head">
-                <div>
-                  <h2>Daftar Tema Aktif (<span id="cmsThemeCount">0</span>)</h2>
-                </div>
+                <h2>Daftar Tema (<span id="cmsThemeCount">0</span>)</h2>
                 <button type="button" class="adm-btn adm-btn-danger adm-btn-sm" id="clearAllThemesBtn">
-                  Kosongkan Semua
+                  Kosongkan
                 </button>
               </div>
               <div id="cmsThemesContainer"></div>
@@ -732,67 +701,62 @@ import UndangkaLogo from '../components/UndangkaLogo.astro';
         <!-- 5. LINK KLIEN & TAMU -->
         <section class="adm-panel" id="tab-clients" hidden>
           <div class="adm-page-head">
-            <h1>Link Undangan Klien (/u/slug) &amp; Nama Tamu</h1>
-            <p>Buat tautan khusus per pasangan seperti <code>/u/rafa-nadia</code> dengan preview WhatsApp dan dukungan <code>?to=Nama+Tamu</code>.</p>
+            <h1>Link Klien &amp; Tamu</h1>
           </div>
 
           <div class="adm-split">
             <div class="adm-card">
               <div class="adm-card-head">
-                <div>
-                  <h2 id="clientFormHeading">Buat Link Klien Baru</h2>
-                  <p id="clientFormModeLabel">Pilih tema untuk mengisi template dan gambar preview otomatis</p>
-                </div>
+                <h2 id="clientFormHeading">Buat Link Klien</h2>
               </div>
 
               <form id="clientForm">
                 <input type="hidden" id="editClientIndex" value="-1" />
 
                 <div class="adm-field">
-                  <label class="adm-label" for="clThemePreset">1. Pilih Tema dari Katalog</label>
+                  <label class="adm-label" for="clThemePreset">Pilih Tema</label>
                   <select id="clThemePreset" class="adm-select"></select>
                 </div>
 
                 <div class="adm-grid-2">
                   <div class="adm-field">
-                    <label class="adm-label" for="clSlug">2. Nama Link (/u/...)</label>
+                    <label class="adm-label" for="clSlug">Slug (/u/...)</label>
                     <input type="text" id="clSlug" class="adm-input" placeholder="rafa-nadia" required />
-                    <p class="adm-hint">Huruf kecil dan tanda strip saja.</p>
                   </div>
                   <div class="adm-field">
-                    <label class="adm-label" for="clCouple">3. Nama Pasangan</label>
+                    <label class="adm-label" for="clCouple">Nama Pasangan</label>
                     <input type="text" id="clCouple" class="adm-input" placeholder="Rafa &amp; Nadia" required />
                   </div>
                 </div>
 
                 <div class="adm-grid-2">
                   <div class="adm-field">
-                    <label class="adm-label" for="clDate">Tanggal Acara</label>
+                    <label class="adm-label" for="clDate">Tanggal</label>
                     <input type="text" id="clDate" class="adm-input" placeholder="Sabtu, 28 Nov 2026" required />
                   </div>
                   <div class="adm-field">
-                    <label class="adm-label" for="clVenue">Lokasi / Gedung</label>
+                    <label class="adm-label" for="clVenue">Lokasi</label>
                     <input type="text" id="clVenue" class="adm-input" placeholder="The Rinra, Makassar" required />
                   </div>
                 </div>
 
                 <div class="adm-field">
-                  <label class="adm-label" for="clTemplateUrl">File Template Undangan</label>
+                  <label class="adm-label" for="clTemplateUrl">Template</label>
                   <input type="text" id="clTemplateUrl" class="adm-input" placeholder="templates/adat-bugis/index.html" required />
                 </div>
 
                 <div class="adm-field">
-                  <label class="adm-label" for="clOgTitle">Judul Preview saat Dibagikan ke WhatsApp</label>
+                  <label class="adm-label" for="clOgTitle">Judul Share WA</label>
                   <input type="text" id="clOgTitle" class="adm-input" placeholder="The Wedding of Rafa &amp; Nadia" />
                 </div>
 
                 <div class="adm-field">
-                  <label class="adm-label" for="clOgDesc">Deskripsi Preview WhatsApp</label>
-                  <textarea id="clOgDesc" class="adm-textarea" placeholder="Tanpa mengurangi rasa hormat, kami mengundang Bapak/Ibu/Saudara/i..."></textarea>
+                  <label class="adm-label" for="clOgDesc">Deskripsi WA</label>
+                  <textarea id="clOgDesc" class="adm-textarea" placeholder="Kami mengundang Anda di acara pernikahan kami..."></textarea>
                 </div>
 
                 <div class="adm-field">
-                  <label class="adm-label" for="clOgImage">Gambar Preview WhatsApp</label>
+                  <label class="adm-label" for="clOgImage">Gambar Share WA</label>
                   <input type="text" id="clOgImage" class="adm-input" value="/og-default.jpg" />
                 </div>
 
@@ -807,10 +771,7 @@ import UndangkaLogo from '../components/UndangkaLogo.astro';
 
             <div class="adm-card">
               <div class="adm-card-head">
-                <div>
-                  <h2>Daftar Link Klien Aktif (<span id="cmsClientCount">0</span>)</h2>
-                  <p>Gunakan Generator Tamu untuk membuat tautan personal per nama tamu.</p>
-                </div>
+                <h2>Klien Aktif (<span id="cmsClientCount">0</span>)</h2>
               </div>
               <div id="cmsClientsContainer"></div>
             </div>
@@ -820,30 +781,24 @@ import UndangkaLogo from '../components/UndangkaLogo.astro';
         <!-- 6. TESTIMONI, KATEGORI & FAQ -->
         <section class="adm-panel" id="tab-konten" hidden>
           <div class="adm-page-head">
-            <h1>Testimoni, Kategori &amp; FAQ</h1>
-            <p>Kelola ulasan pelanggan, kategori filter katalog, dan daftar pertanyaan umum.</p>
+            <h1>Testimoni &amp; FAQ</h1>
           </div>
 
           <div class="adm-card">
             <div class="adm-card-head">
-              <div>
-                <h2>Kategori Filter Katalog</h2>
-                <p>Pisahkan setiap kategori dengan koma (,). Pertahankan <code>Semua Tema</code> di urutan pertama.</p>
-              </div>
+              <h2>Kategori Katalog</h2>
             </div>
             <div class="adm-field">
-              <textarea id="cfgCategories" class="adm-textarea" style="min-height:60px;"></textarea>
+              <textarea id="cfgCategories" class="adm-textarea" style="min-height:56px;" placeholder="Semua Tema, Adat Nusantara, Floral Romantic..."></textarea>
             </div>
           </div>
 
           <div class="adm-card">
             <div class="adm-card-head">
-              <div>
-                <h2>Testimoni Pelanggan (<span id="cmsReviewCount">0</span>)</h2>
-              </div>
+              <h2>Testimoni (<span id="cmsReviewCount">0</span>)</h2>
               <button type="button" class="adm-btn adm-btn-sm" id="addReviewBtn">
                 <svg class="adm-ico adm-ico-sm" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-                <span>Tambah Testimoni</span>
+                <span>Tambah</span>
               </button>
             </div>
             <div id="cmsReviewsEditor"></div>
@@ -851,19 +806,16 @@ import UndangkaLogo from '../components/UndangkaLogo.astro';
 
           <div class="adm-card">
             <div class="adm-card-head">
-              <div>
-                <h2>Pertanyaan Umum / FAQ (<span id="cmsFaqCount">0</span>)</h2>
-              </div>
+              <h2>FAQ (<span id="cmsFaqCount">0</span>)</h2>
               <button type="button" class="adm-btn adm-btn-sm" id="addFaqBtn">
                 <svg class="adm-ico adm-ico-sm" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-                <span>Tambah FAQ</span>
+                <span>Tambah</span>
               </button>
             </div>
             <div id="cmsFaqEditor"></div>
           </div>
 
-          <div class="adm-save-row">
-            <p style="font-size:13px;">Simpan setelah selesai memperbarui testimoni atau FAQ.</p>
+          <div style="display:flex;justify-content:flex-end;">
             <button type="button" class="adm-btn adm-btn-primary" data-quick-save>Simpan Perubahan</button>
           </div>
         </section>
@@ -1393,7 +1345,8 @@ import UndangkaLogo from '../components/UndangkaLogo.astro';
         if (!t) return;
         document.getElementById("editThemeIndex").value = String(idx);
         document.getElementById("formTitleHeading").textContent = `Edit Tema (${t.id})`;
-        document.getElementById("formModeLabel").textContent = "Perbarui detail tema lalu simpan";
+        const fm = document.getElementById("formModeLabel");
+        if (fm) fm.textContent = "Perbarui detail tema lalu simpan";
         document.getElementById("themeId").value = t.id || "";
         document.getElementById("themeCategory").value = t.category || state.categories[1] || "";
         document.getElementById("themeTitle").value = t.title || "";
@@ -1409,8 +1362,9 @@ import UndangkaLogo from '../components/UndangkaLogo.astro';
       function resetThemeForm() {
         document.getElementById("themeForm").reset();
         document.getElementById("editThemeIndex").value = "-1";
-        document.getElementById("formTitleHeading").textContent = "Tambah Tema Baru";
-        document.getElementById("formModeLabel").textContent = "Lengkapi data tema lalu simpan";
+        document.getElementById("formTitleHeading").textContent = "Tambah Tema";
+        const fm = document.getElementById("formModeLabel");
+        if (fm) fm.textContent = "";
         const nextNum = String(state.themes.length + 1).padStart(2, "0");
         document.getElementById("themeId").value = `TM-${nextNum}`;
         document.getElementById("themeRating").value = "5.0";
@@ -1503,8 +1457,9 @@ import UndangkaLogo from '../components/UndangkaLogo.astro';
         document.getElementById("clientForm").reset();
         document.getElementById("editClientIndex").value = "-1";
         document.getElementById("clOgImage").value = "/og-default.jpg";
-        document.getElementById("clientFormHeading").textContent = "Buat Link Klien Baru";
-        document.getElementById("clientFormModeLabel").textContent = "Pilih tema untuk mengisi template dan gambar preview otomatis";
+        document.getElementById("clientFormHeading").textContent = "Buat Link Klien";
+        const cm = document.getElementById("clientFormModeLabel");
+        if (cm) cm.textContent = "";
         document.getElementById("submitClientBtn").querySelector("span").textContent = "Simpan Link Klien";
         document.getElementById("cancelClientEditBtn").hidden = true;
       }
@@ -1514,7 +1469,8 @@ import UndangkaLogo from '../components/UndangkaLogo.astro';
         if (!c) return;
         document.getElementById("editClientIndex").value = String(idx);
         document.getElementById("clientFormHeading").textContent = `Edit Link /u/${c.slug}`;
-        document.getElementById("clientFormModeLabel").textContent = "Perbarui data klien lalu simpan";
+        const cm = document.getElementById("clientFormModeLabel");
+        if (cm) cm.textContent = "";
         document.getElementById("clSlug").value = c.slug || "";
         document.getElementById("clCouple").value = c.coupleName || "";
         document.getElementById("clDate").value = c.eventDate || "";

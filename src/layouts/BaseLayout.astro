@@ -7,21 +7,22 @@ interface Props {
 }
 
 const {
-  title = "Undangka Studio — Jasa Undangan Digital Terima Beres",
-  description = "Jasa pembuatan undangan pernikahan & acara digital terima beres. Pilih tema di katalog, lihat live preview, dan pesan via WhatsApp.",
+  title = "Undangka Studio — Undangan Digital Terima Beres",
+  description = "Pilih tema di katalog, lihat live preview, dan pesan via WhatsApp.",
   ogImage = "og-default.jpg",
   ogType = "website"
 } = Astro.props;
 
 const pathSegments = Astro.url.pathname.replace(/^\/+|\/+$/g, "").split("/").filter(Boolean);
 const rootPrefix = pathSegments.length === 0 ? "" : "../".repeat(pathSegments.length);
-const siteOrigin = (Astro.site ? Astro.site.toString() : "https://undangka.vercel.app").replace(/\/+$/, "");
+const siteOrigin = (Astro.site ? Astro.site.toString() : "https://undangka.my.id").replace(/\/+$/, "");
 const cleanOgPath = String(ogImage || "og-default.jpg")
   .replace(/\.svg$/i, ".jpg")
   .replace(/^(\.\.\/|\.\/|\/)+/, "");
-const resolvedOgImage = /^(https?:)/i.test(ogImage)
+const rawResolvedOg = /^(https?:)/i.test(ogImage)
   ? ogImage
   : `${siteOrigin}/${cleanOgPath}`;
+const resolvedOgImage = rawResolvedOg.includes("?") ? rawResolvedOg : `${rawResolvedOg}?v=2026`;
 const canonicalUrl = `${siteOrigin}${Astro.url.pathname}`;
 const ogImageMime = /\.png(\?|$)/i.test(resolvedOgImage) ? "image/png" : "image/jpeg";
 ---
