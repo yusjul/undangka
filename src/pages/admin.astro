@@ -1,254 +1,274 @@
 ---
 /**
  * ============================================================================
- * UNDANGKA STUDIO — CLEAN ADMIN CMS (/admin)
+ * UNDANGKA STUDIO — EDITORIAL ADMIN CMS (/admin)
  * ============================================================================
- * Dashboard admin minimalis, kontras tinggi di Mode Terang & Gelap,
- * dengan navigasi sidebar 6 menu yang fokus & mudah dipahami.
+ * Desain dashboard monokrom bersih (gaya Vercel / Linear) tanpa emotikon,
+ * menggunakan SVG stroke icon presisi dan kontras tinggi di Mode Terang & Gelap.
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
 import UndangkaLogo from '../components/UndangkaLogo.astro';
 ---
-<BaseLayout title="Undangka Admin CMS — Kelola Website & Link Klien">
+<BaseLayout title="Undangka Admin — Panel Pengelolaan Website">
   <style is:inline>
     :root {
-      --adm-bg: #0b0f19;
-      --adm-surface: #131a2a;
-      --adm-surface-2: #192237;
-      --adm-input: #0e1422;
-      --adm-border: #26324d;
-      --adm-text: #f8fafc;
-      --adm-text-2: #cbd5e1;
-      --adm-muted: #94a3b8;
-      --adm-primary: #38bdf8;
-      --adm-primary-bg: #0284c7;
-      --adm-primary-fg: #ffffff;
-      --adm-ok-bg: rgba(16, 185, 129, 0.16);
-      --adm-ok-border: rgba(16, 185, 129, 0.45);
-      --adm-ok-text: #6ee7b7;
-      --adm-warn-bg: rgba(245, 158, 11, 0.16);
-      --adm-warn-border: rgba(245, 158, 11, 0.48);
-      --adm-warn-text: #fde68a;
-      --adm-err-bg: rgba(239, 68, 68, 0.16);
-      --adm-err-border: rgba(239, 68, 68, 0.48);
-      --adm-err-text: #fecaca;
-      --adm-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      --adm-bg: #09090b;
+      --adm-surface: #111114;
+      --adm-surface-2: #18181b;
+      --adm-input: #0c0c0f;
+      --adm-border: #27272a;
+      --adm-border-strong: #3f3f46;
+      --adm-text: #fafafa;
+      --adm-text-2: #d4d4d8;
+      --adm-muted: #a1a1aa;
+      --adm-primary-bg: #fafafa;
+      --adm-primary-fg: #09090b;
+      --adm-nav-active-bg: #1f1f23;
+      --adm-nav-active-fg: #fafafa;
+      --adm-dot-ok: #22c55e;
+      --adm-dot-warn: #eab308;
+      --adm-ok-bg: rgba(34, 197, 94, 0.12);
+      --adm-ok-border: rgba(34, 197, 94, 0.32);
+      --adm-ok-text: #86efac;
+      --adm-warn-bg: rgba(234, 179, 8, 0.12);
+      --adm-warn-border: rgba(234, 179, 8, 0.34);
+      --adm-warn-text: #fde047;
+      --adm-err-bg: rgba(239, 68, 68, 0.12);
+      --adm-err-border: rgba(239, 68, 68, 0.36);
+      --adm-err-text: #fca5a5;
     }
 
     html[data-theme="light"] {
-      --adm-bg: #f1f5f9;
+      --adm-bg: #f8f8fa;
       --adm-surface: #ffffff;
-      --adm-surface-2: #f8fafc;
+      --adm-surface-2: #f4f4f5;
       --adm-input: #ffffff;
-      --adm-border: #cbd5e1;
-      --adm-text: #0f172a;
-      --adm-text-2: #334155;
-      --adm-muted: #475569;
-      --adm-primary: #0284c7;
-      --adm-primary-bg: #0f172a;
-      --adm-primary-fg: #ffffff;
-      --adm-ok-bg: #ecfdf5;
-      --adm-ok-border: #6ee7b7;
-      --adm-ok-text: #065f46;
-      --adm-warn-bg: #fffbeb;
-      --adm-warn-border: #f59e0b;
-      --adm-warn-text: #92400e;
+      --adm-border: #e4e4e7;
+      --adm-border-strong: #d4d4d8;
+      --adm-text: #09090b;
+      --adm-text-2: #27272a;
+      --adm-muted: #52525b;
+      --adm-primary-bg: #18181b;
+      --adm-primary-fg: #fafafa;
+      --adm-nav-active-bg: #f4f4f5;
+      --adm-nav-active-fg: #09090b;
+      --adm-dot-ok: #16a34a;
+      --adm-dot-warn: #ca8a04;
+      --adm-ok-bg: #f0fdf4;
+      --adm-ok-border: #bbf7d0;
+      --adm-ok-text: #166534;
+      --adm-warn-bg: #fefce8;
+      --adm-warn-border: #fde047;
+      --adm-warn-text: #854d0e;
       --adm-err-bg: #fef2f2;
-      --adm-err-border: #f87171;
+      --adm-err-border: #fecaca;
       --adm-err-text: #991b1b;
-      --adm-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
     }
 
     body {
       background: var(--adm-bg) !important;
       color: var(--adm-text) !important;
-      font-family: 'Inter', system-ui, -apple-system, sans-serif !important;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
       margin: 0;
+      -webkit-font-smoothing: antialiased;
     }
 
-    /* Reset chrome-text inside admin so text is always crisp & high-contrast */
     .adm-root * { box-sizing: border-box; }
     .adm-root [hidden] { display: none !important; }
     .adm-root h1, .adm-root h2, .adm-root h3, .adm-root h4 {
       color: var(--adm-text);
       margin: 0;
-      font-family: 'Inter', system-ui, sans-serif;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      letter-spacing: -0.02em;
     }
     .adm-root p { color: var(--adm-muted); margin: 0; }
     .adm-root code {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.9em;
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 0.88em;
       padding: 2px 6px;
-      border-radius: 6px;
+      border-radius: 5px;
       background: var(--adm-surface-2);
       border: 1px solid var(--adm-border);
       color: var(--adm-text);
     }
 
+    .adm-ico {
+      width: 15px; height: 15px; flex-shrink: 0;
+      stroke: currentColor; fill: none; stroke-width: 1.75;
+      stroke-linecap: round; stroke-linejoin: round;
+    }
+    .adm-ico-sm { width: 13px; height: 13px; }
+
     /* TOP BAR */
     .adm-topbar {
       position: sticky; top: 0; z-index: 60;
+      height: 60px;
       background: var(--adm-surface);
       border-bottom: 1px solid var(--adm-border);
-      padding: 12px 24px;
-      display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+      padding: 0 24px;
+      display: flex; align-items: center; justify-content: space-between; gap: 14px;
     }
-    .adm-brand { display: flex; align-items: center; gap: 12px; }
-    .adm-brand-logo { width: 36px; height: 36px; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
-    .adm-brand-title { font-size: 16px; font-weight: 800; color: var(--adm-text); letter-spacing: -0.01em; }
+    .adm-brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .adm-brand-logo { width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .adm-brand-title { font-size: 14.5px; font-weight: 700; color: var(--adm-text); letter-spacing: -0.02em; }
+    .adm-divider-v { width: 1px; height: 16px; background: var(--adm-border); }
+
     .adm-status-pill {
-      display: inline-flex; align-items: center; gap: 6px;
-      padding: 4px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 600;
-      background: var(--adm-ok-bg); border: 1px solid var(--adm-ok-border); color: var(--adm-ok-text);
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 4px 10px; border-radius: 6px; font-size: 12px; font-weight: 500;
+      background: var(--adm-surface-2); border: 1px solid var(--adm-border); color: var(--adm-text-2);
     }
-    .adm-status-pill.warn {
-      background: var(--adm-warn-bg); border-color: var(--adm-warn-border); color: var(--adm-warn-text);
+    .adm-dot {
+      width: 7px; height: 7px; border-radius: 999px; background: var(--adm-dot-ok); flex-shrink: 0;
     }
-    .adm-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .adm-status-pill.warn .adm-dot { background: var(--adm-dot-warn); }
+
+    .adm-actions { display: flex; align-items: center; gap: 8px; }
 
     /* BUTTONS */
     .adm-btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      height: 38px; padding: 0 15px; border-radius: 10px; font-size: 13px; font-weight: 600;
-      border: 1px solid var(--adm-border); background: var(--adm-surface-2); color: var(--adm-text);
-      cursor: pointer; text-decoration: none; transition: all 0.15s ease; white-space: nowrap;
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      height: 34px; padding: 0 13px; border-radius: 8px; font-size: 13px; font-weight: 500;
+      border: 1px solid var(--adm-border); background: var(--adm-surface); color: var(--adm-text);
+      cursor: pointer; text-decoration: none; transition: background 0.15s, border-color 0.15s, opacity 0.15s;
+      white-space: nowrap;
     }
-    .adm-btn:hover { border-color: var(--adm-primary); }
-    .adm-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .adm-btn:hover { background: var(--adm-surface-2); border-color: var(--adm-border-strong); }
+    .adm-btn:disabled { opacity: 0.5; cursor: not-allowed; }
     .adm-btn-primary {
       background: var(--adm-primary-bg); border-color: var(--adm-primary-bg); color: var(--adm-primary-fg);
+      font-weight: 600;
     }
-    .adm-btn-primary:hover { filter: brightness(1.1); border-color: var(--adm-primary-bg); }
+    .adm-btn-primary:hover { background: var(--adm-primary-bg); border-color: var(--adm-primary-bg); opacity: 0.88; }
     .adm-btn-danger {
-      background: var(--adm-err-bg); border-color: var(--adm-err-border); color: var(--adm-err-text);
+      background: transparent; border-color: var(--adm-err-border); color: var(--adm-err-text);
     }
-    .adm-btn-sm { height: 32px; padding: 0 12px; font-size: 12px; border-radius: 8px; }
-    .adm-btn-block { width: 100%; height: 42px; font-size: 14px; }
+    .adm-btn-danger:hover { background: var(--adm-err-bg); }
+    .adm-btn-sm { height: 30px; padding: 0 10px; font-size: 12px; border-radius: 7px; }
+    .adm-btn-block { width: 100%; height: 38px; font-size: 13.5px; }
 
     /* SHELL: SIDEBAR + MAIN */
     .adm-shell {
-      max-width: 1320px; margin: 0 auto; padding: 24px 20px 80px;
-      display: grid; grid-template-columns: 248px 1fr; gap: 24px; align-items: start;
+      max-width: 1280px; margin: 0 auto; padding: 28px 24px 84px;
+      display: grid; grid-template-columns: 232px 1fr; gap: 32px; align-items: start;
     }
-    .adm-sidebar {
-      position: sticky; top: 82px;
-      background: var(--adm-surface); border: 1px solid var(--adm-border);
-      border-radius: 16px; padding: 12px; box-shadow: var(--adm-shadow);
-    }
+    .adm-sidebar { position: sticky; top: 84px; }
     .adm-nav-label {
-      font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
-      color: var(--adm-muted); padding: 8px 12px 6px;
+      font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em;
+      color: var(--adm-muted); padding: 0 10px 8px;
     }
     .adm-nav-btn {
       width: 100%; display: flex; align-items: center; gap: 10px;
-      padding: 11px 12px; border-radius: 10px; border: 1px solid transparent;
-      background: transparent; color: var(--adm-text-2); font-size: 13.5px; font-weight: 600;
-      text-align: left; cursor: pointer; transition: all 0.15s ease; margin-bottom: 4px;
+      padding: 8px 10px; border-radius: 8px; border: 1px solid transparent;
+      background: transparent; color: var(--adm-muted); font-size: 13.5px; font-weight: 500;
+      text-align: left; cursor: pointer; transition: all 0.12s ease; margin-bottom: 2px;
+      position: relative;
     }
     .adm-nav-btn:hover { background: var(--adm-surface-2); color: var(--adm-text); }
     .adm-nav-btn.active {
-      background: var(--adm-primary-bg); color: var(--adm-primary-fg);
+      background: var(--adm-nav-active-bg); color: var(--adm-nav-active-fg);
+      border-color: var(--adm-border); font-weight: 600;
     }
-    .adm-nav-icon { font-size: 16px; width: 20px; text-align: center; flex-shrink: 0; }
     .adm-sidebar-footer {
-      margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--adm-border);
-      display: flex; flex-direction: column; gap: 8px;
+      margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--adm-border);
+      display: flex; flex-direction: column; gap: 6px;
     }
 
     /* MAIN CONTENT */
     .adm-main { min-width: 0; }
-    .adm-panel[hidden] { display: none !important; }
-    .adm-page-head { margin-bottom: 18px; }
-    .adm-page-head h1 { font-size: 22px; font-weight: 800; letter-spacing: -0.02em; }
+    .adm-page-head { margin-bottom: 20px; }
+    .adm-page-head h1 { font-size: 20px; font-weight: 700; }
     .adm-page-head p { font-size: 13.5px; margin-top: 4px; color: var(--adm-muted); line-height: 1.5; }
 
     .adm-banner {
-      margin-bottom: 18px; padding: 12px 16px; border-radius: 12px; font-size: 13px; line-height: 1.5;
+      margin-bottom: 20px; padding: 12px 14px; border-radius: 10px; font-size: 13px; line-height: 1.5;
       background: var(--adm-warn-bg); border: 1px solid var(--adm-warn-border); color: var(--adm-warn-text);
+      display: flex; align-items: flex-start; gap: 10px;
     }
-    .adm-banner[hidden] { display: none !important; }
 
     /* CARDS & FORMS */
     .adm-card {
       background: var(--adm-surface); border: 1px solid var(--adm-border);
-      border-radius: 16px; padding: 22px; box-shadow: var(--adm-shadow); margin-bottom: 18px;
+      border-radius: 12px; padding: 20px 22px; margin-bottom: 16px;
     }
     .adm-card-head {
       display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
       margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--adm-border);
     }
-    .adm-card-head h2 { font-size: 16px; font-weight: 700; }
+    .adm-card-head h2 { font-size: 14.5px; font-weight: 600; }
     .adm-card-head p { font-size: 12.5px; margin-top: 2px; }
 
     .adm-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
     .adm-grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
-    .adm-split { display: grid; grid-template-columns: 380px 1fr; gap: 20px; align-items: start; }
+    .adm-split { display: grid; grid-template-columns: 360px 1fr; gap: 20px; align-items: start; }
 
     .adm-field { margin-bottom: 14px; }
     .adm-field:last-child { margin-bottom: 0; }
     .adm-label {
-      display: block; font-size: 12.5px; font-weight: 600; color: var(--adm-text); margin-bottom: 6px;
+      display: block; font-size: 12.5px; font-weight: 500; color: var(--adm-text-2); margin-bottom: 6px;
     }
     .adm-input, .adm-select, .adm-textarea {
-      width: 100%; padding: 10px 12px; border-radius: 10px;
+      width: 100%; padding: 8px 11px; border-radius: 8px;
       background: var(--adm-input); border: 1px solid var(--adm-border);
       color: var(--adm-text); font-family: inherit; font-size: 13.5px; outline: none;
       transition: border-color 0.15s;
     }
     .adm-input:focus, .adm-select:focus, .adm-textarea:focus {
-      border-color: var(--adm-primary); box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.18);
+      border-color: var(--adm-text);
     }
-    .adm-textarea { min-height: 76px; resize: vertical; line-height: 1.5; }
+    .adm-textarea { min-height: 74px; resize: vertical; line-height: 1.5; }
     .adm-hint { font-size: 12px; color: var(--adm-muted); margin-top: 5px; line-height: 1.4; }
     .adm-check {
       display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 500;
-      color: var(--adm-text); cursor: pointer; margin: 10px 0;
+      color: var(--adm-text-2); cursor: pointer; margin: 10px 0;
     }
-    .adm-check input { width: 16px; height: 16px; accent-color: var(--adm-primary-bg); }
+    .adm-check input { width: 15px; height: 15px; accent-color: var(--adm-primary-bg); }
 
     .adm-sub-card {
-      padding: 15px; border-radius: 12px; background: var(--adm-surface-2);
-      border: 1px solid var(--adm-border); margin-bottom: 12px;
+      padding: 14px; border-radius: 10px; background: var(--adm-surface-2);
+      border: 1px solid var(--adm-border); margin-bottom: 10px;
     }
     .adm-sub-card:last-child { margin-bottom: 0; }
 
     /* THEME CARDS */
-    .adm-theme-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; }
+    .adm-theme-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; }
     .adm-theme-card {
-      border-radius: 14px; background: var(--adm-surface-2); border: 1px solid var(--adm-border);
-      padding: 12px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+      border-radius: 10px; background: var(--adm-surface-2); border: 1px solid var(--adm-border);
+      padding: 10px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
     }
     .adm-theme-thumb {
-      height: 136px; border-radius: 10px; background: var(--adm-bg);
+      height: 132px; border-radius: 7px; background: var(--adm-bg);
       background-size: cover; background-position: center; border: 1px solid var(--adm-border);
       position: relative; display: flex; align-items: center; justify-content: center;
     }
     .adm-badge {
-      position: absolute; top: 8px; left: 8px; padding: 3px 8px; border-radius: 999px;
-      font-size: 10.5px; font-weight: 700; background: #0f172a; color: #ffffff;
+      position: absolute; top: 8px; left: 8px; padding: 2px 7px; border-radius: 5px;
+      font-size: 10.5px; font-weight: 600; background: #09090b; color: #fafafa;
+      border: 1px solid rgba(255, 255, 255, 0.14);
     }
     .adm-empty {
-      padding: 36px 20px; border-radius: 12px; border: 1.5px dashed var(--adm-border);
+      padding: 36px 20px; border-radius: 10px; border: 1px dashed var(--adm-border-strong);
       text-align: center; background: var(--adm-surface-2);
     }
 
     /* SAVE BAR & TOAST */
     .adm-save-row {
       display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
-      padding: 14px 18px; border-radius: 14px; background: var(--adm-surface);
+      padding: 12px 16px; border-radius: 10px; background: var(--adm-surface);
       border: 1px solid var(--adm-border);
     }
     .adm-dirty-pill {
-      font-size: 12.5px; font-weight: 600; color: var(--adm-warn-text);
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 12px; font-weight: 500; color: var(--adm-warn-text);
       background: var(--adm-warn-bg); border: 1px solid var(--adm-warn-border);
-      padding: 4px 10px; border-radius: 999px;
+      padding: 3px 9px; border-radius: 6px;
     }
-    .adm-dirty-pill[hidden] { display: none !important; }
     .adm-toast {
-      position: fixed; bottom: 22px; right: 22px; z-index: 400;
-      padding: 13px 18px; border-radius: 12px; font-size: 13.5px; font-weight: 600;
-      background: var(--adm-surface); border: 1.5px solid var(--adm-ok-border); color: var(--adm-ok-text);
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35); max-width: min(92vw, 440px);
+      position: fixed; bottom: 20px; right: 20px; z-index: 400;
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 11px 16px; border-radius: 9px; font-size: 13px; font-weight: 500;
+      background: var(--adm-surface); border: 1px solid var(--adm-ok-border); color: var(--adm-ok-text);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.25); max-width: min(92vw, 440px);
     }
     .adm-toast.error { border-color: var(--adm-err-border); color: var(--adm-err-text); background: var(--adm-err-bg); }
     .adm-toast[hidden] { display: none !important; }
@@ -259,37 +279,35 @@ import UndangkaLogo from '../components/UndangkaLogo.astro';
       background: var(--adm-bg);
       display: flex; align-items: center; justify-content: center; padding: 20px;
     }
-    .adm-login-gate[hidden] { display: none !important; }
     .adm-login-card {
-      width: 100%; max-width: 440px; border-radius: 20px; padding: 28px 26px;
+      width: 100%; max-width: 420px; border-radius: 14px; padding: 26px 24px;
       background: var(--adm-surface); border: 1px solid var(--adm-border);
-      box-shadow: var(--adm-shadow);
     }
     .adm-alert-err {
-      margin-bottom: 14px; padding: 12px 14px; border-radius: 10px; font-size: 13px; line-height: 1.5; font-weight: 500;
+      margin-bottom: 14px; padding: 11px 13px; border-radius: 8px; font-size: 13px; line-height: 1.5; font-weight: 500;
       background: var(--adm-err-bg); border: 1px solid var(--adm-err-border); color: var(--adm-err-text);
     }
-    .adm-alert-err[hidden] { display: none !important; }
     .adm-alert-warn {
-      margin-top: 16px; padding: 12px 14px; border-radius: 10px; font-size: 12.5px; line-height: 1.55;
+      margin-top: 16px; padding: 11px 13px; border-radius: 8px; font-size: 12.5px; line-height: 1.55;
       background: var(--adm-warn-bg); border: 1px solid var(--adm-warn-border); color: var(--adm-warn-text);
     }
-    .adm-alert-warn[hidden] { display: none !important; }
     .adm-alert-warn code, .adm-alert-err code {
-      background: rgba(0, 0, 0, 0.08); border-color: currentColor; color: inherit;
+      background: rgba(127, 127, 127, 0.14); border-color: currentColor; color: inherit;
     }
 
     @media (max-width: 960px) {
-      .adm-shell { grid-template-columns: 1fr; padding: 16px 14px 72px; }
+      .adm-shell { grid-template-columns: 1fr; padding: 16px 14px 72px; gap: 18px; }
       .adm-sidebar { position: static; }
+      .adm-nav-label { display: none; }
       .adm-nav-list { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; }
-      .adm-nav-btn { width: auto; white-space: nowrap; margin-bottom: 0; padding: 9px 12px; }
+      .adm-nav-btn { width: auto; white-space: nowrap; margin-bottom: 0; padding: 8px 11px; }
       .adm-sidebar-footer { display: none; }
       .adm-split { grid-template-columns: 1fr; }
     }
     @media (max-width: 640px) {
       .adm-grid-2, .adm-grid-3 { grid-template-columns: 1fr; }
-      .adm-topbar { padding: 12px 14px; }
+      .adm-topbar { height: auto; padding: 10px 14px; flex-wrap: wrap; }
+      .adm-divider-v { display: none; }
     }
   </style>
 
@@ -301,12 +319,12 @@ import UndangkaLogo from '../components/UndangkaLogo.astro';
           <div class="adm-brand">
             <span class="adm-brand-logo" aria-hidden="true"><UndangkaLogo uid="cms-login" /></span>
             <div>
-              <div class="adm-brand-title">UNDANGKA ADMIN</div>
-              <p style="font-size:12.5px;">Masuk untuk mengelola website &amp; klien</p>
+              <div class="adm-brand-title">Undangka Admin</div>
+              <p style="font-size:12.5px;">Masuk untuk mengelola website</p>
             </div>
           </div>
-          <button type="button" class="adm-btn adm-btn-sm" data-theme-toggle title="Ganti Tema Terang / Gelap">
-            <span data-theme-icon>🌙</span>
+          <button type="button" class="adm-btn adm-btn-sm" data-theme-toggle aria-label="Ganti Tema">
+            <span data-theme-icon></span>
             <span data-theme-label>Gelap</span>
           </button>
         </div>
@@ -320,12 +338,13 @@ import UndangkaLogo from '../components/UndangkaLogo.astro';
               type="password"
               id="adminPasswordInput"
               class="adm-input"
-              placeholder="Masukkan password admin..."
+              placeholder="Masukkan password admin"
               autocomplete="current-password"
               required
             />
           </div>
           <button type="submit" class="adm-btn adm-btn-primary adm-btn-block" id="loginSubmitBtn">
+            <svg class="adm-ico" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
             <span>Masuk ke Dashboard</span>
           </button>
         </form>
@@ -333,7 +352,10 @@ import UndangkaLogo from '../components/UndangkaLogo.astro';
         <div class="adm-alert-warn" id="loginSetupHint" hidden></div>
 
         <div style="margin-top:16px;text-align:center;">
-          <a href="../" class="adm-btn adm-btn-sm">← Kembali ke Website Utama</a>
+          <a href="../" class="adm-btn adm-btn-sm">
+            <svg class="adm-ico adm-ico-sm" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+            <span>Kembali ke Website Utama</span>
+          </a>
         </div>
       </div>
     </div>
@@ -342,25 +364,35 @@ import UndangkaLogo from '../components/UndangkaLogo.astro';
     <header class="adm-topbar">
       <div class="adm-brand">
         <span class="adm-brand-logo" aria-hidden="true"><UndangkaLogo uid="cms" /></span>
-        <div>
-          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-            <span class="adm-brand-title">Undangka Admin</span>
-            <span class="adm-status-pill" id="cmsModeBadge">● Mengecek...</span>
-            <span class="adm-dirty-pill" id="unsavedBadge" hidden>● Ada perubahan belum disimpan</span>
-          </div>
-        </div>
+        <span class="adm-brand-title">Undangka Admin</span>
+        <span class="adm-divider-v" aria-hidden="true"></span>
+        <span class="adm-status-pill" id="cmsModeBadge">
+          <span class="adm-dot"></span>
+          <span id="cmsModeText">Mengecek</span>
+        </span>
+        <span class="adm-dirty-pill" id="unsavedBadge" hidden>
+          <span class="adm-dot" style="background:var(--adm-dot-warn);"></span>
+          <span>Belum disimpan</span>
+        </span>
       </div>
 
       <div class="adm-actions">
         <button type="button" class="adm-btn" data-theme-toggle title="Ganti Mode Terang / Gelap">
-          <span data-theme-icon>☀️</span>
+          <span data-theme-icon></span>
           <span data-theme-label>Terang</span>
         </button>
-        <a href="../" target="_blank" class="adm-btn">Lihat Website ↗</a>
+        <a href="../" target="_blank" class="adm-btn">
+          <span>Lihat Website</span>
+          <svg class="adm-ico adm-ico-sm" viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+        </a>
         <button type="button" class="adm-btn adm-btn-primary" id="saveAllCmsBtn">
+          <svg class="adm-ico adm-ico-sm" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
           <span>Simpan Perubahan</span>
         </button>
-        <button type="button" class="adm-btn adm-btn-danger" id="logoutAdminBtn" hidden>Keluar</button>
+        <button type="button" class="adm-btn adm-btn-danger" id="logoutAdminBtn" hidden>
+          <svg class="adm-ico adm-ico-sm" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          <span>Keluar</span>
+        </button>
       </div>
     </header>
 
@@ -368,37 +400,50 @@ import UndangkaLogo from '../components/UndangkaLogo.astro';
     <div class="adm-shell">
       <!-- SIDEBAR MENU -->
       <aside class="adm-sidebar" aria-label="Menu Admin">
-        <div class="adm-nav-label">Menu Pengaturan</div>
+        <div class="adm-nav-label">Pengaturan</div>
         <div class="adm-nav-list">
           <button type="button" class="adm-nav-btn active" data-tab="tab-hero">
-            <span class="adm-nav-icon">🏠</span><span>Beranda &amp; Hero</span>
+            <svg class="adm-ico" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
+            <span>Beranda &amp; Hero</span>
           </button>
           <button type="button" class="adm-nav-btn" data-tab="tab-kontak">
-            <span class="adm-nav-icon">📞</span><span>Kontak &amp; Sosmed</span>
+            <svg class="adm-ico" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            <span>Kontak &amp; Sosmed</span>
           </button>
           <button type="button" class="adm-nav-btn" data-tab="tab-teks">
-            <span class="adm-nav-icon">✏️</span><span>Teks &amp; Statistik</span>
+            <svg class="adm-ico" viewBox="0 0 24 24"><path d="M4 7V4h16v3"/><path d="M9 20h6"/><path d="M12 4v16"/></svg>
+            <span>Teks &amp; Statistik</span>
           </button>
           <button type="button" class="adm-nav-btn" data-tab="tab-katalog">
-            <span class="adm-nav-icon">🎨</span><span>Katalog Tema</span>
+            <svg class="adm-ico" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+            <span>Katalog Tema</span>
           </button>
           <button type="button" class="adm-nav-btn" data-tab="tab-clients">
-            <span class="adm-nav-icon">💌</span><span>Link Klien &amp; Tamu</span>
+            <svg class="adm-ico" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+            <span>Link Klien &amp; Tamu</span>
           </button>
           <button type="button" class="adm-nav-btn" data-tab="tab-konten">
-            <span class="adm-nav-icon">💬</span><span>Testimoni &amp; FAQ</span>
+            <svg class="adm-ico" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            <span>Testimoni &amp; FAQ</span>
           </button>
         </div>
 
         <div class="adm-sidebar-footer">
-          <a href="../generator/" target="_blank" class="adm-btn adm-btn-sm">Generator Nama Tamu ↗</a>
-          <button type="button" class="adm-btn adm-btn-sm" id="downloadDataJsBtn">Unduh Backup Data ↓</button>
+          <a href="../generator/" target="_blank" class="adm-btn adm-btn-sm" style="justify-content:space-between;">
+            <span>Generator Tamu</span>
+            <svg class="adm-ico adm-ico-sm" viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+          </a>
+          <button type="button" class="adm-btn adm-btn-sm" id="downloadDataJsBtn" style="justify-content:space-between;">
+            <span>Unduh Backup Data</span>
+            <svg class="adm-ico adm-ico-sm" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          </button>
         </div>
       </aside>
 
       <!-- MAIN PANELS -->
       <main class="adm-main">
         <div class="adm-banner" id="cmsSetupBanner" hidden>
+          <svg class="adm-ico" style="margin-top:2px;" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
           <span id="cmsSetupBannerText"></span>
         </div>
 
@@ -406,14 +451,14 @@ import UndangkaLogo from '../components/UndangkaLogo.astro';
         <section class="adm-panel" id="tab-hero">
           <div class="adm-page-head">
             <h1>Beranda &amp; Hero Utama</h1>
-            <p>Atur nama brand, warna tampilan default pengunjung, dan judul besar di bagian paling atas website.</p>
+            <p>Atur nama brand, warna tampilan default pengunjung, dan judul besar di bagian atas website.</p>
           </div>
 
           <div class="adm-card">
             <div class="adm-card-head">
               <div>
                 <h2>Identitas Brand &amp; Mode Default</h2>
-                <p>Tampil di logo navbar, footer, dan mode warna awal saat pengunjung baru membuka website.</p>
+                <p>Tampil di navbar, footer, dan menentukan mode warna awal bagi pengunjung baru.</p>
               </div>
             </div>
             <div class="adm-grid-3">
@@ -439,7 +484,7 @@ import UndangkaLogo from '../components/UndangkaLogo.astro';
             <div class="adm-card-head">
               <div>
                 <h2>Judul Besar &amp; Deskripsi Utama</h2>
-                <p>Teks pertama yang langsung dibaca calon pembeli saat membuka website Anda.</p>
+                <p>Teks utama yang pertama kali dibaca pengunjung di bagian atas beranda.</p>
               </div>
             </div>
             <div class="adm-grid-3">
@@ -452,7 +497,7 @@ import UndangkaLogo from '../components/UndangkaLogo.astro';
                 <input type="text" id="appHeroLine2" class="adm-input" placeholder="DIGITAL" />
               </div>
               <div class="adm-field">
-                <label class="adm-label" for="appHeroLine3">Judul Baris 3 (Berwarna)</label>
+                <label class="adm-label" for="appHeroLine3">Judul Baris 3 (Aksen)</label>
                 <input type="text" id="appHeroLine3" class="adm-input" placeholder="TERIMA BERES." />
               </div>
             </div>
@@ -467,7 +512,7 @@ import UndangkaLogo from '../components/UndangkaLogo.astro';
           </div>
 
           <div class="adm-save-row">
-            <p style="font-size:13px;">Sudah selesai mengedit bagian Beranda?</p>
+            <p style="font-size:13px;">Simpan perubahan agar langsung tampil di halaman utama.</p>
             <button type="button" class="adm-btn adm-btn-primary" data-quick-save>Simpan Perubahan</button>
           </div>
         </section>
@@ -476,33 +521,33 @@ import UndangkaLogo from '../components/UndangkaLogo.astro';
         <section class="adm-panel" id="tab-kontak" hidden>
           <div class="adm-page-head">
             <h1>Kontak &amp; Media Sosial</h1>
-            <p>Nomor WhatsApp di sini otomatis dipakai oleh semua tombol "Pesan via WA" dan ikon WhatsApp mengambang.</p>
+            <p>Nomor WhatsApp di sini dipakai oleh seluruh tombol pesan dan ikon WhatsApp mengambang.</p>
           </div>
 
           <div class="adm-card">
             <div class="adm-card-head">
               <div>
                 <h2>Nomor WhatsApp &amp; Informasi Studio</h2>
-                <p>Pastikan nomor WhatsApp diawali angka 62 tanpa spasi atau tanda +.</p>
+                <p>Gunakan awalan 62 tanpa spasi atau tanda + untuk nomor WhatsApp.</p>
               </div>
             </div>
             <div class="adm-grid-2">
               <div class="adm-field">
-                <label class="adm-label" for="cfgWaNumber">Nomor WhatsApp Admin (Format 628...)</label>
+                <label class="adm-label" for="cfgWaNumber">Nomor WhatsApp Admin (628...)</label>
                 <input type="text" id="cfgWaNumber" class="adm-input" placeholder="6281234567890" />
-                <p class="adm-hint">Contoh: 6285212345678 (bukan 0852...)</p>
+                <p class="adm-hint">Contoh: 6285212345678</p>
               </div>
               <div class="adm-field">
-                <label class="adm-label" for="cfgWaDisplay">Format Tampilan Nomor di Footer</label>
+                <label class="adm-label" for="cfgWaDisplay">Tampilan Nomor di Footer</label>
                 <input type="text" id="cfgWaDisplay" class="adm-input" placeholder="+62 812-3456-7890" />
-                <p class="adm-hint">Teks yang terlihat oleh pengunjung di bagian bawah website.</p>
+                <p class="adm-hint">Format yang terlihat oleh pengunjung di bagian bawah website.</p>
               </div>
               <div class="adm-field">
                 <label class="adm-label" for="cfgEmail">Email Studio</label>
                 <input type="text" id="cfgEmail" class="adm-input" placeholder="halo@undangka.id" />
               </div>
               <div class="adm-field">
-                <label class="adm-label" for="cfgLocation">Kota / Alamat Singkat</label>
+                <label class="adm-label" for="cfgLocation">Kota / Lokasi Studio</label>
                 <input type="text" id="cfgLocation" class="adm-input" placeholder="Makassar, Indonesia" />
               </div>
             </div>
@@ -512,7 +557,7 @@ import UndangkaLogo from '../components/UndangkaLogo.astro';
             <div class="adm-card-head">
               <div>
                 <h2>Tautan Media Sosial</h2>
-                <p>Masukkan alamat lengkap profil Instagram &amp; TikTok Anda (isi <code>#</code> jika belum dipakai).</p>
+                <p>Masukkan URL lengkap profil Instagram dan TikTok (isi <code>#</code> jika belum digunakan).</p>
               </div>
             </div>
             <div class="adm-grid-2">
@@ -528,7 +573,7 @@ import UndangkaLogo from '../components/UndangkaLogo.astro';
           </div>
 
           <div class="adm-save-row">
-            <p style="font-size:13px;">Klik simpan agar nomor WA &amp; sosmed langsung berubah di website.</p>
+            <p style="font-size:13px;">Simpan perubahan kontak dan media sosial ke website.</p>
             <button type="button" class="adm-btn adm-btn-primary" data-quick-save>Simpan Perubahan</button>
           </div>
         </section>
@@ -537,14 +582,14 @@ import UndangkaLogo from '../components/UndangkaLogo.astro';
         <section class="adm-panel" id="tab-teks" hidden>
           <div class="adm-page-head">
             <h1>Teks Website &amp; Angka Statistik</h1>
-            <p>Ubah kalimat ajakan di katalog, banner CTA bawah, footer, dan 4 kartu angka keunggulan studio.</p>
+            <p>Ubah kalimat ajakan katalog, banner bawah, catatan footer, dan 4 kartu angka keunggulan.</p>
           </div>
 
           <div class="adm-card">
             <div class="adm-card-head">
               <div>
                 <h2>4 Kartu Statistik Keunggulan</h2>
-                <p>Tampil berjejer tepat di bawah bagian Hero halaman utama.</p>
+                <p>Tampil berjejer di bawah bagian Hero beranda.</p>
               </div>
             </div>
             <div class="adm-grid-2" id="cmsMetricsEditor"></div>
@@ -589,7 +634,7 @@ import UndangkaLogo from '../components/UndangkaLogo.astro';
           </div>
 
           <div class="adm-save-row">
-            <p style="font-size:13px;">Simpan perubahan teks &amp; statistik ke website utama.</p>
+            <p style="font-size:13px;">Simpan perubahan teks dan statistik ke website.</p>
             <button type="button" class="adm-btn adm-btn-primary" data-quick-save>Simpan Perubahan</button>
           </div>
         </section>
@@ -598,7 +643,7 @@ import UndangkaLogo from '../components/UndangkaLogo.astro';
         <section class="adm-panel" id="tab-katalog" hidden>
           <div class="adm-page-head">
             <h1>Katalog Tema Undangan</h1>
-            <p>Kelola daftar tema yang muncul di halaman depan. Klik <strong>Edit</strong> pada tema untuk mengubah judul, badge, atau kategori.</p>
+            <p>Kelola daftar tema yang tampil di beranda. Pilih Edit pada kartu tema untuk memperbarui detailnya.</p>
           </div>
 
           <div class="adm-split">
@@ -606,7 +651,7 @@ import UndangkaLogo from '../components/UndangkaLogo.astro';
               <div class="adm-card-head">
                 <div>
                   <h2 id="formTitleHeading">Tambah Tema Baru</h2>
-                  <p id="formModeLabel">Isi form lalu klik simpan</p>
+                  <p id="formModeLabel">Lengkapi data tema lalu simpan</p>
                 </div>
               </div>
 
@@ -625,13 +670,13 @@ import UndangkaLogo from '../components/UndangkaLogo.astro';
 
                 <div class="adm-field">
                   <label class="adm-label" for="themeTitle">Nama Tema</label>
-                  <input type="text" id="themeTitle" class="adm-input" placeholder="Contoh: Ivory Blossom" required />
+                  <input type="text" id="themeTitle" class="adm-input" placeholder="Ivory Blossom" required />
                 </div>
 
                 <div class="adm-grid-2">
                   <div class="adm-field">
                     <label class="adm-label" for="themeBadge">Label Badge</label>
-                    <input type="text" id="themeBadge" class="adm-input" placeholder="TERBARU / FAVORIT" />
+                    <input type="text" id="themeBadge" class="adm-input" placeholder="TERBARU" />
                   </div>
                   <div class="adm-field">
                     <label class="adm-label" for="themeRating">Rating</label>
@@ -641,13 +686,13 @@ import UndangkaLogo from '../components/UndangkaLogo.astro';
 
                 <div class="adm-field">
                   <label class="adm-label" for="themeThumbnail">Gambar Cover / Thumbnail</label>
-                  <input type="file" id="themeThumbFile" accept="image/*" class="adm-input" style="margin-bottom:6px;padding:7px;" />
+                  <input type="file" id="themeThumbFile" accept="image/*" class="adm-input" style="margin-bottom:6px;padding:6px;" />
                   <input type="text" id="themeThumbnail" class="adm-input" placeholder="templates/nama-tema/assets/thumb-showcase.png" />
                 </div>
 
                 <div class="adm-field">
-                  <label class="adm-label" for="themePreviewUrl">Alamat File HTML Template</label>
-                  <input type="file" id="themeHtmlFile" accept=".html,.htm" class="adm-input" style="margin-bottom:6px;padding:7px;" />
+                  <label class="adm-label" for="themePreviewUrl">File HTML Template</label>
+                  <input type="file" id="themeHtmlFile" accept=".html,.htm" class="adm-input" style="margin-bottom:6px;padding:6px;" />
                   <input type="text" id="themePreviewUrl" class="adm-input" placeholder="templates/nama-tema/index.html" />
                 </div>
 
@@ -658,7 +703,7 @@ import UndangkaLogo from '../components/UndangkaLogo.astro';
 
                 <div style="display:flex;gap:8px;margin-top:12px;">
                   <button type="submit" class="adm-btn adm-btn-primary adm-btn-block" id="submitThemeBtn">
-                    <span>+ Tambah ke Katalog</span>
+                    <span>Tambah ke Katalog</span>
                   </button>
                   <button type="button" class="adm-btn" id="cancelEditBtn" hidden>Batal</button>
                 </div>
@@ -683,7 +728,7 @@ import UndangkaLogo from '../components/UndangkaLogo.astro';
         <section class="adm-panel" id="tab-clients" hidden>
           <div class="adm-page-head">
             <h1>Link Undangan Klien (/u/slug) &amp; Nama Tamu</h1>
-            <p>Buat link khusus per pasangan (contoh: <code>undangka.my.id/u/rafa-nadia</code>). Preview gambar WhatsApp dan nama tamu <code>?to=Nama+Tamu</code> otomatis aktif.</p>
+            <p>Buat tautan khusus per pasangan seperti <code>/u/rafa-nadia</code> dengan preview WhatsApp dan dukungan <code>?to=Nama+Tamu</code>.</p>
           </div>
 
           <div class="adm-split">
@@ -691,7 +736,7 @@ import UndangkaLogo from '../components/UndangkaLogo.astro';
               <div class="adm-card-head">
                 <div>
                   <h2 id="clientFormHeading">Buat Link Klien Baru</h2>
-                  <p id="clientFormModeLabel">Pilih tema dulu agar template &amp; gambar WA terisi otomatis</p>
+                  <p id="clientFormModeLabel">Pilih tema untuk mengisi template dan gambar preview otomatis</p>
                 </div>
               </div>
 
@@ -707,7 +752,7 @@ import UndangkaLogo from '../components/UndangkaLogo.astro';
                   <div class="adm-field">
                     <label class="adm-label" for="clSlug">2. Nama Link (/u/...)</label>
                     <input type="text" id="clSlug" class="adm-input" placeholder="rafa-nadia" required />
-                    <p class="adm-hint">Huruf kecil &amp; tanda strip saja.</p>
+                    <p class="adm-hint">Huruf kecil dan tanda strip saja.</p>
                   </div>
                   <div class="adm-field">
                     <label class="adm-label" for="clCouple">3. Nama Pasangan</label>
@@ -748,7 +793,7 @@ import UndangkaLogo from '../components/UndangkaLogo.astro';
 
                 <div style="display:flex;gap:8px;">
                   <button type="submit" class="adm-btn adm-btn-primary adm-btn-block" id="submitClientBtn">
-                    <span>+ Simpan Link Klien</span>
+                    <span>Simpan Link Klien</span>
                   </button>
                   <button type="button" class="adm-btn" id="cancelClientEditBtn" hidden>Batal</button>
                 </div>
@@ -759,7 +804,7 @@ import UndangkaLogo from '../components/UndangkaLogo.astro';
               <div class="adm-card-head">
                 <div>
                   <h2>Daftar Link Klien Aktif (<span id="cmsClientCount">0</span>)</h2>
-                  <p>Klik <strong>Generator Tamu ↗</strong> untuk membuat link personal per tamu.</p>
+                  <p>Gunakan Generator Tamu untuk membuat tautan personal per nama tamu.</p>
                 </div>
               </div>
               <div id="cmsClientsContainer"></div>
@@ -771,7 +816,7 @@ import UndangkaLogo from '../components/UndangkaLogo.astro';
         <section class="adm-panel" id="tab-konten" hidden>
           <div class="adm-page-head">
             <h1>Testimoni, Kategori &amp; FAQ</h1>
-            <p>Kelola ulasan pelanggan, daftar kategori filter katalog, dan pertanyaan umum (FAQ).</p>
+            <p>Kelola ulasan pelanggan, kategori filter katalog, dan daftar pertanyaan umum.</p>
           </div>
 
           <div class="adm-card">
@@ -791,7 +836,10 @@ import UndangkaLogo from '../components/UndangkaLogo.astro';
               <div>
                 <h2>Testimoni Pelanggan (<span id="cmsReviewCount">0</span>)</h2>
               </div>
-              <button type="button" class="adm-btn adm-btn-sm" id="addReviewBtn">+ Tambah Testimoni</button>
+              <button type="button" class="adm-btn adm-btn-sm" id="addReviewBtn">
+                <svg class="adm-ico adm-ico-sm" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                <span>Tambah Testimoni</span>
+              </button>
             </div>
             <div id="cmsReviewsEditor"></div>
           </div>
@@ -799,15 +847,18 @@ import UndangkaLogo from '../components/UndangkaLogo.astro';
           <div class="adm-card">
             <div class="adm-card-head">
               <div>
-                <h2>Pertanyaan yang Sering Diajukan / FAQ (<span id="cmsFaqCount">0</span>)</h2>
+                <h2>Pertanyaan Umum / FAQ (<span id="cmsFaqCount">0</span>)</h2>
               </div>
-              <button type="button" class="adm-btn adm-btn-sm" id="addFaqBtn">+ Tambah FAQ</button>
+              <button type="button" class="adm-btn adm-btn-sm" id="addFaqBtn">
+                <svg class="adm-ico adm-ico-sm" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                <span>Tambah FAQ</span>
+              </button>
             </div>
             <div id="cmsFaqEditor"></div>
           </div>
 
           <div class="adm-save-row">
-            <p style="font-size:13px;">Jangan lupa simpan setelah mengedit testimoni atau FAQ.</p>
+            <p style="font-size:13px;">Simpan setelah selesai memperbarui testimoni atau FAQ.</p>
             <button type="button" class="adm-btn adm-btn-primary" data-quick-save>Simpan Perubahan</button>
           </div>
         </section>
@@ -815,7 +866,10 @@ import UndangkaLogo from '../components/UndangkaLogo.astro';
     </div>
   </div>
 
-  <div class="adm-toast" id="cmsToast" hidden>✓ Perubahan berhasil disimpan!</div>
+  <div class="adm-toast" id="cmsToast" hidden>
+    <span id="cmsToastIcon"></span>
+    <span id="cmsToastText">Perubahan berhasil disimpan.</span>
+  </div>
 
   <script is:inline src="../js/themes-data.js"></script>
   <script is:inline>
@@ -826,9 +880,15 @@ import UndangkaLogo from '../components/UndangkaLogo.astro';
       let isAuthenticated = true;
       let statusMeta = {};
 
-      // =========================================================================
-      // LIGHT / DARK THEME TOGGLE (SYNCED WITH MAIN WEBSITE)
-      // =========================================================================
+      // SVG Icon strings (Lucide-style 1.75px stroke, zero emojis)
+      const ICON_SUN = '<svg class="adm-ico adm-ico-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>';
+      const ICON_MOON = '<svg class="adm-ico adm-ico-sm" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>';
+      const ICON_CHECK = '<svg class="adm-ico adm-ico-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>';
+      const ICON_ALERT = '<svg class="adm-ico adm-ico-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>';
+      const ICON_EXT = '<svg class="adm-ico adm-ico-sm" viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>';
+      const ICON_STAR = '<svg class="adm-ico adm-ico-sm" style="width:12px;height:12px;vertical-align:-1px;" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>';
+
+      // LIGHT / DARK THEME TOGGLE
       function applyUiTheme(mode) {
         const clean = mode === "light" ? "light" : "dark";
         document.documentElement.setAttribute("data-theme", clean);
@@ -837,11 +897,11 @@ import UndangkaLogo from '../components/UndangkaLogo.astro';
           const icon = btn.querySelector("[data-theme-icon]");
           const label = btn.querySelector("[data-theme-label]");
           if (clean === "light") {
-            if (icon) icon.textContent = "🌙";
-            if (label) label.textContent = "Mode Gelap";
+            if (icon) icon.innerHTML = ICON_MOON;
+            if (label) label.textContent = "Gelap";
           } else {
-            if (icon) icon.textContent = "☀️";
-            if (label) label.textContent = "Mode Terang";
+            if (icon) icon.innerHTML = ICON_SUN;
+            if (label) label.textContent = "Terang";
           }
         });
       }
@@ -856,9 +916,6 @@ import UndangkaLogo from '../components/UndangkaLogo.astro';
         });
       });
 
-      // =========================================================================
-      // STATE & HELPERS
-      // =========================================================================
       const DEFAULT_APPEARANCE = {
         brandName: "UNDANGKA",
         brandBadge: "STUDIO",
@@ -941,7 +998,8 @@ import UndangkaLogo from '../components/UndangkaLogo.astro';
       let toastTimer = null;
       function showToast(msg, isError = false) {
         const t = document.getElementById("cmsToast");
-        t.textContent = msg;
+        document.getElementById("cmsToastIcon").innerHTML = isError ? ICON_ALERT : ICON_CHECK;
+        document.getElementById("cmsToastText").textContent = msg;
         t.classList.toggle("error", Boolean(isError));
         t.hidden = false;
         clearTimeout(toastTimer);
@@ -950,6 +1008,7 @@ import UndangkaLogo from '../components/UndangkaLogo.astro';
 
       function updateModeUI() {
         const badge = document.getElementById("cmsModeBadge");
+        const badgeText = document.getElementById("cmsModeText");
         const logoutBtn = document.getElementById("logoutAdminBtn");
         const setupBanner = document.getElementById("cmsSetupBanner");
         const setupBannerText = document.getElementById("cmsSetupBannerText");
@@ -961,24 +1020,22 @@ import UndangkaLogo from '../components/UndangkaLogo.astro';
         if (serverMode === "vercel-github") {
           logoutBtn.hidden = !isAuthenticated;
           if (statusMeta.writable) {
-            badge.textContent = "● Online (Vercel Live)";
+            badgeText.textContent = "Online · Vercel Live";
           } else {
-            badge.textContent = "● GITHUB_TOKEN Belum Diatur";
+            badgeText.textContent = "GITHUB_TOKEN belum diatur";
             badge.classList.add("warn");
             setupBanner.hidden = false;
             setupBannerText.innerHTML =
               "<strong>Mode Baca-Saja:</strong> Tambahkan <code>GITHUB_TOKEN</code> di Vercel → Settings → Environment Variables lalu klik <strong>Redeploy</strong> agar perubahan tersimpan permanen.";
           }
         } else if (serverMode === "astro") {
-          badge.textContent = "● Server Lokal (Astro)";
-        } else if (serverMode === "php") {
-          badge.textContent = "● Server Lokal (PHP)";
+          badgeText.textContent = "Lokal · Astro Dev";
         } else {
-          badge.textContent = "● Preview Lokal";
+          badgeText.textContent = "Preview Lokal";
           badge.classList.add("warn");
           setupBanner.hidden = false;
           setupBannerText.innerHTML =
-            "Anda sedang membuka versi statis lokal (disimpan di browser ini). Untuk menyimpan permanen online, buka <code>/admin/</code> lewat domain Vercel Anda.";
+            "Anda sedang membuka versi statis lokal (tersimpan di browser ini). Untuk simpan permanen online, buka <code>/admin/</code> lewat domain Vercel Anda.";
         }
       }
 
@@ -1000,7 +1057,7 @@ import UndangkaLogo from '../components/UndangkaLogo.astro';
           if (!statusMeta.hasGitHubToken) missing.push("<code>GITHUB_TOKEN</code>");
           hintBox.innerHTML =
             `<strong>Pengaturan Awal Vercel:</strong> Variabel ${missing.join(" &amp; ")} belum aktif di Vercel.<br/>` +
-            `Tambahkan di <strong>Project Settings → Environment Variables</strong>, lalu buka tab <strong>Deployments → ⋯ → Redeploy</strong>.`;
+            `Tambahkan di <strong>Project Settings → Environment Variables</strong>, lalu buka tab <strong>Deployments → Redeploy</strong>.`;
           hintBox.hidden = false;
         } else {
           hintBox.hidden = true;
@@ -1078,7 +1135,7 @@ import UndangkaLogo from '../components/UndangkaLogo.astro';
             hideLoginGate();
             updateModeUI();
             await hydrateFromLiveServer();
-            showToast("✓ Berhasil login ke Dashboard Admin!");
+            showToast("Berhasil masuk ke Dashboard Admin.");
           } else {
             errBox.textContent = (data && data.error) || "Password admin salah.";
             errBox.hidden = false;
@@ -1126,8 +1183,8 @@ import UndangkaLogo from '../components/UndangkaLogo.astro';
               if (!silent) {
                 showToast(
                   serverMode === "vercel-github"
-                    ? "✓ Tersimpan permanen & langsung tayang di website!"
-                    : "✓ Tersimpan ke file proyek lokal!"
+                    ? "Tersimpan permanen dan langsung tayang di website."
+                    : "Tersimpan ke file proyek lokal."
                 );
               }
               return true;
@@ -1150,7 +1207,7 @@ import UndangkaLogo from '../components/UndangkaLogo.astro';
         }
 
         markDirty(false);
-        if (!silent) showToast("✓ Tersimpan di browser lokal!");
+        if (!silent) showToast("Tersimpan di browser lokal.");
         return true;
       }
 
@@ -1165,7 +1222,7 @@ import UndangkaLogo from '../components/UndangkaLogo.astro';
         a.download = "themes-data.js";
         a.click();
         URL.revokeObjectURL(url);
-        showToast("✓ File backup themes-data.js berhasil diunduh!");
+        showToast("File backup themes-data.js berhasil diunduh.");
       }
 
       const APP_ROOT = window.location.pathname.replace(/\/admin(\/index\.html|\/)?$/i, "/");
@@ -1177,9 +1234,7 @@ import UndangkaLogo from '../components/UndangkaLogo.astro';
         return `${APP_ROOT}${clean}`;
       }
 
-      // =========================================================================
       // RENDER EDITORS
-      // =========================================================================
       function renderAppearanceAndContactEditor() {
         const sa = state.siteAppearance || DEFAULT_APPEARANCE;
         document.getElementById("appBrandName").value = sa.brandName || "UNDANGKA";
@@ -1272,15 +1327,17 @@ import UndangkaLogo from '../components/UndangkaLogo.astro';
                     ${!t.thumbnail ? `<small style="color:var(--adm-muted);">${escHtml(t.id)}</small>` : ""}
                   </div>
                   <div style="margin-top:10px;">
-                    <div style="display:flex;justify-content:space-between;font-size:11.5px;color:var(--adm-muted);font-weight:600;">
+                    <div style="display:flex;justify-content:space-between;align-items:center;font-size:11.5px;color:var(--adm-muted);font-weight:500;">
                       <span>${escHtml(t.id)} · ${escHtml(t.category)}</span>
-                      <span>★ ${escHtml(t.rating || "5.0")}</span>
+                      <span style="display:inline-flex;align-items:center;gap:3px;">${ICON_STAR} ${escHtml(t.rating || "5.0")}</span>
                     </div>
-                    <strong style="display:block;font-size:14.5px;color:var(--adm-text);margin-top:3px;">${escHtml(t.title)}</strong>
+                    <strong style="display:block;font-size:13.5px;color:var(--adm-text);margin-top:3px;">${escHtml(t.title)}</strong>
                   </div>
                 </div>
                 <div style="display:flex;gap:6px;flex-wrap:wrap;">
-                  <a href="${escAttr(pvHref)}" target="_blank" rel="noopener noreferrer" class="adm-btn adm-btn-sm">Preview ↗</a>
+                  <a href="${escAttr(pvHref)}" target="_blank" rel="noopener noreferrer" class="adm-btn adm-btn-sm">
+                    <span>Preview</span>${ICON_EXT}
+                  </a>
                   <button type="button" class="adm-btn adm-btn-sm" style="flex:1;" data-edit-idx="${idx}">Edit</button>
                   <button type="button" class="adm-btn adm-btn-danger adm-btn-sm" data-del-idx="${idx}">Hapus</button>
                 </div>
@@ -1307,7 +1364,7 @@ import UndangkaLogo from '../components/UndangkaLogo.astro';
         if (!t) return;
         document.getElementById("editThemeIndex").value = String(idx);
         document.getElementById("formTitleHeading").textContent = `Edit Tema (${t.id})`;
-        document.getElementById("formModeLabel").textContent = "Ubah data lalu klik Update Tema";
+        document.getElementById("formModeLabel").textContent = "Perbarui detail tema lalu simpan";
         document.getElementById("themeId").value = t.id || "";
         document.getElementById("themeCategory").value = t.category || state.categories[1] || "";
         document.getElementById("themeTitle").value = t.title || "";
@@ -1324,11 +1381,11 @@ import UndangkaLogo from '../components/UndangkaLogo.astro';
         document.getElementById("themeForm").reset();
         document.getElementById("editThemeIndex").value = "-1";
         document.getElementById("formTitleHeading").textContent = "Tambah Tema Baru";
-        document.getElementById("formModeLabel").textContent = "Isi form lalu klik simpan";
+        document.getElementById("formModeLabel").textContent = "Lengkapi data tema lalu simpan";
         const nextNum = String(state.themes.length + 1).padStart(2, "0");
         document.getElementById("themeId").value = `TM-${nextNum}`;
         document.getElementById("themeRating").value = "5.0";
-        document.getElementById("submitThemeBtn").querySelector("span").textContent = "+ Tambah ke Katalog";
+        document.getElementById("submitThemeBtn").querySelector("span").textContent = "Tambah ke Katalog";
         document.getElementById("cancelEditBtn").hidden = true;
       }
 
@@ -1418,8 +1475,8 @@ import UndangkaLogo from '../components/UndangkaLogo.astro';
         document.getElementById("editClientIndex").value = "-1";
         document.getElementById("clOgImage").value = "/og-default.jpg";
         document.getElementById("clientFormHeading").textContent = "Buat Link Klien Baru";
-        document.getElementById("clientFormModeLabel").textContent = "Pilih tema dulu agar template & gambar WA terisi otomatis";
-        document.getElementById("submitClientBtn").querySelector("span").textContent = "+ Simpan Link Klien";
+        document.getElementById("clientFormModeLabel").textContent = "Pilih tema untuk mengisi template dan gambar preview otomatis";
+        document.getElementById("submitClientBtn").querySelector("span").textContent = "Simpan Link Klien";
         document.getElementById("cancelClientEditBtn").hidden = true;
       }
 
@@ -1428,7 +1485,7 @@ import UndangkaLogo from '../components/UndangkaLogo.astro';
         if (!c) return;
         document.getElementById("editClientIndex").value = String(idx);
         document.getElementById("clientFormHeading").textContent = `Edit Link /u/${c.slug}`;
-        document.getElementById("clientFormModeLabel").textContent = "Ubah data klien lalu simpan";
+        document.getElementById("clientFormModeLabel").textContent = "Perbarui data klien lalu simpan";
         document.getElementById("clSlug").value = c.slug || "";
         document.getElementById("clCouple").value = c.coupleName || "";
         document.getElementById("clDate").value = c.eventDate || "";
@@ -1446,7 +1503,7 @@ import UndangkaLogo from '../components/UndangkaLogo.astro';
         document.getElementById("cmsClientCount").textContent = state.clients.length;
 
         if (!state.clients.length) {
-          box.innerHTML = `<div class="adm-empty"><p>Belum ada link klien. Isi formulir di samping untuk membuat link <code>/u/nama-pasangan</code>.</p></div>`;
+          box.innerHTML = `<div class="adm-empty"><p>Belum ada link klien. Isi formulir di samping untuk membuat tautan <code>/u/nama-pasangan</code>.</p></div>`;
           return;
         }
 
@@ -1459,13 +1516,13 @@ import UndangkaLogo from '../components/UndangkaLogo.astro';
             return `
             <div class="adm-sub-card" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
               <div>
-                <div style="font-size:12px;font-weight:700;color:var(--adm-primary);">/u/${escHtml(c.slug)}</div>
-                <strong style="display:block;font-size:15.5px;color:var(--adm-text);margin-top:2px;">${escHtml(c.coupleName)}</strong>
+                <div style="font-size:12px;font-family:'JetBrains Mono',monospace;color:var(--adm-muted);">/u/${escHtml(c.slug)}</div>
+                <strong style="display:block;font-size:15px;color:var(--adm-text);margin-top:2px;">${escHtml(c.coupleName)}</strong>
                 <p style="font-size:12.5px;margin-top:2px;">${escHtml(c.eventDate)} · ${escHtml(c.venue)}</p>
               </div>
               <div style="display:flex;gap:6px;flex-wrap:wrap;">
-                <a href="${escAttr(clientPath)}" target="_blank" class="adm-btn adm-btn-sm">Buka ↗</a>
-                <a href="${escAttr(genUrl)}" target="_blank" class="adm-btn adm-btn-primary adm-btn-sm">Generator Tamu ↗</a>
+                <a href="${escAttr(clientPath)}" target="_blank" class="adm-btn adm-btn-sm"><span>Buka</span>${ICON_EXT}</a>
+                <a href="${escAttr(genUrl)}" target="_blank" class="adm-btn adm-btn-primary adm-btn-sm"><span>Generator Tamu</span>${ICON_EXT}</a>
                 <button type="button" class="adm-btn adm-btn-sm" data-copy-client="${escAttr(fullUrl)}">Salin</button>
                 <button type="button" class="adm-btn adm-btn-sm" data-edit-client="${idx}">Edit</button>
                 <button type="button" class="adm-btn adm-btn-danger adm-btn-sm" data-del-client="${idx}">Hapus</button>
@@ -1477,7 +1534,7 @@ import UndangkaLogo from '../components/UndangkaLogo.astro';
         box.querySelectorAll("[data-copy-client]").forEach((btn) => {
           btn.addEventListener("click", () => {
             navigator.clipboard?.writeText(btn.getAttribute("data-copy-client"));
-            showToast("✓ Link undangan klien tersalin!");
+            showToast("Link undangan klien tersalin.");
           });
         });
         box.querySelectorAll("[data-edit-client]").forEach((btn) => {
@@ -1704,11 +1761,9 @@ import UndangkaLogo from '../components/UndangkaLogo.astro';
         renderFaqEditor();
       }
 
-      // Track unsaved edits
       document.querySelector(".adm-main").addEventListener("input", () => markDirty(true));
       document.querySelector(".adm-main").addEventListener("change", () => markDirty(true));
 
-      // Sidebar navigation
       document.querySelectorAll(".adm-nav-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
           document.querySelectorAll(".adm-nav-btn").forEach((b) => b.classList.remove("active"));
