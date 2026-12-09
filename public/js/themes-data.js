@@ -3,9 +3,9 @@
  */
 
 window.UNDANGANTA_CONFIG = {
-  "whatsappNumber": "6281234567890",
-  "whatsappDisplay": "+62 812-3456-7890",
-  "email": "halo@undangka.id",
+  "whatsappNumber": "6289504968511",
+  "whatsappDisplay": "+62 895-0496-8511",
+  "email": "undangka@gmail.com",
   "location": "Makassar, Indonesia",
   "instagramUrl": "#",
   "tiktokUrl": "#",
