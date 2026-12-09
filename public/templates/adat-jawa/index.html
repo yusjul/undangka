@@ -2031,6 +2031,76 @@
     .lb-close { top: 20px; right: 20px; }
     .lb-prev { left: 16px; top: 50%; transform: translateY(-50%); }
     .lb-next { right: 16px; top: 50%; transform: translateY(-50%); }
+  
+    /* === AESTHETIC HAIRLINE SCROLLBAR === */
+    #wishesList,
+    #wishList,
+    .wish-postcard-list,
+    .wish-list {
+      max-height: 360px;
+      overflow-y: auto;
+      padding-right: 8px;
+      overscroll-behavior: contain;
+      scroll-behavior: smooth;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(38, 72, 118, 0.30) transparent;
+    }
+    html,
+    body,
+    .invite-shell {
+      scrollbar-width: thin;
+      scrollbar-color: rgba(38, 72, 118, 0.30) transparent;
+    }
+    #wishesList::-webkit-scrollbar,
+    #wishList::-webkit-scrollbar,
+    .wish-postcard-list::-webkit-scrollbar,
+    .wish-list::-webkit-scrollbar,
+    html::-webkit-scrollbar,
+    body::-webkit-scrollbar,
+    .invite-shell::-webkit-scrollbar {
+      width: 4px;
+      height: 4px;
+    }
+    #wishesList::-webkit-scrollbar-track,
+    #wishList::-webkit-scrollbar-track,
+    .wish-postcard-list::-webkit-scrollbar-track,
+    .wish-list::-webkit-scrollbar-track,
+    html::-webkit-scrollbar-track,
+    body::-webkit-scrollbar-track,
+    .invite-shell::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    #wishesList::-webkit-scrollbar-thumb,
+    #wishList::-webkit-scrollbar-thumb,
+    .wish-postcard-list::-webkit-scrollbar-thumb,
+    .wish-list::-webkit-scrollbar-thumb,
+    html::-webkit-scrollbar-thumb,
+    body::-webkit-scrollbar-thumb,
+    .invite-shell::-webkit-scrollbar-thumb {
+      background: rgba(38, 72, 118, 0.30);
+      border-radius: 999px;
+      transition: background 0.2s ease;
+    }
+    #wishesList::-webkit-scrollbar-thumb:hover,
+    #wishList::-webkit-scrollbar-thumb:hover,
+    .wish-postcard-list::-webkit-scrollbar-thumb:hover,
+    .wish-list::-webkit-scrollbar-thumb:hover,
+    html::-webkit-scrollbar-thumb:hover,
+    body::-webkit-scrollbar-thumb:hover,
+    .invite-shell::-webkit-scrollbar-thumb:hover {
+      background: rgba(38, 72, 118, 0.56);
+    }
+    #wishesList::-webkit-scrollbar-button,
+    #wishList::-webkit-scrollbar-button,
+    .wish-postcard-list::-webkit-scrollbar-button,
+    .wish-list::-webkit-scrollbar-button,
+    html::-webkit-scrollbar-button,
+    body::-webkit-scrollbar-button,
+    .invite-shell::-webkit-scrollbar-button {
+      display: none;
+      width: 0;
+      height: 0;
+    }
   </style>
 </head>
 
