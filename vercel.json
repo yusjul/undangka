@@ -2,5 +2,15 @@
   "framework": "astro",
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
-  "trailingSlash": true
+  "trailingSlash": true,
+  "rewrites": [
+    {
+      "source": "/u/:slug",
+      "destination": "/api/u?slug=:slug"
+    },
+    {
+      "source": "/u/:slug/",
+      "destination": "/api/u?slug=:slug"
+    }
+  ]
 }

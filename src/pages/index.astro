@@ -26,8 +26,8 @@ import cmsData from '../data/cms.json';
         <span class="brand-emblem" aria-hidden="true">
           <UndangkaLogo uid="nav" />
         </span>
-        <span class="brand-wordmark chrome-text">UNDANGKA</span>
-        <span class="brand-badge">STUDIO</span>
+        <span class="brand-wordmark chrome-text" data-cms="brandName">{cmsData.siteAppearance?.brandName || "UNDANGKA"}</span>
+        <span class="brand-badge" data-cms="brandBadge">{cmsData.siteAppearance?.brandBadge || "STUDIO"}</span>
       </a>
 
       <ul class="nav-links">
@@ -54,19 +54,18 @@ import cmsData from '../data/cms.json';
     <section class="hero-section container">
       <div class="hero-copy">
         <h1 class="hero-headline">
-          <span class="chrome-text block-line">UNDANGAN</span>
-          <span class="chrome-text block-line">DIGITAL</span>
-          <span class="holo-text block-line">TERIMA BERES.</span>
+          <span class="chrome-text block-line" data-cms="heroLine1">{cmsData.siteAppearance?.heroLine1 || "UNDANGAN"}</span>
+          <span class="chrome-text block-line" data-cms="heroLine2">{cmsData.siteAppearance?.heroLine2 || "DIGITAL"}</span>
+          <span class="holo-text block-line" data-cms="heroLine3">{cmsData.siteAppearance?.heroLine3 || "TERIMA BERES."}</span>
         </h1>
 
-        <p class="hero-subtitle">
-          Cukup pilih tema favoritmu di katalog, lihat live preview, lalu pesan via WhatsApp.
-          Data &amp; foto langsung kami buatkan sampai rapi — kamu terima link siap sebar tanpa ribet.
+        <p class="hero-subtitle" data-cms="heroSubtitle">
+          {cmsData.siteAppearance?.heroSubtitle || "Cukup pilih tema favoritmu di katalog, lihat live preview, lalu pesan via WhatsApp. Data & foto langsung kami buatkan sampai rapi — kamu terima link siap sebar tanpa ribet."}
         </p>
 
         <div class="hero-cta-row">
           <a href="#katalog" class="btn-liquid-silver btn-lg">
-            <span>Lihat Katalog Tema</span>
+            <span data-cms="heroCtaText">{cmsData.siteAppearance?.heroCtaText || "Lihat Katalog Tema"}</span>
             <span aria-hidden="true">✦</span>
           </a>
         </div>
@@ -183,10 +182,9 @@ import cmsData from '../data/cms.json';
     <section id="katalog" class="katalog-section container">
       <div class="section-header-split">
         <div>
-          <h2 class="section-title chrome-text">PILIH TEMA, PREVIEW &amp; PESAN</h2>
-          <p class="section-subtitle">
-            Lihat live preview tema undangan di bawah ini. Jika sudah cocok, klik tombol
-            <strong>Pesan Tema</strong> agar tim kami yang buatkan untuk acaramu.
+          <h2 class="section-title chrome-text" data-cms="catalogTitle">{cmsData.siteAppearance?.catalogTitle || "PILIH TEMA, PREVIEW & PESAN"}</h2>
+          <p class="section-subtitle" data-cms="catalogSubtitle">
+            {cmsData.siteAppearance?.catalogSubtitle || "Lihat live preview tema undangan di bawah ini. Jika sudah cocok, klik tombol Pesan Tema agar tim kami yang buatkan untuk acaramu."}
           </p>
         </div>
       </div>
@@ -204,7 +202,7 @@ import cmsData from '../data/cms.json';
       <div class="custom-callout-bar">
         <div class="callout-left">
           <span class="callout-star" aria-hidden="true">✦</span>
-          <p>Punya konsep warna atau referensi undangan sendiri di luar katalog? Kirim contohnya, kami bantu buatkan!</p>
+          <p data-cms="customCalloutText">{cmsData.siteAppearance?.customCalloutText || "Punya konsep warna atau referensi undangan sendiri di luar katalog? Kirim contohnya, kami bantu buatkan!"}</p>
         </div>
         <a href="#" class="btn-ghost-chrome btn-sm" data-wa-order="Halo Admin Undangka, saya punya referensi desain undangan sendiri dan ingin konsultasi custom.">
           <span>Chat WhatsApp ↗</span>
@@ -365,11 +363,11 @@ import cmsData from '../data/cms.json';
         <span class="cta-star cta-star-left" aria-hidden="true">✦</span>
         <span class="cta-star cta-star-right holo" aria-hidden="true">✦</span>
 
-        <h2 class="final-cta-title chrome-text">
-          SUDAH NEMU TEMA FAVORITMU<br />DI KATALOG?
+        <h2 class="final-cta-title chrome-text" data-cms="ctaTitle">
+          {cmsData.siteAppearance?.ctaTitle || "SUDAH NEMU TEMA FAVORITMU DI KATALOG?"}
         </h2>
-        <p class="final-cta-desc">
-          Pesan sekarang via WhatsApp, kirim data acaramu ke admin, dan terima link undangan siap sebar tanpa ribet.
+        <p class="final-cta-desc" data-cms="ctaDesc">
+          {cmsData.siteAppearance?.ctaDesc || "Pesan sekarang via WhatsApp, kirim data acaramu ke admin, dan terima link undangan siap sebar tanpa ribet."}
         </p>
 
         <div class="final-cta-buttons">
@@ -389,21 +387,20 @@ import cmsData from '../data/cms.json';
           <span class="brand-emblem" aria-hidden="true">
             <UndangkaLogo uid="footer" />
           </span>
-          <span class="brand-wordmark chrome-text">UNDANGKA</span>
+          <span class="brand-wordmark chrome-text" data-cms="brandName">{cmsData.siteAppearance?.brandName || "UNDANGKA"}</span>
         </a>
-        <p class="footer-tagline">
-          Jasa pembuatan undangan digital terima beres. Pilih tema di katalog, preview langsung,
-          pesan via WA — kami kerjakan sampai rapi.
+        <p class="footer-tagline" data-cms="footerTagline">
+          {cmsData.siteAppearance?.footerTagline || "Jasa pembuatan undangan digital terima beres. Pilih tema di katalog, preview langsung, pesan via WA — kami kerjakan sampai rapi."}
         </p>
         <div class="footer-socials">
-          <a href="#" class="social-ig" aria-label="Instagram" title="Instagram">
+          <a href={cmsData.instagramUrl || "#"} target="_blank" rel="noopener noreferrer" class="social-ig" data-cms-href="instagramUrl" aria-label="Instagram" title="Instagram">
             <svg class="footer-social-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <rect x="2.75" y="2.75" width="18.5" height="18.5" rx="5.2" />
               <circle cx="12" cy="12" r="4.2" />
               <circle cx="17.5" cy="6.5" r="1.1" fill="currentColor" stroke="none" />
             </svg>
           </a>
-          <a href="#" class="social-tt" aria-label="TikTok" title="TikTok">
+          <a href={cmsData.tiktokUrl || "#"} target="_blank" rel="noopener noreferrer" class="social-tt" data-cms-href="tiktokUrl" aria-label="TikTok" title="TikTok">
             <svg class="footer-social-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48z" />
             </svg>
@@ -417,19 +414,19 @@ import cmsData from '../data/cms.json';
           <li>
             <a href="#" class="footer-contact-row" data-wa-order="Halo Admin Undangka!">
               <svg class="footer-contact-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z" /></svg>
-              <span>{cmsData.whatsappDisplay}</span>
+              <span data-cms-contact="whatsappDisplay">{cmsData.whatsappDisplay}</span>
             </a>
           </li>
           <li>
-            <a href={`mailto:${cmsData.email}`} class="footer-contact-row">
+            <a href={`mailto:${cmsData.email}`} class="footer-contact-row" data-cms-mailto="email">
               <svg class="footer-contact-svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5" /><path d="M3.5 6.5L12 13L20.5 6.5" /></svg>
-              <span>{cmsData.email}</span>
+              <span data-cms-contact="email">{cmsData.email}</span>
             </a>
           </li>
           <li>
             <span class="footer-contact-row">
               <svg class="footer-contact-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 1 1 13 0c0 5.4-6.5 11-6.5 11z" /><circle cx="12" cy="10" r="2.3" /></svg>
-              <span>{cmsData.location}</span>
+              <span data-cms-contact="location">{cmsData.location}</span>
             </span>
           </li>
         </ul>
@@ -437,7 +434,7 @@ import cmsData from '../data/cms.json';
     </div>
 
     <div class="container footer-bottom">
-      <span>© 2026 UNDANGKA STUDIO · JASA UNDANGAN DIGITAL TERIMA BERES.</span>
+      <span data-cms="footerCopyright">{cmsData.siteAppearance?.footerCopyright || "© 2026 UNDANGKA STUDIO · JASA UNDANGAN DIGITAL TERIMA BERES."}</span>
     </div>
   </footer>
 

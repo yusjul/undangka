@@ -10,6 +10,23 @@ window.UNDANGANTA_CONFIG = {
     "location": "Makassar, Indonesia",
     "instagramUrl": "#",
     "tiktokUrl": "#",
+    "siteAppearance": {
+        "brandName": "UNDANGKA",
+        "brandBadge": "STUDIO",
+        "defaultThemeMode": "dark",
+        "heroLine1": "UNDANGAN",
+        "heroLine2": "DIGITAL",
+        "heroLine3": "TERIMA BERES.",
+        "heroSubtitle": "Cukup pilih tema favoritmu di katalog, lihat live preview, lalu pesan via WhatsApp. Data & foto langsung kami buatkan sampai rapi — kamu terima link siap sebar tanpa ribet.",
+        "heroCtaText": "Lihat Katalog Tema",
+        "catalogTitle": "PILIH TEMA, PREVIEW & PESAN",
+        "catalogSubtitle": "Lihat live preview tema undangan di bawah ini. Jika sudah cocok, klik tombol Pesan Tema agar tim kami yang buatkan untuk acaramu.",
+        "customCalloutText": "Punya konsep warna atau referensi undangan sendiri di luar katalog? Kirim contohnya, kami bantu buatkan!",
+        "ctaTitle": "SUDAH NEMU TEMA FAVORITMU DI KATALOG?",
+        "ctaDesc": "Pesan sekarang via WhatsApp, kirim data acaramu ke admin, dan terima link undangan siap sebar tanpa ribet.",
+        "footerTagline": "Jasa pembuatan undangan digital terima beres. Pilih tema di katalog, preview langsung, pesan via WA — kami kerjakan sampai rapi.",
+        "footerCopyright": "© 2026 UNDANGKA STUDIO · JASA UNDANGAN DIGITAL TERIMA BERES."
+    },
     "metrics": [
         {
             "code": "[01]",

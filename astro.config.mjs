@@ -24,7 +24,18 @@ function undangantaCmsDevPlugin() {
         res.setHeader('Content-Type', 'application/json; charset=utf-8');
 
         if (action === 'status') {
-          res.end(JSON.stringify({ ok: true, mode: 'astro-dev-server', writable: true }));
+          res.end(JSON.stringify({ ok: true, mode: 'astro-dev-server', writable: true, authenticated: true, hasAdminPassword: false, hasGitHubToken: false }));
+          return;
+        }
+
+        if (action === 'public' && req.method === 'GET') {
+          try {
+            const raw = fs.existsSync(cmsJsonPath) ? JSON.parse(fs.readFileSync(cmsJsonPath, 'utf-8')) : {};
+            res.end(JSON.stringify({ ok: true, data: raw }));
+          } catch (err) {
+            res.statusCode = 500;
+            res.end(JSON.stringify({ ok: false, error: String(err) }));
+          }
           return;
         }
 

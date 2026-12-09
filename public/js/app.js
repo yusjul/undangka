@@ -748,7 +748,57 @@
     });
   }
 
+  function renderSiteAppearanceAndContacts() {
+    const appCfg = config.siteAppearance || {};
+    document.querySelectorAll("[data-cms]").forEach((el) => {
+      const key = el.getAttribute("data-cms");
+      if (key && typeof appCfg[key] === "string" && appCfg[key].trim() !== "") {
+        el.textContent = appCfg[key];
+      }
+    });
+    document.querySelectorAll("[data-cms-contact]").forEach((el) => {
+      const key = el.getAttribute("data-cms-contact");
+      if (key && typeof config[key] === "string" && config[key].trim() !== "") {
+        el.textContent = config[key];
+      }
+    });
+    document.querySelectorAll("[data-cms-mailto]").forEach((el) => {
+      const key = el.getAttribute("data-cms-mailto");
+      if (key && config[key]) el.setAttribute("href", `mailto:${config[key]}`);
+    });
+    document.querySelectorAll("[data-cms-href]").forEach((el) => {
+      const key = el.getAttribute("data-cms-href");
+      if (key && config[key]) {
+        const val = String(config[key]).trim();
+        el.setAttribute("href", val || "#");
+      }
+    });
+    // Respect CMS default theme mode if visitor has not manually picked a theme yet
+    try {
+      const userPicked = localStorage.getItem("UNDANGANTA_UI_THEME");
+      if (!userPicked && (appCfg.defaultThemeMode === "light" || appCfg.defaultThemeMode === "dark")) {
+        document.documentElement.setAttribute("data-theme", appCfg.defaultThemeMode);
+      }
+    } catch (e) {}
+  }
+
+  async function syncLiveCmsFromServer() {
+    if (window.location.protocol === "file:") return;
+    try {
+      const res = await fetch("/api/cms?action=public", { cache: "no-store" });
+      if (!res.ok) return;
+      const json = await res.json();
+      if (json && json.ok && json.data && typeof json.data === "object") {
+        config = Object.assign({}, config, json.data);
+        renderAll();
+      }
+    } catch (e) {
+      // Static local Laragon / offline mode: silently keep bundled themes-data.js
+    }
+  }
+
   function renderAll() {
+    renderSiteAppearanceAndContacts();
     bindWhatsAppLinks();
     renderMetrics();
     renderHeroPhoneSlot();
@@ -761,5 +811,6 @@
   document.addEventListener("DOMContentLoaded", () => {
     renderAll();
     initInteractions();
+    syncLiveCmsFromServer();
   });
 })();

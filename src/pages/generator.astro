@@ -106,6 +106,14 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   </div>
 
   <script is:inline>
+    (function prefillFromQuery() {
+      const params = new URLSearchParams(window.location.search);
+      const qUrl = params.get("url");
+      const qCouple = params.get("couple");
+      if (qUrl) document.getElementById("clientUrl").value = qUrl;
+      if (qCouple) document.getElementById("clientCouple").value = qCouple;
+    })();
+
     document.getElementById("generateLinksBtn").addEventListener("click", () => {
       const base = document.getElementById("clientUrl").value.trim().replace(/\/+$/, "");
       const couple = document.getElementById("clientCouple").value.trim() || "Kami";
