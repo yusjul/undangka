@@ -275,5 +275,16 @@ window.UNDANGANTA_CONFIG = {
       "answer": "Selesai dalam 1×24 jam setelah data lengkap. Revisi teks atau jadwal sebelum hari-H cukup chat admin via WhatsApp."
     }
   ],
-  "clients": []
+  "clients": [
+    {
+      "slug": "reski-fadiah",
+      "coupleName": "Reski & Fadiah",
+      "eventDate": "Sabtu, 28 Desember 2027",
+      "venue": "The Rinra Makassar",
+      "templateUrl": "templates/mocha-atelier/index.html",
+      "ogTitle": "The Wedding Reski & Fadiah",
+      "ogDescription": "Tanpa mengurangi rasa hormat, kami mengundang Saudara/i untuk berkenan hadir dalam acara yang akan kami selenggarakan. Kehadiran serta doa restu Saudara/i merupakan suatu kehormatan dan kebahagiaan bagi kami.",
+      "ogImage": "/templates/mocha-atelier/assets/og-share.jpg"
+    }
+  ]
 };
