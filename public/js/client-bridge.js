@@ -447,11 +447,61 @@
       ? c.galleryVideos.map(resolveUrl).filter(Boolean)
       : [];
     if (vidList.length) {
-      const vidEls = [...document.querySelectorAll("#videoSlideshow .vid-slide video")];
-      vidEls.forEach((v, i) => {
-        v.src = vidList[i % vidList.length];
-        v.load?.();
-      });
+      const vidViewport = document.querySelector("#videoSlideshow .video-viewport");
+      const vidTabs = document.getElementById("vidTabs");
+      const vidPrev = document.getElementById("vidPrevBtn");
+      const vidNext = document.getElementById("vidNextBtn");
+      const vidCounter = document.getElementById("vidCounterTxt");
+      const singleLbl = document.getElementById("vidSingleLabel");
+
+      if (vidList.length === 1) {
+        // Single video mode: show only 1 video and hide all slide arrows/tabs/counter
+        const slides = [...document.querySelectorAll("#videoSlideshow .vid-slide")];
+        slides.forEach((sl, i) => {
+          if (i === 0) {
+            sl.classList.add("is-active");
+            const v = sl.querySelector("video");
+            if (v) { v.src = vidList[0]; v.load?.(); v.play?.().catch(() => {}); }
+            const badge = sl.querySelector(".vid-top-badge");
+            if (badge) badge.style.display = "none";
+          } else {
+            sl.remove();
+          }
+        });
+        if (vidTabs) vidTabs.hidden = true;
+        if (vidPrev) vidPrev.hidden = true;
+        if (vidNext) vidNext.hidden = true;
+        if (vidCounter) vidCounter.hidden = true;
+        if (singleLbl) singleLbl.hidden = false;
+      } else if (vidViewport) {
+        // Multi-video mode: ensure enough slides & show slide controls
+        let slides = [...vidViewport.querySelectorAll(".vid-slide")];
+        const firstSlide = slides[0];
+        while (slides.length < vidList.length && firstSlide) {
+          const clone = firstSlide.cloneNode(true);
+          clone.classList.remove("is-active");
+          vidViewport.insertBefore(clone, vidPrev || null);
+          slides.push(clone);
+        }
+        slides.forEach((sl, i) => {
+          if (i < vidList.length) {
+            const v = sl.querySelector("video");
+            if (v) { v.src = vidList[i]; v.load?.(); }
+          } else {
+            sl.remove();
+          }
+        });
+        if (vidPrev) vidPrev.hidden = false;
+        if (vidNext) vidNext.hidden = false;
+        if (vidCounter) { vidCounter.hidden = false; vidCounter.textContent = `01 / ${String(vidList.length).padStart(2, "0")}`; }
+        if (singleLbl) singleLbl.hidden = true;
+        if (vidTabs) {
+          vidTabs.hidden = false;
+          vidTabs.innerHTML = vidList
+            .map((_, i) => `<button type="button" class="vid-tab-btn ${i === 0 ? "is-active" : ""}" data-vid-idx="${i}">Film 0${i + 1}</button>`)
+            .join("");
+        }
+      }
     }
   }
 

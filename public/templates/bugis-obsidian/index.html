@@ -34,6 +34,7 @@
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    [hidden] { display: none !important; }
     html { scroll-behavior: smooth; }
     body {
       background: var(--bg-deep);
@@ -1558,35 +1559,23 @@
           <h2 class="script-title">The Memorable Wedding Gallery</h2>
         </div>
 
-        <!-- 1. PORTRAIT CINEMA VIDEO SLIDESHOW -->
+        <!-- 1. PORTRAIT CINEMA VIDEO (SINGLE VIDEO — NO SLIDE CONTROLS WHEN 1 VIDEO) -->
         <div class="video-reel-bar" data-anim="bottom">
-          <span>Prewedding Video Reel</span>
-          <span id="vidCounterTxt">01 / 03</span>
+          <span>Prewedding Film</span>
+          <span id="vidCounterTxt" hidden>01 / 01</span>
         </div>
 
         <div class="video-slideshow-card" id="videoSlideshow" data-anim="bloom">
           <div class="video-viewport">
-            <div class="vid-slide is-active" data-vid-title="01 · Spotlight Lontara">
-              <span class="vid-top-badge"><i class="vid-live-dot"></i> 01 · Spotlight Lontara</span>
-              <video src="assets/video-slide-1.mp4" poster="assets/umbrella-couple.jpg" muted loop playsinline preload="metadata"></video>
+            <div class="vid-slide is-active" data-vid-title="Prewedding Film">
+              <video src="assets/prewedding-video.mp4" poster="assets/umbrella-couple.jpg" muted loop playsinline preload="metadata"></video>
             </div>
-            <div class="vid-slide" data-vid-title="02 · Golden Silhouette">
-              <span class="vid-top-badge"><i class="vid-live-dot"></i> 02 · Golden Silhouette</span>
-              <video src="assets/video-slide-2.mp4" poster="assets/gal-parasol.jpg" muted loop playsinline preload="metadata"></video>
-            </div>
-            <div class="vid-slide" data-vid-title="03 · Bosara &amp; Adat Bugis">
-              <span class="vid-top-badge"><i class="vid-live-dot"></i> 03 · Bosara &amp; Adat Bugis</span>
-              <video src="assets/video-slide-3.mp4" poster="assets/obsidian-seated.jpg" muted loop playsinline preload="metadata"></video>
-            </div>
-            <button type="button" class="vid-nav-arrow prev" id="vidPrevBtn" aria-label="Video Sebelumnya">‹</button>
-            <button type="button" class="vid-nav-arrow next" id="vidNextBtn" aria-label="Video Berikutnya">›</button>
+            <button type="button" class="vid-nav-arrow prev" id="vidPrevBtn" aria-label="Video Sebelumnya" hidden>‹</button>
+            <button type="button" class="vid-nav-arrow next" id="vidNextBtn" aria-label="Video Berikutnya" hidden>›</button>
           </div>
-          <div class="vid-controls-bar">
-            <div class="vid-chapter-tabs" id="vidTabs">
-              <button type="button" class="vid-tab-btn is-active" data-vid-idx="0">Film 01</button>
-              <button type="button" class="vid-tab-btn" data-vid-idx="1">Film 02</button>
-              <button type="button" class="vid-tab-btn" data-vid-idx="2">Film 03</button>
-            </div>
+          <div class="vid-controls-bar" id="vidControlsBar">
+            <div class="vid-chapter-tabs" id="vidTabs" hidden></div>
+            <span style="font-size:11.5px;color:var(--muted);" id="vidSingleLabel">Prewedding Film</span>
             <button type="button" class="vid-play-btn" id="vidPlayToggle">
               <span id="vidPlayLabel">Pause</span>
             </button>
@@ -1912,14 +1901,25 @@
       tickCd();
       setInterval(tickCd, 1000);
 
-      // Video Slideshow (Tema 7 Architecture)
+      // Video Player (Auto-hides slide UI when there is only 1 video!)
       const vidSlides = [...document.querySelectorAll("#videoSlideshow .vid-slide")];
+      const vidTabsWrap = document.getElementById("vidTabs");
       const vidTabs = [...document.querySelectorAll("#vidTabs .vid-tab-btn")];
       const vidCounter = document.getElementById("vidCounterTxt");
+      const vidPrev = document.getElementById("vidPrevBtn");
+      const vidNext = document.getElementById("vidNextBtn");
       const vidPlayBtn = document.getElementById("vidPlayToggle");
       const vidPlayLbl = document.getElementById("vidPlayLabel");
+      const isMultiVideo = vidSlides.length > 1;
       let vidIdx = 0;
       let vidPlaying = true;
+
+      if (!isMultiVideo) {
+        if (vidPrev) vidPrev.hidden = true;
+        if (vidNext) vidNext.hidden = true;
+        if (vidTabsWrap) vidTabsWrap.hidden = true;
+        if (vidCounter) vidCounter.hidden = true;
+      }
 
       function syncActiveVideoPlayback() {
         vidSlides.forEach((sl, i) => {
@@ -1934,21 +1934,24 @@
       }
 
       function setVideoSlide(next) {
+        if (!vidSlides.length) return;
         vidIdx = (next + vidSlides.length) % vidSlides.length;
         vidSlides.forEach((s, i) => s.classList.toggle("is-active", i === vidIdx));
         vidTabs.forEach((t, i) => t.classList.toggle("is-active", i === vidIdx));
-        if (vidCounter) vidCounter.textContent = `${pad(vidIdx + 1)} / ${pad(vidSlides.length)}`;
+        if (vidCounter && isMultiVideo) vidCounter.textContent = `${pad(vidIdx + 1)} / ${pad(vidSlides.length)}`;
         syncActiveVideoPlayback();
       }
-      document.getElementById("vidPrevBtn")?.addEventListener("click", () => setVideoSlide(vidIdx - 1));
-      document.getElementById("vidNextBtn")?.addEventListener("click", () => setVideoSlide(vidIdx + 1));
+      vidPrev?.addEventListener("click", () => setVideoSlide(vidIdx - 1));
+      vidNext?.addEventListener("click", () => setVideoSlide(vidIdx + 1));
       vidTabs.forEach((t) => t.addEventListener("click", () => setVideoSlide(Number(t.getAttribute("data-vid-idx")))));
       vidPlayBtn?.addEventListener("click", () => {
         vidPlaying = !vidPlaying;
         if (vidPlayLbl) vidPlayLbl.textContent = vidPlaying ? "Pause" : "Play";
         syncActiveVideoPlayback();
       });
-      setInterval(() => { if (vidPlaying) setVideoSlide(vidIdx + 1); }, 7000);
+      if (isMultiVideo) {
+        setInterval(() => { if (vidPlaying) setVideoSlide(vidIdx + 1); }, 7000);
+      }
 
       // Photo Slideshow + 2-Column Thumb Grid + Lightbox
       const phSlides = [...document.querySelectorAll("#photoSlideshow .ph-slide")];
