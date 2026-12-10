@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="118" viewBox="0 0 180 118">
+  <defs>
+    <linearGradient id="goldWaveTop" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f8e396"/>
+      <stop offset="48%" stop-color="#dfaf3e"/>
+      <stop offset="100%" stop-color="#a87c1e"/>
+    </linearGradient>
+    <linearGradient id="goldWaveFront" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f2d474"/>
+      <stop offset="55%" stop-color="#d4a336"/>
+      <stop offset="100%" stop-color="#966c18"/>
+    </linearGradient>
+    <linearGradient id="goldLace" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fae599"/>
+      <stop offset="55%" stop-color="#ddb043"/>
+      <stop offset="100%" stop-color="#9a701c"/>
+    </linearGradient>
+
+    <!-- Authentic Bugis Aksara Lontara calligraphic motif cluster (vector paths, font-independent) -->
+    <g id="lontaraCluster" fill="none" stroke="#151412" stroke-linecap="round" stroke-linejoin="round">
+      <!-- Central bold Lontara glyph cluster (inspired by ᨄ ᨅ ᨆ ᨈ ᨒ) -->
+      <path d="M-12 2 L-4 -6 L4 2 L12 -6" stroke-width="2.7"/>
+      <path d="M-8 -10 L0 -17 L8 -10" stroke-width="2.3"/>
+      <path d="M-10 10 L-2 3 L6 10 L12 4" stroke-width="2.5"/>
+      <!-- Lontara accent hooks & diacritic strokes (ana' sure') -->
+      <path d="M-21 -1 L-16 -6 L-12 -2" stroke-width="2.1"/>
+      <path d="M13 -2 L18 -7 L23 -2" stroke-width="2.1"/>
+      <path d="M-18 8 L-13 4 M15 8 L20 4" stroke-width="2"/>
+      <path d="M-26 6 L-22 2 L-19 6" stroke-width="1.8"/>
+      <path d="M20 6 L24 2 L28 6" stroke-width="1.8"/>
+      <!-- Vowel diacritics (tetti' riase' & tetti' riawa) -->
+      <circle cx="0" cy="-21" r="1.4" fill="#151412" stroke="none"/>
+      <circle cx="-16" cy="-10" r="1.2" fill="#151412" stroke="none"/>
+      <circle cx="16" cy="-10" r="1.2" fill="#151412" stroke="none"/>
+      <circle cx="0" cy="13" r="1.3" fill="#151412" stroke="none"/>
+      <path d="M-28 11 L-24 9 M24 9 L28 11" stroke-width="1.6"/>
+    </g>
+
+    <!-- Ornate Gold Bugis Filigree Lace Unit (tiles every 60px) -->
+    <g id="laceUnit" fill="none" stroke="url(#goldLace)" stroke-linecap="round" stroke-linejoin="round">
+      <!-- Center palmette / ukiran leaf -->
+      <path d="M30 8 C26 14 25 22 30 28 C35 22 34 14 30 8 Z" fill="url(#goldLace)" opacity="0.92" stroke="none"/>
+      <path d="M30 14 C23 10 17 14 17 20 C17 26 24 28 28 24" stroke-width="1.8"/>
+      <path d="M30 14 C37 10 43 14 43 20 C43 26 36 28 32 24" stroke-width="1.8"/>
+      <!-- Outer C-scrolls connecting seamlessly across 0 & 60 -->
+      <path d="M30 28 C22 34 12 34 8 26 C5 20 8 12 14 11 C19 10 21 15 18 18" stroke-width="1.6"/>
+      <path d="M30 28 C38 34 48 34 52 26 C55 20 52 12 46 11 C41 10 39 15 42 18" stroke-width="1.6"/>
+      <!-- Scalloped bottom curls -->
+      <path d="M0 24 C6 38 22 40 30 31 C38 40 54 38 60 24" stroke-width="1.7"/>
+      <path d="M0 14 C6 8 10 8 14 11 M60 14 C54 8 50 8 46 11" stroke-width="1.4"/>
+      <!-- Gold pearls / filigree dots -->
+      <circle cx="30" cy="37" r="2.2" fill="url(#goldLace)" stroke="none"/>
+      <circle cx="15" cy="35" r="1.7" fill="url(#goldLace)" stroke="none"/>
+      <circle cx="45" cy="35" r="1.7" fill="url(#goldLace)" stroke="none"/>
+      <circle cx="0" cy="31" r="2" fill="url(#goldLace)" stroke="none"/>
+      <circle cx="60" cy="31" r="2" fill="url(#goldLace)" stroke="none"/>
+      <circle cx="12" cy="18" r="1.3" fill="url(#goldLace)" stroke="none"/>
+      <circle cx="48" cy="18" r="1.3" fill="url(#goldLace)" stroke="none"/>
+    </g>
+  </defs>
+
+  <!-- BACK WAVE LAYER (Peaks at x=45 and x=135 -> seamless 180px tile) -->
+  <path d="M0 32 C16 32, 26 6, 45 6 C64 6, 74 32, 90 32 C106 32, 116 6, 135 6 C154 6, 164 32, 180 32 L180 68 L0 68 Z" fill="url(#goldWaveTop)"/>
+  <path d="M0 32 C16 32, 26 6, 45 6 C64 6, 74 32, 90 32 C106 32, 116 6, 135 6 C154 6, 164 32, 180 32" fill="none" stroke="#231c0d" stroke-width="1"/>
+  <use href="#lontaraCluster" transform="translate(45, 34) scale(0.84)"/>
+  <use href="#lontaraCluster" transform="translate(135, 34) scale(0.84)"/>
+
+  <!-- FRONT OVERLAPPING WAVE LAYER (Peaks at x=0, x=90, x=180) -->
+  <path d="M0 24 C18 24, 28 48, 45 48 C62 48, 72 24, 90 24 C108 24, 118 48, 135 48 C152 48, 162 24, 180 24 L180 68 L0 68 Z" fill="url(#goldWaveFront)"/>
+  <path d="M0 24 C18 24, 28 48, 45 48 C62 48, 72 24, 90 24 C108 24, 118 48, 135 48 C152 48, 162 24, 180 24" fill="none" stroke="#1a160c" stroke-width="1.2"/>
+  <use href="#lontaraCluster" transform="translate(0, 50) scale(0.86)"/>
+  <use href="#lontaraCluster" transform="translate(90, 50) scale(0.86)"/>
+  <use href="#lontaraCluster" transform="translate(180, 50) scale(0.86)"/>
+
+  <!-- HORIZONTAL GOLD TRIM BAR -->
+  <rect x="0" y="66" width="180" height="3.5" fill="url(#goldLace)"/>
+  <rect x="0" y="70" width="180" height="1.2" fill="#131315"/>
+  <rect x="0" y="72" width="180" height="1.6" fill="url(#goldLace)" opacity="0.8"/>
+
+  <!-- ORNATE GOLD FILIGREE LACE BAND BELOW (3x 60px units = 180px seamless) -->
+  <use href="#laceUnit" transform="translate(0, 72)"/>
+  <use href="#laceUnit" transform="translate(60, 72)"/>
+  <use href="#laceUnit" transform="translate(120, 72)"/>
+</svg>

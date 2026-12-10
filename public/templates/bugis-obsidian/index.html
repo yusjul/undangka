@@ -317,22 +317,26 @@
     .inv-sec.sec-active .edge-ornament.bl { opacity: 0.92; transform: translate(0, 0) scale(1) scaleY(-1); }
     .inv-sec.sec-active .edge-ornament.br { opacity: 0.92; transform: translate(0, 0) scale(1) scale(-1, -1); }
 
-    /* Repeating Gold Bugis Lace Wave Ribbon */
+    /* Repeating Double-Layered Gold Aksara Lontara Wave + Filigree Lace Ribbon (o1.mp4!) */
     .gold-wave-ribbon {
       width: 100%;
-      height: 44px;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='44' viewBox='0 0 120 44'%3E%3Cpath d='M0 24 Q15 4 30 24 T60 24 T90 24 T120 24 L120 34 Q105 14 90 34 T60 34 T30 34 T0 34 Z' fill='%23e5c158' fill-opacity='0.9'/%3E%3Cpath d='M0 16 Q15 0 30 16 T60 16 T90 16 T120 16' fill='none' stroke='%23f2d479' stroke-width='1.5'/%3E%3Ccircle cx='15' cy='21' r='2.5' fill='%23131315'/%3E%3Ccircle cx='45' cy='21' r='2.5' fill='%23131315'/%3E%3Ccircle cx='75' cy='21' r='2.5' fill='%23131315'/%3E%3Ccircle cx='105' cy='21' r='2.5' fill='%23131315'/%3E%3Cpath d='M0 39 Q15 27 30 39 T60 39 T90 39 T120 39' fill='none' stroke='%23e5c158' stroke-width='1.2' opacity='0.8'/%3E%3C/svg%3E");
+      height: 112px;
+      background-image: url("assets/lontara-border.svg");
       background-repeat: repeat-x;
-      background-size: 120px 44px;
+      background-size: 180px 112px;
+      background-position: center bottom;
       pointer-events: none;
     }
 
     .gold-lace-line {
       width: 100%;
-      height: 26px;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='26' viewBox='0 0 64 26'%3E%3Cpath d='M0 13 Q16 2 32 13 T64 13' fill='none' stroke='%23e5c158' stroke-width='1.4'/%3E%3Cpath d='M0 13 Q16 24 32 13 T64 13' fill='none' stroke='%23e5c158' stroke-width='1.4'/%3E%3Ccircle cx='16' cy='13' r='2.2' fill='%23e5c158'/%3E%3Ccircle cx='48' cy='13' r='2.2' fill='%23e5c158'/%3E%3Ccircle cx='32' cy='13' r='3' fill='none' stroke='%23f2d479' stroke-width='1.2'/%3E%3C/svg%3E");
+      height: 76px;
+      background-image: url("assets/lontara-border.svg");
       background-repeat: repeat-x;
-      background-size: 64px 26px;
+      background-size: 150px 94px;
+      background-position: center top;
+      opacity: 0.94;
+      pointer-events: none;
     }
 
     /* =========================================================================
@@ -951,7 +955,7 @@
     }
 
     /* =========================================================================
-       07. GUEST BOOK / RSVP — LIVE WISHES + HADIR / TIDAK HADIR COUNTERS (o1.mp4)
+       07. RSVP & UCAPAN — FORMAT STANDAR UNDANGKA DALAM DESAIN OBSIDIAN GOLD
        ========================================================================= */
     .guestbook-sec {
       padding: 44px 18px 54px;
@@ -959,37 +963,39 @@
     }
     .guestbook-card {
       background: var(--card-charcoal);
-      border: 1px solid rgba(229, 193, 88, 0.22);
+      border: 1px solid rgba(229, 193, 88, 0.26);
       border-radius: 18px;
       padding: 26px 18px;
       box-shadow: 0 18px 36px rgba(0, 0, 0, 0.45);
     }
-    .gb-note-box {
-      margin: 14px 0 18px;
-      padding: 12px 14px;
-      border-radius: 10px;
-      background: rgba(15, 15, 17, 0.65);
-      border: 1px solid rgba(229, 193, 88, 0.16);
-      font-size: 12px;
+    .gb-sub {
+      margin: 6px auto 18px;
+      font-size: 12.5px;
       line-height: 1.55;
       color: var(--muted);
+      max-width: 320px;
     }
-    .gb-counters {
+    .rsvp-status-pills {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 16px;
+      gap: 8px;
     }
-    .gb-stat-box {
-      padding: 10px 8px;
+    .status-chip {
+      padding: 10px 12px;
       border-radius: 10px;
-      color: #ffffff;
+      border: 1px solid rgba(229, 193, 88, 0.28);
+      background: rgba(15, 15, 18, 0.72);
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+    .status-chip.is-selected {
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+      border-color: var(--gold);
+      color: #161410;
       font-weight: 700;
     }
-    .gb-stat-box.is-hadir { background: #2f7a44; }
-    .gb-stat-box.is-tidak { background: #a83232; }
-    .gb-stat-num { display: block; font-size: 20px; line-height: 1.1; }
-    .gb-stat-lbl { display: block; font-size: 11.5px; opacity: 0.92; margin-top: 2px; }
 
     .gb-form {
       display: flex;
@@ -998,18 +1004,25 @@
       text-align: left;
       margin-bottom: 18px;
     }
-    .gb-input, .gb-select, .gb-textarea {
+    .gb-input, .gb-textarea {
       width: 100%;
-      padding: 10px 13px;
-      border-radius: 9px;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      background: #ffffff;
-      color: #161618;
+      padding: 11px 13px;
+      border-radius: 10px;
+      border: 1px solid rgba(229, 193, 88, 0.24);
+      background: rgba(14, 14, 17, 0.85);
+      color: var(--ivory);
       font-family: inherit;
       font-size: 13.5px;
       outline: none;
+      transition: border-color 0.2s;
     }
-    .gb-textarea { min-height: 82px; resize: vertical; }
+    .gb-input::placeholder, .gb-textarea::placeholder {
+      color: rgba(248, 245, 238, 0.45);
+    }
+    .gb-input:focus, .gb-textarea:focus {
+      border-color: var(--gold);
+    }
+    .gb-textarea { min-height: 86px; resize: vertical; }
 
     /* =========================================================================
        08. FULL-BLEED PORTRAIT FINALE (o1.mp4 00:38-00:43)
@@ -1192,6 +1205,7 @@
     .toast-pill.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
     /* === AESTHETIC HAIRLINE SCROLLBAR === */
+    #wishesList,
     #wishList,
     .wish-list {
       max-height: 360px;
@@ -1206,34 +1220,43 @@
       scrollbar-width: thin;
       scrollbar-color: rgba(229, 193, 88, 0.32) transparent;
     }
+    #wishesList::-webkit-scrollbar,
     #wishList::-webkit-scrollbar,
     html::-webkit-scrollbar,
     body::-webkit-scrollbar,
     .invite-shell::-webkit-scrollbar { width: 4px; height: 4px; }
+    #wishesList::-webkit-scrollbar-track,
     #wishList::-webkit-scrollbar-track,
     html::-webkit-scrollbar-track,
     body::-webkit-scrollbar-track,
     .invite-shell::-webkit-scrollbar-track { background: transparent; }
+    #wishesList::-webkit-scrollbar-thumb,
     #wishList::-webkit-scrollbar-thumb,
     html::-webkit-scrollbar-thumb,
     body::-webkit-scrollbar-thumb,
     .invite-shell::-webkit-scrollbar-thumb { background: rgba(229, 193, 88, 0.36); border-radius: 999px; }
+    #wishesList::-webkit-scrollbar-thumb:hover,
     #wishList::-webkit-scrollbar-thumb:hover { background: rgba(229, 193, 88, 0.65); }
+    #wishesList::-webkit-scrollbar-button,
     #wishList::-webkit-scrollbar-button,
     html::-webkit-scrollbar-button,
     body::-webkit-scrollbar-button { display: none; width: 0; height: 0; }
   </style>
 </head>
 <body class="locked">
-  <!-- SHARED GOLD FILIGREE CORNER SYMBOL -->
+  <!-- SHARED ORNATE GOLD FILIGREE CORNER SYMBOL (SCROLLWORK BUGIS) -->
   <svg width="0" height="0" style="position:absolute;" aria-hidden="true">
     <defs>
-      <g id="goldCornerFiligree">
-        <path d="M6 6 L64 6 C46 10 38 18 32 30 C28 18 18 12 6 12 Z" fill="#e5c158" opacity="0.9"/>
-        <path d="M6 6 L6 64 C10 46 18 38 30 32 C18 28 12 18 12 6 Z" fill="#e5c158" opacity="0.9"/>
-        <path d="M12 12 C24 12 36 22 44 44 C22 36 12 24 12 12 Z" fill="none" stroke="#f2d479" stroke-width="1.6"/>
-        <circle cx="18" cy="18" r="3" fill="#131315" stroke="#e5c158" stroke-width="1.4"/>
-        <path d="M36 10 Q48 10 54 18 M10 36 Q10 48 18 54" fill="none" stroke="#e5c158" stroke-width="1.4" stroke-linecap="round"/>
+      <g id="goldCornerFiligree" fill="none" stroke="#e5c158" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M5 5 C24 5 46 6 66 5 C52 10 42 15 36 22 C44 18 52 16 58 18 C46 21 36 27 28 36 C20 44 16 54 14 66 C10 52 10 42 15 34 C9 42 6 52 5 66 Z" fill="#e5c158" opacity="0.22" stroke="none"/>
+        <path d="M6 6 H64 C52 10 44 13 38 19 C32 25 29 31 24 38 C17 47 12 54 6 64 V6 Z" stroke-width="1.6"/>
+        <path d="M12 12 C26 11 38 14 48 11 C38 19 30 22 25 28 C19 35 16 42 12 50 C14 38 12 24 12 12 Z" stroke="#f2d479" stroke-width="1.4"/>
+        <path d="M18 18 C28 18 32 24 27 29 C23 33 17 28 18 18 Z" fill="#e5c158" opacity="0.85" stroke="none"/>
+        <path d="M36 9 C42 14 48 14 54 9 M9 36 C14 42 14 48 9 54" stroke="#f2d479" stroke-width="1.4"/>
+        <circle cx="32" cy="14" r="1.8" fill="#f2d479" stroke="none"/>
+        <circle cx="14" cy="32" r="1.8" fill="#f2d479" stroke="none"/>
+        <circle cx="44" cy="22" r="1.5" fill="#e5c158" stroke="none"/>
+        <circle cx="22" cy="44" r="1.5" fill="#e5c158" stroke="none"/>
       </g>
     </defs>
   </svg>
@@ -1673,44 +1696,31 @@
         </div>
       </section>
 
-      <!-- 07. GUEST BOOK / RSVP — LIVE WISHES + HADIR & TIDAK HADIR BOXES (o1.mp4 00:32-00:36) -->
+      <!-- 07. RSVP & UCAPAN — FORMAT STANDAR UNDANGKA DALAM DESAIN OBSIDIAN GOLD -->
       <section class="inv-sec guestbook-sec" id="ucapan">
         <div class="guestbook-card" data-anim="bottom">
           <svg class="gallery-icon-svg" viewBox="0 0 56 48" aria-hidden="true">
             <path d="M8 10 C8 7 11 5 15 5 H33 C37 5 40 7 40 10 V22 C40 25 37 27 33 27 H19 L11 33 V27 C9 26 8 24 8 22 Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
             <path d="M40 17 H44 C47 17 49 19 49 22 V32 C49 34 48 36 46 37 V42 L39 37 H26 C23 37 21 35 21 32 V27" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
           </svg>
-          <h2 class="script-title">Guest Book</h2>
-
-          <div class="gb-note-box">
+          <h2 class="script-title">Ucapan &amp; Doa</h2>
+          <p class="gb-sub">
             Berikan doa restu dan konfirmasi kehadiran Anda untuk kedua mempelai.
-          </div>
+          </p>
 
-          <div class="gb-counters">
-            <div class="gb-stat-box is-hadir">
-              <span class="gb-stat-num" id="countHadir">2</span>
-              <span class="gb-stat-lbl">Hadir</span>
+          <form id="rsvpForm" class="gb-form">
+            <input type="text" id="rsvpName" class="gb-input" placeholder="Nama Lengkap Anda" required />
+            <div class="rsvp-status-pills" id="statusPills">
+              <button type="button" class="status-chip is-selected" data-status="Hadir">InsyaAllah Hadir</button>
+              <button type="button" class="status-chip" data-status="Doa Restu">Kirim Doa Restu</button>
             </div>
-            <div class="gb-stat-box is-tidak">
-              <span class="gb-stat-num" id="countTidak">0</span>
-              <span class="gb-stat-lbl">Doa Restu / Tidak Hadir</span>
-            </div>
-          </div>
-
-          <form id="wishForm" class="gb-form">
-            <input type="text" id="wishName" class="gb-input" placeholder="Nama Anda" required />
-            <textarea id="wishMessage" class="gb-textarea" placeholder="Tulis doa dan ucapan terbaik untuk Alya &amp; Fadhil..." required></textarea>
-            <select id="wishAttend" class="gb-select">
-              <option value="Hadir">InsyaAllah Hadir</option>
-              <option value="Doa Restu">Kirim Doa Restu</option>
-              <option value="Tidak Hadir">Berhalangan Hadir</option>
-            </select>
+            <textarea id="rsvpMsg" class="gb-textarea" placeholder="Tuliskan ucapan &amp; doa terbaik untuk Alya &amp; Fadhil..." required></textarea>
             <button type="submit" class="btn-gold-sm" style="width:100%;height:42px;font-size:13.5px;">
-              <span>Kirim Ucapan</span>
+              <span>Kirim Ucapan &amp; Konfirmasi</span>
             </button>
           </form>
 
-          <div id="wishList" class="wish-list"></div>
+          <div id="wishesList" class="wish-list"></div>
         </div>
       </section>
 
@@ -1975,11 +1985,11 @@
         });
       });
 
-      // Local Demo Guest Book (automatically overridden by client-bridge.js on /u/[slug]!)
+      // Local Demo Wishes (automatically overridden by client-bridge.js on /u/[slug]!)
       const WISH_KEY = "UNDANGKA_BUGIS_OBSIDIAN_WISHES_V1";
       const seedWishes = [
         { name: "Andi Sulaiman", status: "Hadir", msg: "Barakallahu lakuma Alya & Fadhil! Lancar sampai hari-H." },
-        { name: "Nurul & Keluarga", status: "Hadir", msg: "Selamat menempuh hidup baru, semoga sakinah mawaddah warahmah." }
+        { name: "Nurul & Keluarga", status: "Doa Restu", msg: "Selamat menempuh hidup baru, semoga sakinah mawaddah warahmah." }
       ];
       let wishes = seedWishes;
       try {
@@ -1987,18 +1997,25 @@
         if (Array.isArray(s) && s.length) wishes = s;
       } catch {}
 
+      let selectedRsvpStatus = "Hadir";
+      document.querySelectorAll("#statusPills .status-chip").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("#statusPills .status-chip").forEach((b) => b.classList.remove("is-selected"));
+          btn.classList.add("is-selected");
+          selectedRsvpStatus = btn.getAttribute("data-status") || "Hadir";
+        });
+      });
+
       function esc(v) { return String(v || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
       function renderDemoWishes() {
-        const hCount = wishes.filter((w) => w.status === "Hadir").length;
-        const tCount = wishes.length - hCount;
-        document.getElementById("countHadir").textContent = String(hCount);
-        document.getElementById("countTidak").textContent = String(tCount);
-        document.getElementById("wishList").innerHTML = wishes
+        const listTarget = document.getElementById("wishesList");
+        if (!listTarget) return;
+        listTarget.innerHTML = wishes
           .map((w) => `
-            <article style="padding:13px 14px;border-radius:12px;background:rgba(255,255,255,0.06);border:1px solid rgba(229,193,88,0.18);margin-bottom:10px;text-align:left;">
+            <article style="padding:13px 14px;border-radius:12px;background:rgba(14,14,17,0.72);border:1px solid rgba(229,193,88,0.2);margin-bottom:10px;text-align:left;">
               <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:5px;">
                 <strong style="font-size:13.5px;color:#f2d479;">${esc(w.name)}</strong>
-                <span style="font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:999px;background:rgba(229,193,88,0.16);color:#f2d479;">${esc(w.status)}</span>
+                <span style="font-size:10.5px;font-weight:700;padding:2px 9px;border-radius:999px;background:rgba(229,193,88,0.16);color:#f2d479;">${esc(w.status)}</span>
               </div>
               <p style="font-size:12.5px;line-height:1.55;color:rgba(248,245,238,0.88);">${esc(w.msg)}</p>
             </article>`)
@@ -2006,16 +2023,15 @@
       }
       renderDemoWishes();
 
-      document.getElementById("wishForm")?.addEventListener("submit", (e) => {
+      document.getElementById("rsvpForm")?.addEventListener("submit", (e) => {
         e.preventDefault();
-        const name = document.getElementById("wishName").value.trim();
-        const msg = document.getElementById("wishMessage").value.trim();
-        const status = document.getElementById("wishAttend").value;
+        const name = document.getElementById("rsvpName").value.trim();
+        const msg = document.getElementById("rsvpMsg").value.trim();
         if (!name || !msg) return;
-        wishes.unshift({ name, status, msg });
+        wishes.unshift({ name, status: selectedRsvpStatus, msg });
         try { localStorage.setItem(WISH_KEY, JSON.stringify(wishes)); } catch {}
         renderDemoWishes();
-        document.getElementById("wishMessage").value = "";
+        document.getElementById("rsvpMsg").value = "";
         showToast("Ucapan terkirim!");
       });
 
