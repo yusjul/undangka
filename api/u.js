@@ -92,18 +92,29 @@ export default async function handler(req, res) {
     return;
   }
 
+  const guestTo = (urlObj.searchParams.get('to') || '').trim();
   const pageTitle = client.ogTitle || `The Wedding of ${client.coupleName}`;
-  const pageDesc =
+  const baseDesc =
     client.ogDescription ||
-    `Tanpa mengurangi rasa hormat, kami mengundang Bapak/Ibu/Saudara/i untuk hadir di acara pernikahan ${client.coupleName} (${client.eventDate || ''}).`;
+    `Dengan hormat, kami mengundang Bapak/Ibu/Saudara(i) untuk hadir dalam acara pernikahan ${client.coupleName}${client.eventDate ? ` (${client.eventDate})` : ''}.`;
+  const pageDesc = guestTo ? `Kepada Yth. ${guestTo} — ${baseDesc}` : baseDesc;
 
-  const rawOg = String(client.ogImage || '/og-default.jpg').replace(/\.svg$/i, '.jpg');
-  const absOgImg = /^https?:\/\//i.test(rawOg)
-    ? rawOg
-    : rawOg.startsWith('/')
-      ? `${origin}${rawOg}`
-      : `${origin}/${rawOg}`;
-  const canonicalUrl = `${origin}/u/${encodeURIComponent(client.slug)}`;
+  const clientCover = (client.content && (client.content.coverPhoto || client.content.couplePhoto)) || '';
+  const isDefaultOg = !client.ogImage || /\/og-default\.(jpg|jpeg|png|svg)$/i.test(String(client.ogImage).trim());
+  const chosenOg = isDefaultOg && clientCover && !/\.svg$/i.test(String(clientCover).trim())
+    ? String(clientCover).trim()
+    : String(client.ogImage || '/og-default.jpg').replace(/\.svg$/i, '.jpg');
+  const absOgImg = /^https?:\/\//i.test(chosenOg)
+    ? chosenOg
+    : chosenOg.startsWith('/')
+      ? `${origin}${chosenOg}`
+      : `${origin}/${chosenOg}`;
+  const ogImgType = /\.png(\?|$)/i.test(absOgImg)
+    ? 'image/png'
+    : /\.webp(\?|$)/i.test(absOgImg)
+      ? 'image/webp'
+      : 'image/jpeg';
+  const canonicalUrl = `${origin}/u/${encodeURIComponent(client.slug)}${guestTo ? `?to=${encodeURIComponent(guestTo)}` : ''}`;
 
   const rawTpl = String(client.templateUrl || '/templates/adat-jawa/index.html').trim();
   const cleanTpl = rawTpl.replace(/^(\.\.\/|\.\/)+/, '').replace(/^\/+/, '');
@@ -148,7 +159,7 @@ export default async function handler(req, res) {
   <meta property="og:description" content="${escapeHtml(pageDesc)}" />
   <meta property="og:image" content="${escapeHtml(absOgImg)}" />
   <meta property="og:image:secure_url" content="${escapeHtml(absOgImg)}" />
-  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:type" content="${escapeHtml(ogImgType)}" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />

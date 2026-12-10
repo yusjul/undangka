@@ -19,6 +19,9 @@ import UndangkaLogo from '../components/UndangkaLogo.astro';
       --gen-muted: #a1a1aa;
       --gen-primary-bg: #fafafa;
       --gen-primary-fg: #09090b;
+      --gen-ok-bg: rgba(34, 197, 94, 0.12);
+      --gen-ok-border: rgba(34, 197, 94, 0.32);
+      --gen-ok-text: #86efac;
       --gen-err-text: #fca5a5;
     }
 
@@ -34,6 +37,9 @@ import UndangkaLogo from '../components/UndangkaLogo.astro';
       --gen-muted: #52525b;
       --gen-primary-bg: #18181b;
       --gen-primary-fg: #fafafa;
+      --gen-ok-bg: #f0fdf4;
+      --gen-ok-border: #bbf7d0;
+      --gen-ok-text: #166534;
       --gen-err-text: #991b1b;
     }
 
@@ -52,6 +58,7 @@ import UndangkaLogo from '../components/UndangkaLogo.astro';
       letter-spacing: -0.02em;
     }
     .gen-root p { color: var(--gen-muted); margin: 0; }
+    .gen-root [hidden] { display: none !important; }
 
     .gen-ico {
       width: 14px; height: 14px; flex-shrink: 0;
@@ -87,55 +94,110 @@ import UndangkaLogo from '../components/UndangkaLogo.astro';
     .gen-btn-block { width: 100%; height: 38px; font-size: 13.5px; }
 
     .gen-container {
-      max-width: 1120px; margin: 0 auto; padding: 28px 20px 80px;
+      max-width: 1140px; margin: 0 auto; padding: 28px 20px 80px;
     }
     .gen-head { margin-bottom: 22px; }
     .gen-head h1 { font-size: 22px; font-weight: 700; }
     .gen-head p { font-size: 13.5px; margin-top: 4px; }
 
     .gen-grid {
-      display: grid; grid-template-columns: 380px 1fr; gap: 20px; align-items: start;
+      display: grid; grid-template-columns: 420px 1fr; gap: 20px; align-items: start;
     }
     .gen-card {
       background: var(--gen-surface); border: 1px solid var(--gen-border);
       border-radius: 12px; padding: 20px 22px;
     }
     .gen-card-head {
-      display: flex; align-items: center; justify-content: space-between;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
       margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--gen-border);
     }
     .gen-card-head h2 { font-size: 14.5px; font-weight: 600; }
 
     .gen-field { margin-bottom: 14px; }
+    .gen-label-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px;
+    }
     .gen-label {
       display: block; font-size: 12.5px; font-weight: 500; color: var(--gen-text-2); margin-bottom: 6px;
     }
+    .gen-label-row .gen-label { margin-bottom: 0; }
     .gen-input, .gen-textarea {
       width: 100%; padding: 9px 11px; border-radius: 8px;
       background: var(--gen-input); border: 1px solid var(--gen-border);
       color: var(--gen-text); font-family: inherit; font-size: 13.5px; outline: none;
     }
     .gen-input:focus, .gen-textarea:focus { border-color: var(--gen-text); }
-    .gen-textarea { min-height: 150px; resize: vertical; line-height: 1.55; }
+    .gen-textarea { min-height: 126px; resize: vertical; line-height: 1.55; }
+    .gen-textarea-tpl { min-height: 184px; font-size: 12.5px; line-height: 1.55; }
+
+    .gen-presets {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px;
+      padding: 3px; border-radius: 8px;
+      background: var(--gen-surface-2); border: 1px solid var(--gen-border);
+      margin-bottom: 8px;
+    }
+    .gen-preset-btn {
+      height: 28px; padding: 0 6px; border: 0; border-radius: 6px;
+      background: transparent; color: var(--gen-muted);
+      font-size: 11.5px; font-weight: 500; cursor: pointer; transition: all 0.12s;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .gen-preset-btn:hover { color: var(--gen-text); }
+    .gen-preset-btn.active {
+      background: var(--gen-surface); color: var(--gen-text); font-weight: 600;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.14);
+    }
+    .gen-hint {
+      margin-top: 6px; font-size: 11.5px; color: var(--gen-muted); line-height: 1.5;
+    }
+    .gen-hint code {
+      font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11px;
+      padding: 1px 5px; border-radius: 4px;
+      background: var(--gen-surface-2); border: 1px solid var(--gen-border); color: var(--gen-text-2);
+    }
+
+    .gen-preview-box {
+      margin-bottom: 14px; padding: 13px 14px; border-radius: 9px;
+      background: var(--gen-surface-2); border: 1px solid var(--gen-border);
+    }
+    .gen-preview-label {
+      font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em;
+      color: var(--gen-muted); margin-bottom: 8px;
+    }
+    .gen-preview-text {
+      white-space: pre-wrap; word-break: break-word;
+      font-size: 12.5px; line-height: 1.6; color: var(--gen-text-2);
+    }
 
     .gen-row {
       padding: 13px 14px; border-radius: 9px;
       background: var(--gen-surface-2); border: 1px solid var(--gen-border);
       margin-bottom: 10px;
       display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      transition: opacity 0.15s, border-color 0.15s;
     }
     .gen-row:last-child { margin-bottom: 0; }
-    .gen-guest-name { display: block; font-size: 14px; font-weight: 600; color: var(--gen-text); }
+    .gen-row.is-sent { border-color: var(--gen-ok-border); }
+    .gen-guest-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .gen-guest-name { font-size: 14px; font-weight: 600; color: var(--gen-text); }
+    .gen-sent-badge {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 2px 7px; border-radius: 999px; font-size: 11px; font-weight: 500;
+      background: var(--gen-ok-bg); border: 1px solid var(--gen-ok-border); color: var(--gen-ok-text);
+    }
     .gen-guest-url {
       display: block; margin-top: 3px; font-family: 'JetBrains Mono', ui-monospace, monospace;
       font-size: 11.5px; color: var(--gen-muted); word-break: break-all;
+    }
+    .gen-stat-pill {
+      font-size: 12px; color: var(--gen-muted); font-weight: 500;
     }
     .gen-empty {
       padding: 32px 16px; border-radius: 9px; border: 1px dashed var(--gen-border-strong);
       text-align: center; background: var(--gen-surface-2); font-size: 13px; color: var(--gen-muted);
     }
 
-    @media (max-width: 860px) {
+    @media (max-width: 900px) {
       .gen-grid { grid-template-columns: 1fr; }
       .gen-topbar { padding: 0 14px; }
     }
@@ -163,7 +225,7 @@ import UndangkaLogo from '../components/UndangkaLogo.astro';
     <div class="gen-container">
       <div class="gen-head">
         <h1>Generator Link Nama Tamu</h1>
-        <p>Ketik 1 nama per baris untuk membuat link personal dan teks WhatsApp.</p>
+        <p>Ketik 1 nama per baris untuk membuat link personal beserta teks WhatsApp siap kirim.</p>
       </div>
 
       <div class="gen-grid">
@@ -179,7 +241,24 @@ import UndangkaLogo from '../components/UndangkaLogo.astro';
 
           <div class="gen-field">
             <label class="gen-label" for="clientCouple">Nama Pasangan</label>
-            <input type="text" id="clientCouple" class="gen-input" placeholder="Rafa &amp; Nadia" value="Rafa &amp; Nadia" />
+            <input type="text" id="clientCouple" class="gen-input" placeholder="Fadhil &amp; Alya" value="Fadhil &amp; Alya" />
+          </div>
+
+          <div class="gen-field">
+            <div class="gen-label-row">
+              <label class="gen-label" for="waTemplate">Template Teks WhatsApp</label>
+              <button type="button" class="gen-btn gen-btn-sm" id="resetTplBtn" style="height:24px;padding:0 8px;font-size:11px;">Reset</button>
+            </div>
+            <div class="gen-presets" role="tablist" aria-label="Pilih gaya bahasa pesan">
+              <button type="button" class="gen-preset-btn active" data-preset="islami">Islami</button>
+              <button type="button" class="gen-preset-btn" data-preset="umum-acara">Umum Acara</button>
+              <button type="button" class="gen-preset-btn" data-preset="nasional">Nasional</button>
+              <button type="button" class="gen-preset-btn" data-preset="santai">Santai</button>
+            </div>
+            <textarea id="waTemplate" class="gen-textarea gen-textarea-tpl"></textarea>
+            <p class="gen-hint">
+              Variabel otomatis: <code>&#123;tamu&#125;</code> <code>&#123;pasangan&#125;</code> <code>&#123;link&#125;</code>. Biarkan <code>&#123;link&#125;</code> berdiri sendiri tanpa tanda bintang agar kartu gambar WA muncul.
+            </p>
           </div>
 
           <div class="gen-field">
@@ -196,7 +275,17 @@ import UndangkaLogo from '../components/UndangkaLogo.astro';
         <div class="gen-card">
           <div class="gen-card-head">
             <h2>Hasil (<span id="guestResultCount">0</span>)</h2>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <span class="gen-stat-pill" id="sentStatPill" hidden><span id="sentCount">0</span> terkirim</span>
+              <button type="button" class="gen-btn gen-btn-sm" id="resetSentBtn" hidden>Reset Status</button>
+            </div>
           </div>
+
+          <div class="gen-preview-box" id="waPreviewBox">
+            <div class="gen-preview-label">Pratinjau Pesan WhatsApp</div>
+            <div class="gen-preview-text" id="waPreviewText"></div>
+          </div>
+
           <div id="clientResults">
             <div class="gen-empty">Belum ada nama tamu dimasukkan.</div>
           </div>
@@ -208,9 +297,75 @@ import UndangkaLogo from '../components/UndangkaLogo.astro';
   <script is:inline>
     (function () {
       const UI_THEME_KEY = "UNDANGANTA_UI_THEME";
+      const WA_TPL_STORAGE_KEY = "UNDANGANTA_WA_TPL_V1";
+      const WA_SENT_STORAGE_PREFIX = "UNDANGANTA_WA_SENT_";
+
       const ICON_SUN = '<svg class="gen-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>';
       const ICON_MOON = '<svg class="gen-ico" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>';
       const ICON_EXT = '<svg class="gen-ico" viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>';
+      const ICON_CHECK = '<svg class="gen-ico" style="width:12px;height:12px;" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>';
+
+      const PRESETS = {
+        islami: `Kepada Yth.
+*{tamu}*
+
+Assalamu’alaikum Warahmatullahi Wabarakatuh.
+
+Dengan hormat, kami mengundang Bapak/Ibu/Saudara(i) untuk hadir dalam acara pernikahan *{pasangan}*.
+
+Berikut tautan undangan yang dapat dibuka untuk melihat informasi lengkap mengenai acara:
+
+{link}
+
+Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara(i) berkenan hadir.
+
+Atas perhatian dan kehadirannya, kami ucapkan terima kasih.
+
+Wassalamu’alaikum Warahmatullahi Wabarakatuh.`,
+
+        "umum-acara": `Kepada Yth.
+*{tamu}*
+
+Assalamu’alaikum Warahmatullahi Wabarakatuh.
+
+Dengan hormat, kami mengundang Bapak/Ibu/Saudara(i) untuk hadir dalam acara kami.
+
+Berikut tautan undangan yang dapat dibuka untuk melihat informasi lengkap mengenai acara:
+
+{link}
+
+Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara(i) berkenan hadir.
+
+Atas perhatian dan kehadirannya, kami ucapkan terima kasih.
+
+Wassalamu’alaikum Warahmatullahi Wabarakatuh.`,
+
+        nasional: `Kepada Yth.
+*{tamu}*
+
+Dengan hormat, kami mengundang Bapak/Ibu/Saudara(i) untuk hadir dalam acara pernikahan *{pasangan}*.
+
+Berikut tautan undangan yang dapat dibuka untuk melihat informasi lengkap mengenai acara:
+
+{link}
+
+Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara(i) berkenan hadir serta memberikan doa restu.
+
+Atas perhatian dan kehadirannya, kami ucapkan terima kasih.
+
+Hormat kami,
+*{pasangan}*`,
+
+        santai: `Halo *{tamu}*,
+
+Kami mengundang kamu untuk hadir dan berbagi kebahagiaan di acara pernikahan *{pasangan}*.
+
+Info lengkap mengenai jadwal, lokasi, dan ucapan bisa dilihat melalui tautan berikut:
+
+{link}
+
+Kehadiran serta doa restumu sangat berarti bagi kami. Terima kasih!`
+      };
 
       function applyTheme(mode) {
         const clean = mode === "light" ? "light" : "dark";
@@ -236,44 +391,157 @@ import UndangkaLogo from '../components/UndangkaLogo.astro';
         });
       });
 
+      const urlInput = document.getElementById("clientUrl");
+      const coupleInput = document.getElementById("clientCouple");
+      const tplInput = document.getElementById("waTemplate");
+      const guestsInput = document.getElementById("clientGuests");
+      const previewText = document.getElementById("waPreviewText");
+      const resultsBox = document.getElementById("clientResults");
+      const countEl = document.getElementById("guestResultCount");
+      const sentStatPill = document.getElementById("sentStatPill");
+      const sentCountEl = document.getElementById("sentCount");
+      const resetSentBtn = document.getElementById("resetSentBtn");
+
       const params = new URLSearchParams(window.location.search);
-      if (params.get("url")) document.getElementById("clientUrl").value = params.get("url");
-      if (params.get("couple")) document.getElementById("clientCouple").value = params.get("couple");
+      if (params.get("url")) urlInput.value = params.get("url");
+      if (params.get("couple")) coupleInput.value = params.get("couple");
+
+      let activePreset = "islami";
+      try {
+        const savedTpl = localStorage.getItem(WA_TPL_STORAGE_KEY);
+        tplInput.value = savedTpl && savedTpl.trim() ? savedTpl : PRESETS.islami;
+      } catch (e) {
+        tplInput.value = PRESETS.islami;
+      }
 
       const escHtml = (v) => String(v || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
       const escAttr = (v) => escHtml(v).replace(/"/g, "&quot;");
 
-      document.getElementById("generateLinksBtn").addEventListener("click", () => {
-        const base = document.getElementById("clientUrl").value.trim().replace(/\/+$/, "");
-        const couple = document.getElementById("clientCouple").value.trim() || "Kami";
-        const list = document
-          .getElementById("clientGuests")
-          .value.split("\n")
+      function normalizeBaseUrl(raw) {
+        let s = String(raw || "").trim().replace(/\/+$/, "");
+        if (!s) return "";
+        if (!/^https?:\/\//i.test(s)) s = `https://${s}`;
+        return s;
+      }
+
+      function buildGuestUrl(base, guest) {
+        const sep = base.includes("?") ? "&" : "?";
+        return `${base}${sep}to=${encodeURIComponent(guest)}`;
+      }
+
+      function buildMessage(guest, couple, url) {
+        const rawTpl = tplInput.value.trim() || PRESETS.islami;
+        return rawTpl
+          .replace(/\{tamu\}/gi, guest)
+          .replace(/\{pasangan\}/gi, couple)
+          .replace(/\{link\}/gi, url);
+      }
+
+      function getSentKey() {
+        return WA_SENT_STORAGE_PREFIX + normalizeBaseUrl(urlInput.value);
+      }
+
+      function loadSentSet() {
+        try {
+          const raw = localStorage.getItem(getSentKey());
+          const arr = raw ? JSON.parse(raw) : [];
+          return new Set(Array.isArray(arr) ? arr : []);
+        } catch (e) {
+          return new Set();
+        }
+      }
+
+      function saveSentSet(set) {
+        try {
+          localStorage.setItem(getSentKey(), JSON.stringify(Array.from(set)));
+        } catch (e) {}
+      }
+
+      function updatePreview() {
+        const base = normalizeBaseUrl(urlInput.value) || "https://undangka.my.id/u/contoh-klien";
+        const couple = coupleInput.value.trim() || "Fadhil & Alya";
+        const firstGuest = guestsInput.value.split("\n").map((s) => s.trim()).find(Boolean) || "Bapak/Ibu Ahmad";
+        const sampleUrl = buildGuestUrl(base, firstGuest);
+        previewText.textContent = buildMessage(firstGuest, couple, sampleUrl);
+      }
+
+      document.querySelectorAll("[data-preset]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const key = btn.getAttribute("data-preset");
+          if (!PRESETS[key]) return;
+          activePreset = key;
+          document.querySelectorAll("[data-preset]").forEach((b) => b.classList.toggle("active", b === btn));
+          tplInput.value = PRESETS[key];
+          try { localStorage.setItem(WA_TPL_STORAGE_KEY, tplInput.value); } catch (e) {}
+          updatePreview();
+        });
+      });
+
+      document.getElementById("resetTplBtn").addEventListener("click", () => {
+        tplInput.value = PRESETS[activePreset] || PRESETS.islami;
+        try { localStorage.removeItem(WA_TPL_STORAGE_KEY); } catch (e) {}
+        updatePreview();
+      });
+
+      tplInput.addEventListener("input", () => {
+        try { localStorage.setItem(WA_TPL_STORAGE_KEY, tplInput.value); } catch (e) {}
+        updatePreview();
+      });
+      urlInput.addEventListener("input", updatePreview);
+      coupleInput.addEventListener("input", updatePreview);
+      guestsInput.addEventListener("input", updatePreview);
+
+      let lastGuestList = [];
+
+      function renderResults() {
+        const base = normalizeBaseUrl(urlInput.value);
+        const couple = coupleInput.value.trim() || "Kami";
+        const list = guestsInput.value
+          .split("\n")
           .map((s) => s.trim())
           .filter(Boolean);
-        const box = document.getElementById("clientResults");
-        document.getElementById("guestResultCount").textContent = String(list.length);
+        lastGuestList = list;
+        countEl.textContent = String(list.length);
 
-        if (!list.length) {
-          box.innerHTML = `<div class="gen-empty" style="color:var(--gen-err-text);">Ketik minimal 1 nama tamu terlebih dahulu.</div>`;
+        if (!base) {
+          resultsBox.innerHTML = `<div class="gen-empty" style="color:var(--gen-err-text);">Masukkan Link Undangan terlebih dahulu.</div>`;
+          sentStatPill.hidden = true;
+          resetSentBtn.hidden = true;
           return;
         }
 
-        box.innerHTML = list
-          .map((guest) => {
-            const url = `${base}?to=${encodeURIComponent(guest)}`;
-            const text = `Kepada Yth. ${guest},\n\nTanpa mengurangi rasa hormat, perkenankan kami mengundang Bapak/Ibu/Saudara/i untuk hadir di acara pernikahan kami (${couple}).\n\nInfo lengkap & lokasi acara:\n${url}\n\nTerima kasih.`;
+        if (!list.length) {
+          resultsBox.innerHTML = `<div class="gen-empty" style="color:var(--gen-err-text);">Ketik minimal 1 nama tamu terlebih dahulu.</div>`;
+          sentStatPill.hidden = true;
+          resetSentBtn.hidden = true;
+          return;
+        }
+
+        const sentSet = loadSentSet();
+        const sentInList = list.filter((g) => sentSet.has(g)).length;
+        sentCountEl.textContent = `${sentInList} / ${list.length}`;
+        sentStatPill.hidden = false;
+        resetSentBtn.hidden = sentInList === 0;
+
+        resultsBox.innerHTML = list
+          .map((guest, idx) => {
+            const url = buildGuestUrl(base, guest);
+            const text = buildMessage(guest, couple, url);
             const waShare = `https://wa.me/?text=${encodeURIComponent(text)}`;
+            const isSent = sentSet.has(guest);
             return `
-            <div class="gen-row">
+            <div class="gen-row ${isSent ? "is-sent" : ""}" data-guest-idx="${idx}">
               <div style="min-width:0;flex:1;">
-                <strong class="gen-guest-name">${escHtml(guest)}</strong>
+                <div class="gen-guest-head">
+                  <strong class="gen-guest-name">${escHtml(guest)}</strong>
+                  <span class="gen-sent-badge" ${isSent ? "" : "hidden"}>${ICON_CHECK}<span>Terkirim</span></span>
+                </div>
                 <span class="gen-guest-url">${escHtml(url)}</span>
               </div>
               <div style="display:flex;gap:6px;flex-wrap:wrap;">
                 <button type="button" class="gen-btn gen-btn-sm" data-copy="${escAttr(url)}">Salin Link</button>
-                <button type="button" class="gen-btn gen-btn-sm" data-copy="${escAttr(text)}">Salin Teks</button>
-                <a href="${escAttr(waShare)}" target="_blank" rel="noopener noreferrer" class="gen-btn gen-btn-primary gen-btn-sm">
+                <button type="button" class="gen-btn gen-btn-sm" data-copy="${escAttr(text)}" data-mark-guest="${escAttr(guest)}">Salin Teks</button>
+                <a href="${escAttr(waShare)}" target="_blank" rel="noopener noreferrer" class="gen-btn gen-btn-primary gen-btn-sm" data-mark-guest="${escAttr(guest)}">
                   <span>Kirim WA</span>${ICON_EXT}
                 </a>
               </div>
@@ -281,15 +549,50 @@ import UndangkaLogo from '../components/UndangkaLogo.astro';
           })
           .join("");
 
-        box.querySelectorAll("[data-copy]").forEach((btn) => {
+        function markGuestSent(guestName, rowEl) {
+          if (!guestName) return;
+          const set = loadSentSet();
+          set.add(guestName);
+          saveSentSet(set);
+          if (rowEl) {
+            rowEl.classList.add("is-sent");
+            const badge = rowEl.querySelector(".gen-sent-badge");
+            if (badge) badge.hidden = false;
+          }
+          const updatedSent = lastGuestList.filter((g) => set.has(g)).length;
+          sentCountEl.textContent = `${updatedSent} / ${lastGuestList.length}`;
+          resetSentBtn.hidden = updatedSent === 0;
+        }
+
+        resultsBox.querySelectorAll("[data-copy]").forEach((btn) => {
           btn.addEventListener("click", () => {
             navigator.clipboard?.writeText(btn.getAttribute("data-copy"));
             const orig = btn.textContent;
             btn.textContent = "Tersalin";
             setTimeout(() => (btn.textContent = orig), 1500);
+            const gName = btn.getAttribute("data-mark-guest");
+            if (gName) markGuestSent(gName, btn.closest(".gen-row"));
           });
         });
+
+        resultsBox.querySelectorAll("a[data-mark-guest]").forEach((a) => {
+          a.addEventListener("click", () => {
+            markGuestSent(a.getAttribute("data-mark-guest"), a.closest(".gen-row"));
+          });
+        });
+      }
+
+      document.getElementById("generateLinksBtn").addEventListener("click", () => {
+        updatePreview();
+        renderResults();
       });
+
+      resetSentBtn.addEventListener("click", () => {
+        try { localStorage.removeItem(getSentKey()); } catch (e) {}
+        renderResults();
+      });
+
+      updatePreview();
     })();
   </script>
 </BaseLayout>
