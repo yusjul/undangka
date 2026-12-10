@@ -121,7 +121,7 @@
         overflow: hidden;
         box-shadow: 10px 10px 0 var(--gold), 0 24px 48px rgba(0, 0, 0, 0.6);
       }
-      .desk-arch img { width: 100%; height: 100%; object-fit: cover; object-position: center 18%; }
+      .desk-arch img { width: 100%; height: 100%; object-fit: cover; object-position: center 58%; }
 
       .desk-kicker {
         font-family: var(--font-serif);
@@ -371,7 +371,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center 16%;
+      object-position: center 58%;
     }
 
     .hero-script-names {
@@ -479,7 +479,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center 15%;
+      object-position: center 22%;
     }
 
     .couple-bio {
@@ -708,7 +708,7 @@
     .video-viewport {
       position: relative;
       width: 100%;
-      aspect-ratio: 16 / 9;
+      aspect-ratio: 4 / 5;
       background: #09090b;
       overflow: hidden;
     }
@@ -729,6 +729,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: center 24%;
     }
     .vid-top-badge {
       position: absolute;
@@ -1044,7 +1045,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center 16%;
+      object-position: center 56%;
     }
     .finale-scrim {
       position: absolute;
@@ -1557,7 +1558,7 @@
           <h2 class="script-title">The Memorable Wedding Gallery</h2>
         </div>
 
-        <!-- 1. WIDESCREEN 16:9 VIDEO SLIDESHOW -->
+        <!-- 1. PORTRAIT CINEMA VIDEO SLIDESHOW -->
         <div class="video-reel-bar" data-anim="bottom">
           <span>Prewedding Video Reel</span>
           <span id="vidCounterTxt">01 / 03</span>
@@ -1565,17 +1566,17 @@
 
         <div class="video-slideshow-card" id="videoSlideshow" data-anim="bloom">
           <div class="video-viewport">
-            <div class="vid-slide is-active" data-vid-title="01 · Payung Teduh">
-              <span class="vid-top-badge"><i class="vid-live-dot"></i> 01 · Payung Teduh</span>
+            <div class="vid-slide is-active" data-vid-title="01 · Spotlight Lontara">
+              <span class="vid-top-badge"><i class="vid-live-dot"></i> 01 · Spotlight Lontara</span>
               <video src="assets/video-slide-1.mp4" poster="assets/umbrella-couple.jpg" muted loop playsinline preload="metadata"></video>
             </div>
-            <div class="vid-slide" data-vid-title="02 · Obsidian Velvet">
-              <span class="vid-top-badge"><i class="vid-live-dot"></i> 02 · Obsidian Velvet</span>
-              <video src="assets/video-slide-2.mp4" poster="assets/obsidian-seated.jpg" muted loop playsinline preload="metadata"></video>
+            <div class="vid-slide" data-vid-title="02 · Golden Silhouette">
+              <span class="vid-top-badge"><i class="vid-live-dot"></i> 02 · Golden Silhouette</span>
+              <video src="assets/video-slide-2.mp4" poster="assets/gal-parasol.jpg" muted loop playsinline preload="metadata"></video>
             </div>
-            <div class="vid-slide" data-vid-title="03 · Sacred Moment">
-              <span class="vid-top-badge"><i class="vid-live-dot"></i> 03 · Sacred Moment</span>
-              <video src="assets/video-slide-3.mp4" poster="assets/umbrella-couple.jpg" muted loop playsinline preload="metadata"></video>
+            <div class="vid-slide" data-vid-title="03 · Bosara &amp; Adat Bugis">
+              <span class="vid-top-badge"><i class="vid-live-dot"></i> 03 · Bosara &amp; Adat Bugis</span>
+              <video src="assets/video-slide-3.mp4" poster="assets/obsidian-seated.jpg" muted loop playsinline preload="metadata"></video>
             </div>
             <button type="button" class="vid-nav-arrow prev" id="vidPrevBtn" aria-label="Video Sebelumnya">‹</button>
             <button type="button" class="vid-nav-arrow next" id="vidNextBtn" aria-label="Video Berikutnya">›</button>
@@ -1592,44 +1593,52 @@
           </div>
         </div>
 
-        <!-- 2. PORTRAIT PHOTO SLIDESHOW + 2-COLUMN FADE-IN GRID -->
+        <!-- 2. PORTRAIT PHOTO SLIDESHOW + 2-COLUMN FADE-IN GRID (8 REAL PHOTOS!) -->
         <div class="photo-slideshow-stage" id="photoSlideshow" data-anim="bottom">
-          <div class="ph-slide is-active" data-caption="Obsidian Studio · 01">
-            <img src="assets/obsidian-seated.jpg" alt="Galeri 1" data-lightbox />
+          <div class="ph-slide is-active" data-caption="Spotlight Lontara · 01">
+            <img src="assets/umbrella-couple.jpg" alt="Galeri 1" style="object-position:center 55%;" data-lightbox />
           </div>
-          <div class="ph-slide" data-caption="Payung Teduh · 02">
-            <img src="assets/umbrella-couple.jpg" alt="Galeri 2" data-lightbox />
+          <div class="ph-slide" data-caption="Payung &amp; Bambu · 02">
+            <img src="assets/gal-parasol.jpg" alt="Galeri 2" style="object-position:center 38%;" data-lightbox />
           </div>
-          <div class="ph-slide" data-caption="Mempelai Wanita · 03">
-            <img src="assets/bride-portrait.jpg" alt="Galeri 3" data-lightbox />
+          <div class="ph-slide" data-caption="Adat Bugis · 03">
+            <img src="assets/gal-standing.jpg" alt="Galeri 3" style="object-position:center 35%;" data-lightbox />
           </div>
-          <div class="ph-slide" data-caption="Mempelai Pria · 04">
-            <img src="assets/groom-portrait.jpg" alt="Galeri 4" data-lightbox />
+          <div class="ph-slide" data-caption="Royal Crimson · 04">
+            <img src="assets/gal-seated-red.jpg" alt="Galeri 4" style="object-position:center 38%;" data-lightbox />
           </div>
-          <div class="ph-slide" data-caption="Velvet Portrait · 05">
-            <img src="assets/obsidian-seated.jpg" alt="Galeri 5" style="object-position:center 30%;" data-lightbox />
+          <div class="ph-slide" data-caption="Kipas Pakarena · 05">
+            <img src="assets/gal-kipas.jpg" alt="Galeri 5" style="object-position:center 40%;" data-lightbox />
           </div>
-          <div class="ph-slide" data-caption="Eternal Promise · 06">
-            <img src="assets/umbrella-couple.jpg" alt="Galeri 6" style="object-position:center 28%;" data-lightbox />
+          <div class="ph-slide" data-caption="Mempelai Wanita · 06">
+            <img src="assets/bride-portrait.jpg" alt="Galeri 6" style="object-position:center 24%;" data-lightbox />
+          </div>
+          <div class="ph-slide" data-caption="Mempelai Pria · 07">
+            <img src="assets/groom-portrait.jpg" alt="Galeri 7" style="object-position:center 24%;" data-lightbox />
+          </div>
+          <div class="ph-slide" data-caption="Obsidian Portrait · 08">
+            <img src="assets/obsidian-seated.jpg" alt="Galeri 8" style="object-position:center 55%;" data-lightbox />
           </div>
 
           <div class="ph-bottom-hud">
-            <span class="ph-caption" id="phCaptionTxt">Obsidian Studio · 01</span>
+            <span class="ph-caption" id="phCaptionTxt">Spotlight Lontara · 01</span>
             <div class="ph-controls">
               <button type="button" class="ph-ctrl-btn" id="phPrevBtn" aria-label="Foto Sebelumnya">‹</button>
-              <span class="ph-counter" id="phCounterTxt">01 / 06</span>
+              <span class="ph-counter" id="phCounterTxt">01 / 08</span>
               <button type="button" class="ph-ctrl-btn" id="phNextBtn" aria-label="Foto Berikutnya">›</button>
             </div>
           </div>
         </div>
 
         <div class="contact-sheet-grid" id="photoThumbGrid">
-          <button type="button" class="sheet-cell is-active" data-ph-idx="0" data-anim="left"><img src="assets/obsidian-seated.jpg" alt="Thumb 1" /></button>
-          <button type="button" class="sheet-cell" data-ph-idx="1" data-anim="right"><img src="assets/umbrella-couple.jpg" alt="Thumb 2" /></button>
-          <button type="button" class="sheet-cell" data-ph-idx="2" data-anim="left" style="--d:60ms;"><img src="assets/bride-portrait.jpg" alt="Thumb 3" /></button>
-          <button type="button" class="sheet-cell" data-ph-idx="3" data-anim="right" style="--d:60ms;"><img src="assets/groom-portrait.jpg" alt="Thumb 4" /></button>
-          <button type="button" class="sheet-cell" data-ph-idx="4" data-anim="left" style="--d:110ms;"><img src="assets/obsidian-seated.jpg" alt="Thumb 5" style="object-position:center 32%;" /></button>
-          <button type="button" class="sheet-cell" data-ph-idx="5" data-anim="right" style="--d:110ms;"><img src="assets/umbrella-couple.jpg" alt="Thumb 6" style="object-position:center 28%;" /></button>
+          <button type="button" class="sheet-cell is-active" data-ph-idx="0" data-anim="left"><img src="assets/umbrella-couple.jpg" alt="Thumb 1" style="object-position:center 55%;" /></button>
+          <button type="button" class="sheet-cell" data-ph-idx="1" data-anim="right"><img src="assets/gal-parasol.jpg" alt="Thumb 2" style="object-position:center 38%;" /></button>
+          <button type="button" class="sheet-cell" data-ph-idx="2" data-anim="left" style="--d:50ms;"><img src="assets/gal-standing.jpg" alt="Thumb 3" style="object-position:center 35%;" /></button>
+          <button type="button" class="sheet-cell" data-ph-idx="3" data-anim="right" style="--d:50ms;"><img src="assets/gal-seated-red.jpg" alt="Thumb 4" style="object-position:center 38%;" /></button>
+          <button type="button" class="sheet-cell" data-ph-idx="4" data-anim="left" style="--d:90ms;"><img src="assets/gal-kipas.jpg" alt="Thumb 5" style="object-position:center 40%;" /></button>
+          <button type="button" class="sheet-cell" data-ph-idx="5" data-anim="right" style="--d:90ms;"><img src="assets/bride-portrait.jpg" alt="Thumb 6" style="object-position:center 24%;" /></button>
+          <button type="button" class="sheet-cell" data-ph-idx="6" data-anim="left" style="--d:130ms;"><img src="assets/groom-portrait.jpg" alt="Thumb 7" style="object-position:center 24%;" /></button>
+          <button type="button" class="sheet-cell" data-ph-idx="7" data-anim="right" style="--d:130ms;"><img src="assets/obsidian-seated.jpg" alt="Thumb 8" style="object-position:center 55%;" /></button>
         </div>
       </section>
 
