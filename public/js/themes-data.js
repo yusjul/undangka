@@ -294,5 +294,53 @@ window.UNDANGANTA_CONFIG = {
       "answer": "Selesai dalam 1×24 jam setelah data lengkap. Revisi teks atau jadwal sebelum hari-H cukup chat admin via WhatsApp."
     }
   ],
-  "clients": []
+  "clients": [
+    {
+      "slug": "ikki-anti",
+      "coupleName": "Ikki & Anti",
+      "eventDate": "27 desember 2026",
+      "venue": "Jln Tumanurung/ gedung haji de’ bollo",
+      "templateUrl": "templates/bugis-obsidian/index.html",
+      "ogTitle": "The Wedding of Ikky & Anti",
+      "ogDescription": "Tanpa mengurangi rasa hormat, kami mengundang Bapak/Ibu/Saudara/i untuk hadir di acara pernikahan kami (Ikki & Anti).",
+      "ogImage": "/templates/bugis-obsidian/assets/og-share.jpg",
+      "content": {
+        "groomShort": "",
+        "brideShort": "",
+        "groomFull": "",
+        "groomParents": "",
+        "groomIg": "",
+        "brideFull": "",
+        "brideParents": "",
+        "brideIg": "",
+        "quote": "",
+        "eventDateIso": "",
+        "event1Title": "",
+        "event1Time": "",
+        "event1Venue": "",
+        "event1Address": "",
+        "event1Maps": "",
+        "event2Title": "",
+        "event2Time": "",
+        "event2Venue": "",
+        "event2Address": "",
+        "event2Maps": "",
+        "bank1Name": "",
+        "bank1Number": "",
+        "bank1Holder": "",
+        "bank2Name": "",
+        "bank2Number": "",
+        "bank2Holder": "",
+        "giftAddress": "",
+        "coverPhoto": "",
+        "couplePhoto": "",
+        "groomPhoto": "",
+        "bridePhoto": "",
+        "galleryPhotos": [],
+        "coverVideo": "",
+        "galleryVideos": [],
+        "musicUrl": ""
+      }
+    }
+  ]
 };
