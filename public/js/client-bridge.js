@@ -209,8 +209,13 @@
     if (!u) return "";
     const s = String(u).trim();
     if (/^(https?:|data:|blob:)/i.test(s)) return s;
-    if (s.startsWith("/")) return `${window.location.origin}${s}`;
     const appRoot = window.location.pathname.replace(/\/templates\/[^/]+\/.*$/i, "/");
+    if (s.startsWith("/")) {
+      if (s.startsWith("/templates/") && appRoot !== "/") {
+        return `${window.location.origin}${appRoot}${s.slice(1)}`;
+      }
+      return `${window.location.origin}${s}`;
+    }
     return `${window.location.origin}${appRoot}${s.replace(/^(\.\.\/|\.\/)+/, "")}`;
   }
 
@@ -418,18 +423,26 @@
       });
     }
 
-    // Gallery photos array (optional)
+    // Gallery photos array (optional) — sync each visual group independently so slides, thumbs, and grid stay aligned 1-to-1
     const galList = Array.isArray(c.galleryPhotos)
       ? c.galleryPhotos.map(resolveUrl).filter(Boolean)
       : [];
     if (galList.length) {
       const galSec = document.getElementById("galeri");
       if (galSec) {
-        const galImgs = [...galSec.querySelectorAll(".ph-slide img, .ph-thumb img, .sheet-cell img, .gal-item img, .gallery-card img, .mosaic-card img")];
-        galImgs.forEach((img, i) => {
-          const nextSrc = galList[i % galList.length];
-          img.src = nextSrc;
-          if (img.dataset && img.dataset.full) img.dataset.full = nextSrc;
+        const groups = [
+          ".ph-slide img",
+          ".ph-thumb img",
+          ".sheet-cell img",
+          ".gal-item img, .gallery-card img, .mosaic-card img"
+        ];
+        groups.forEach((sel) => {
+          const imgs = [...galSec.querySelectorAll(sel)];
+          imgs.forEach((img, i) => {
+            const nextSrc = galList[i % galList.length];
+            img.src = nextSrc;
+            if (img.dataset && img.dataset.full) img.dataset.full = nextSrc;
+          });
         });
       }
     }

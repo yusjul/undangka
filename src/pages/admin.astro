@@ -276,6 +276,81 @@ import UndangkaLogo from '../components/UndangkaLogo.astro';
       background: var(--adm-surface-2); border: 1px solid var(--adm-border);
       background-size: cover; background-position: center;
     }
+    .adm-media-head-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+      padding: 9px 11px; border-radius: 8px; margin-bottom: 14px;
+      background: var(--adm-surface-2); border: 1px solid var(--adm-border);
+      font-size: 12px; color: var(--adm-text-2);
+    }
+    .adm-source-pill {
+      display: inline-flex; align-items: center; padding: 1px 7px; border-radius: 999px;
+      font-size: 10.5px; font-weight: 500;
+      background: var(--adm-surface-2); border: 1px solid var(--adm-border); color: var(--adm-muted);
+    }
+    .adm-source-pill.is-custom {
+      background: var(--adm-ok-bg); border-color: var(--adm-ok-border); color: var(--adm-ok-text);
+    }
+    .adm-media-card {
+      padding: 10px 11px; border-radius: 9px; margin-bottom: 10px;
+      background: var(--adm-surface-2); border: 1px solid var(--adm-border);
+    }
+    .adm-media-card-top {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px;
+    }
+    .adm-media-row {
+      display: flex; align-items: center; gap: 10px;
+    }
+    .adm-thumb-lg {
+      width: 54px; height: 54px; border-radius: 8px; flex-shrink: 0;
+      background: var(--adm-surface); border: 1px solid var(--adm-border);
+      background-size: cover; background-position: center;
+    }
+    .adm-media-controls {
+      flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px;
+    }
+    .adm-media-btns {
+      display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+    }
+    .adm-gal-grid {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 8px;
+    }
+    .adm-gal-item {
+      border-radius: 8px; overflow: hidden;
+      background: var(--adm-surface); border: 1px solid var(--adm-border);
+      display: flex; flex-direction: column;
+    }
+    .adm-gal-thumb {
+      position: relative; width: 100%; aspect-ratio: 4 / 5;
+      background: var(--adm-surface-2); overflow: hidden;
+    }
+    .adm-gal-thumb img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+    }
+    .adm-gal-idx {
+      position: absolute; top: 5px; left: 5px;
+      padding: 1px 6px; border-radius: 5px; font-size: 10px; font-weight: 600;
+      background: rgba(9, 9, 11, 0.78); color: #fafafa;
+    }
+    .adm-gal-actions {
+      display: flex; gap: 4px; padding: 6px;
+    }
+    .adm-gal-actions .adm-btn { flex: 1; height: 26px; padding: 0 6px; font-size: 11px; }
+    .adm-vid-card {
+      padding: 10px; border-radius: 8px; margin-top: 8px;
+      background: var(--adm-surface); border: 1px solid var(--adm-border);
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .adm-vid-preview {
+      width: 100%; max-height: 170px; border-radius: 7px;
+      background: #000; object-fit: contain; display: block;
+    }
+    .adm-audio-preview {
+      width: 100%; height: 34px; margin-top: 8px; border-radius: 7px;
+    }
+    .adm-raw-toggle {
+      margin-top: 8px; font-size: 11.5px; color: var(--adm-muted);
+    }
+    .adm-raw-toggle summary { cursor: pointer; user-select: none; margin-bottom: 6px; }
     .adm-stat-row {
       display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px;
     }
@@ -954,78 +1029,168 @@ import UndangkaLogo from '../components/UndangkaLogo.astro';
 
                 <!-- SUBTAB 4: FOTO & MUSIK -->
                 <div class="cl-subpane" id="cl-pane-media" hidden>
-                  <div class="adm-field">
-                    <label class="adm-label" for="clCoverPhoto">Foto Cover / Latar</label>
-                    <div class="adm-upload-row">
-                      <span class="adm-thumb-sm" id="thumb-clCoverPhoto"></span>
-                      <input type="text" id="clCoverPhoto" class="adm-input" placeholder="Upload atau tempel URL foto" />
-                      <label class="adm-btn adm-btn-sm" style="cursor:pointer;">
-                        <span>Upload</span>
-                        <input type="file" accept="image/*" hidden data-upload-target="clCoverPhoto" data-upload-slot="cover" />
-                      </label>
+                  <div class="adm-media-head-bar">
+                    <span id="clMediaThemeHint">Media otomatis mengikuti tema yang dipilih.</span>
+                    <button type="button" class="adm-btn adm-btn-sm" id="clResetAllMediaBtn" style="height:26px;padding:0 8px;font-size:11px;">Reset Semua</button>
+                  </div>
+
+                  <div class="adm-media-card">
+                    <div class="adm-media-card-top">
+                      <label class="adm-label" for="clCoverPhoto" style="margin:0;">Foto Cover / Latar</label>
+                      <span class="adm-source-pill" id="badge-clCoverPhoto">Bawaan Tema</span>
+                    </div>
+                    <div class="adm-media-row">
+                      <span class="adm-thumb-lg" id="thumb-clCoverPhoto"></span>
+                      <div class="adm-media-controls">
+                        <input type="text" id="clCoverPhoto" class="adm-input" placeholder="Upload atau tempel URL foto" />
+                        <div class="adm-media-btns">
+                          <label class="adm-btn adm-btn-sm" style="cursor:pointer;">
+                            <span>Ganti Foto</span>
+                            <input type="file" accept="image/*" hidden data-upload-target="clCoverPhoto" data-upload-slot="cover" />
+                          </label>
+                          <button type="button" class="adm-btn adm-btn-sm" data-reset-media="clCoverPhoto" hidden>Reset</button>
+                        </div>
+                      </div>
                     </div>
                   </div>
 
-                  <div class="adm-field">
-                    <label class="adm-label" for="clCouplePhoto">Foto Pasangan</label>
-                    <div class="adm-upload-row">
-                      <span class="adm-thumb-sm" id="thumb-clCouplePhoto"></span>
-                      <input type="text" id="clCouplePhoto" class="adm-input" placeholder="Upload atau tempel URL foto" />
-                      <label class="adm-btn adm-btn-sm" style="cursor:pointer;">
-                        <span>Upload</span>
-                        <input type="file" accept="image/*" hidden data-upload-target="clCouplePhoto" data-upload-slot="couple" />
-                      </label>
+                  <div class="adm-media-card">
+                    <div class="adm-media-card-top">
+                      <label class="adm-label" for="clCouplePhoto" style="margin:0;">Foto Pasangan Utama</label>
+                      <span class="adm-source-pill" id="badge-clCouplePhoto">Bawaan Tema</span>
+                    </div>
+                    <div class="adm-media-row">
+                      <span class="adm-thumb-lg" id="thumb-clCouplePhoto"></span>
+                      <div class="adm-media-controls">
+                        <input type="text" id="clCouplePhoto" class="adm-input" placeholder="Upload atau tempel URL foto" />
+                        <div class="adm-media-btns">
+                          <label class="adm-btn adm-btn-sm" style="cursor:pointer;">
+                            <span>Ganti Foto</span>
+                            <input type="file" accept="image/*" hidden data-upload-target="clCouplePhoto" data-upload-slot="couple" />
+                          </label>
+                          <button type="button" class="adm-btn adm-btn-sm" data-reset-media="clCouplePhoto" hidden>Reset</button>
+                        </div>
+                      </div>
                     </div>
                   </div>
 
-                  <div class="adm-field">
-                    <label class="adm-label" for="clGroomPhoto">Foto Mempelai Pria</label>
-                    <div class="adm-upload-row">
-                      <span class="adm-thumb-sm" id="thumb-clGroomPhoto"></span>
-                      <input type="text" id="clGroomPhoto" class="adm-input" placeholder="Upload atau tempel URL foto" />
-                      <label class="adm-btn adm-btn-sm" style="cursor:pointer;">
-                        <span>Upload</span>
-                        <input type="file" accept="image/*" hidden data-upload-target="clGroomPhoto" data-upload-slot="groom" />
-                      </label>
+                  <div class="adm-media-card">
+                    <div class="adm-media-card-top">
+                      <label class="adm-label" for="clGroomPhoto" style="margin:0;">Foto Mempelai Pria</label>
+                      <span class="adm-source-pill" id="badge-clGroomPhoto">Bawaan Tema</span>
+                    </div>
+                    <div class="adm-media-row">
+                      <span class="adm-thumb-lg" id="thumb-clGroomPhoto"></span>
+                      <div class="adm-media-controls">
+                        <input type="text" id="clGroomPhoto" class="adm-input" placeholder="Upload atau tempel URL foto" />
+                        <div class="adm-media-btns">
+                          <label class="adm-btn adm-btn-sm" style="cursor:pointer;">
+                            <span>Ganti Foto</span>
+                            <input type="file" accept="image/*" hidden data-upload-target="clGroomPhoto" data-upload-slot="groom" />
+                          </label>
+                          <button type="button" class="adm-btn adm-btn-sm" data-reset-media="clGroomPhoto" hidden>Reset</button>
+                        </div>
+                      </div>
                     </div>
                   </div>
 
-                  <div class="adm-field">
-                    <label class="adm-label" for="clBridePhoto">Foto Mempelai Wanita</label>
-                    <div class="adm-upload-row">
-                      <span class="adm-thumb-sm" id="thumb-clBridePhoto"></span>
-                      <input type="text" id="clBridePhoto" class="adm-input" placeholder="Upload atau tempel URL foto" />
-                      <label class="adm-btn adm-btn-sm" style="cursor:pointer;">
-                        <span>Upload</span>
-                        <input type="file" accept="image/*" hidden data-upload-target="clBridePhoto" data-upload-slot="bride" />
-                      </label>
+                  <div class="adm-media-card">
+                    <div class="adm-media-card-top">
+                      <label class="adm-label" for="clBridePhoto" style="margin:0;">Foto Mempelai Wanita</label>
+                      <span class="adm-source-pill" id="badge-clBridePhoto">Bawaan Tema</span>
+                    </div>
+                    <div class="adm-media-row">
+                      <span class="adm-thumb-lg" id="thumb-clBridePhoto"></span>
+                      <div class="adm-media-controls">
+                        <input type="text" id="clBridePhoto" class="adm-input" placeholder="Upload atau tempel URL foto" />
+                        <div class="adm-media-btns">
+                          <label class="adm-btn adm-btn-sm" style="cursor:pointer;">
+                            <span>Ganti Foto</span>
+                            <input type="file" accept="image/*" hidden data-upload-target="clBridePhoto" data-upload-slot="bride" />
+                          </label>
+                          <button type="button" class="adm-btn adm-btn-sm" data-reset-media="clBridePhoto" hidden>Reset</button>
+                        </div>
+                      </div>
                     </div>
                   </div>
 
-                  <div class="adm-field">
-                    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
-                      <label class="adm-label" for="clGalleryPhotos" style="margin:0;">Galeri Foto (1 URL per baris)</label>
-                      <label class="adm-btn adm-btn-sm" style="cursor:pointer;">
-                        <span>Upload Galeri</span>
-                        <input type="file" accept="image/*" multiple hidden id="clGalleryUploadInput" />
-                      </label>
+                  <div class="adm-media-card">
+                    <div class="adm-media-card-top">
+                      <div style="display:flex;align-items:center;gap:6px;">
+                        <label class="adm-label" style="margin:0;">Galeri Foto (<span id="clGalleryCount">0</span>)</label>
+                        <span class="adm-source-pill" id="badge-clGalleryPhotos">Bawaan Tema</span>
+                      </div>
+                      <div class="adm-media-btns">
+                        <label class="adm-btn adm-btn-sm" style="cursor:pointer;">
+                          <span>+ Tambah</span>
+                          <input type="file" accept="image/*" multiple hidden id="clGalleryUploadInput" />
+                        </label>
+                        <button type="button" class="adm-btn adm-btn-sm" id="clResetGalleryBtn" hidden>Reset</button>
+                      </div>
                     </div>
-                    <textarea id="clGalleryPhotos" class="adm-textarea" style="min-height:76px;" placeholder="Upload beberapa foto atau tempel URL (1 per baris)"></textarea>
+                    <div class="adm-gal-grid" id="clGalleryGrid"></div>
+                    <details class="adm-raw-toggle">
+                      <summary>Edit daftar URL galeri manual</summary>
+                      <textarea id="clGalleryPhotos" class="adm-textarea" style="min-height:76px;" placeholder="1 URL per baris"></textarea>
+                    </details>
                   </div>
 
-                  <div class="adm-field">
-                    <label class="adm-label" for="clCoverVideo">URL Video Cover (.mp4, Opsional)</label>
-                    <input type="text" id="clCoverVideo" class="adm-input" placeholder="https://.../cover.mp4" />
+                  <div class="adm-media-card" id="clCoverVideoCard">
+                    <div class="adm-media-card-top">
+                      <label class="adm-label" for="clCoverVideo" style="margin:0;">Video Cover (.mp4)</label>
+                      <span class="adm-source-pill" id="badge-clCoverVideo">Opsional</span>
+                    </div>
+                    <video id="clCoverVideoPreview" class="adm-vid-preview" muted playsinline controls preload="metadata" hidden></video>
+                    <div style="margin-top:8px;display:flex;flex-direction:column;gap:6px;">
+                      <input type="text" id="clCoverVideo" class="adm-input" placeholder="URL video cover (.mp4)" />
+                      <div class="adm-media-btns">
+                        <label class="adm-btn adm-btn-sm" style="cursor:pointer;">
+                          <span>Upload MP4 (≤3 MB)</span>
+                          <input type="file" accept="video/mp4,video/webm" hidden data-upload-video="clCoverVideo" data-upload-slot="cover-vid" />
+                        </label>
+                        <button type="button" class="adm-btn adm-btn-sm" data-reset-media="clCoverVideo" hidden>Reset</button>
+                      </div>
+                    </div>
                   </div>
 
-                  <div class="adm-field">
-                    <label class="adm-label" for="clGalleryVideos">URL Video Slideshow (1 per baris, Opsional)</label>
-                    <textarea id="clGalleryVideos" class="adm-textarea" style="min-height:56px;" placeholder="https://.../clip-1.mp4"></textarea>
+                  <div class="adm-media-card" id="clGalleryVideosCard">
+                    <div class="adm-media-card-top">
+                      <div style="display:flex;align-items:center;gap:6px;">
+                        <label class="adm-label" style="margin:0;">Video Galeri / Slideshow (<span id="clVideoCount">0</span>)</label>
+                        <span class="adm-source-pill" id="badge-clGalleryVideos">Opsional</span>
+                      </div>
+                      <div class="adm-media-btns">
+                        <label class="adm-btn adm-btn-sm" style="cursor:pointer;">
+                          <span>+ Upload MP4</span>
+                          <input type="file" accept="video/mp4,video/webm" hidden id="clVideoUploadInput" />
+                        </label>
+                        <button type="button" class="adm-btn adm-btn-sm" id="clAddVideoUrlBtn">+ URL</button>
+                        <button type="button" class="adm-btn adm-btn-sm" id="clResetVideosBtn" hidden>Reset</button>
+                      </div>
+                    </div>
+                    <div id="clVideoGrid"></div>
+                    <details class="adm-raw-toggle">
+                      <summary>Edit daftar URL video manual</summary>
+                      <textarea id="clGalleryVideos" class="adm-textarea" style="min-height:56px;" placeholder="1 URL video .mp4 per baris"></textarea>
+                    </details>
                   </div>
 
-                  <div class="adm-field">
-                    <label class="adm-label" for="clMusicUrl">URL Musik MP3 (Opsional)</label>
-                    <input type="text" id="clMusicUrl" class="adm-input" placeholder="Kosongkan untuk pakai musik bawaan tema" />
+                  <div class="adm-media-card">
+                    <div class="adm-media-card-top">
+                      <label class="adm-label" for="clMusicUrl" style="margin:0;">Musik Latar (.mp3)</label>
+                      <span class="adm-source-pill" id="badge-clMusicUrl">Bawaan Tema</span>
+                    </div>
+                    <div style="display:flex;flex-direction:column;gap:6px;">
+                      <input type="text" id="clMusicUrl" class="adm-input" placeholder="URL audio .mp3" />
+                      <div class="adm-media-btns">
+                        <label class="adm-btn adm-btn-sm" style="cursor:pointer;">
+                          <span>Upload MP3 (≤3 MB)</span>
+                          <input type="file" accept="audio/mpeg,audio/mp3,.mp3" hidden data-upload-audio="clMusicUrl" data-upload-slot="music" />
+                        </label>
+                        <button type="button" class="adm-btn adm-btn-sm" data-reset-media="clMusicUrl" hidden>Reset</button>
+                      </div>
+                      <audio id="clMusicAudioPreview" class="adm-audio-preview" controls preload="none" hidden></audio>
+                    </div>
                   </div>
                 </div>
 
@@ -1758,13 +1923,484 @@ import UndangkaLogo from '../components/UndangkaLogo.astro';
         });
       });
 
-      function updateThumbPreview(inputId) {
+      function paintThumb(inputId) {
         const inp = document.getElementById(inputId);
         const thumb = document.getElementById(`thumb-${inputId}`);
         if (!inp || !thumb) return;
         const val = inp.value.trim();
         thumb.style.backgroundImage = val ? `url('${resolveAdminAsset(val)}')` : "none";
       }
+
+      function updateThumbPreview(inputId) {
+        paintThumb(inputId);
+        if (SINGLE_MEDIA[inputId]) refreshMediaUI();
+      }
+
+      // ===== MEDIA BAWAAN TEMA (otomatis terisi saat tema dipilih / klien diedit) =====
+      const TPL_MEDIA = {
+        "bugis-obsidian": {
+          cover: "assets/obsidian-seated.jpg", couple: "assets/umbrella-couple.jpg",
+          groom: "assets/groom-portrait.jpg", bride: "assets/bride-portrait.jpg",
+          gallery: ["assets/gal-parasol.jpg", "assets/gal-standing.jpg", "assets/gal-seated-red.jpg", "assets/gal-kipas.jpg"],
+          coverVideo: "assets/cover-video.mp4", videos: ["assets/prewedding-video.mp4"]
+        },
+        "mocha-atelier": {
+          cover: "assets/street-walk.jpg", couple: "assets/studio-standing.jpg",
+          groom: "assets/groom-studio.jpg", bride: "assets/bride-studio.jpg",
+          gallery: ["assets/studio-standing.jpg", "assets/studio-seated.jpg", "assets/street-walk.jpg", "assets/mocha-glasshouse.jpg"],
+          coverVideo: "", videos: ["assets/video-slide-1.mp4", "assets/video-slide-2.mp4", "assets/video-slide-3.mp4"]
+        },
+        "adat-bugis": {
+          cover: "assets/cover-bg.jpg", couple: "assets/couple-portrait.jpg",
+          groom: "assets/groom-portrait.jpg", bride: "assets/bride-portrait.jpg",
+          gallery: ["assets/couple-portrait.jpg", "assets/bola-soba.jpg", "assets/phinisi.jpg"],
+          coverVideo: "", videos: []
+        },
+        "adat-jawa": {
+          cover: "assets/joglo-toile-scene.jpg", couple: "assets/jawa-couple.jpg",
+          groom: "assets/groom-portrait.jpg", bride: "assets/bride-portrait.jpg",
+          gallery: ["assets/jawa-couple.jpg", "assets/joglo-toile-scene.jpg"],
+          coverVideo: "", videos: []
+        },
+        "adat-makassar": {
+          cover: "assets/makassar-cover-bg.jpg", couple: "assets/makassar-couple.jpg",
+          groom: "assets/groom-portrait.jpg", bride: "assets/bride-portrait.jpg",
+          gallery: ["assets/makassar-couple.jpg", "assets/balla-lompoa.png", "assets/bosara-pakarena.png"],
+          coverVideo: "", videos: []
+        },
+        "enchanted-garden": {
+          cover: "assets/glasshouse-bg.jpg", couple: "assets/garden-couple.jpg",
+          groom: "assets/groom-portrait.jpg", bride: "assets/bride-portrait.jpg",
+          gallery: ["assets/garden-couple.jpg", "assets/garden-swans.jpg", "assets/glasshouse-gazebo.jpg"],
+          coverVideo: "", videos: []
+        },
+        "phinisi-pink": {
+          cover: "assets/phinisi-sunset-bg.jpg", couple: "assets/phinisi-couple.jpg",
+          groom: "assets/groom-portrait.jpg", bride: "assets/bride-portrait.jpg",
+          gallery: ["assets/phinisi-couple.jpg", "assets/phinisi-ship.jpg", "assets/phinisi-floral.png"],
+          coverVideo: "", videos: []
+        },
+        "royal-andalusia": {
+          cover: "assets/andalusia-courtyard.jpg", couple: "assets/andalusia-couple.jpg",
+          groom: "assets/groom-portrait.jpg", bride: "assets/bride-portrait.jpg",
+          gallery: ["assets/andalusia-couple.jpg", "assets/andalusia-arch-gate.jpg", "assets/andalusia-pavilion.png"],
+          coverVideo: "", videos: []
+        }
+      };
+
+      const SINGLE_MEDIA = {
+        clCoverPhoto: "coverPhoto",
+        clCouplePhoto: "couplePhoto",
+        clGroomPhoto: "groomPhoto",
+        clBridePhoto: "bridePhoto",
+        clCoverVideo: "coverVideo",
+        clMusicUrl: "musicUrl"
+      };
+      const PHOTO_IDS = ["clCoverPhoto", "clCouplePhoto", "clGroomPhoto", "clBridePhoto"];
+
+      let appliedTplKey = "";
+
+      function currentTplKey() {
+        const m = getVal("clTemplateUrl").match(/templates\/([^/]+)\//);
+        return m ? m[1] : "";
+      }
+
+      function tplDefaults(key) {
+        const d = TPL_MEDIA[key];
+        if (!d) return null;
+        const p = (r) => (r ? `/templates/${key}/${r}` : "");
+        return {
+          coverPhoto: p(d.cover),
+          couplePhoto: p(d.couple),
+          groomPhoto: p(d.groom),
+          bridePhoto: p(d.bride),
+          coverVideo: p(d.coverVideo),
+          musicUrl: `/templates/${key}/music.mp3`,
+          galleryPhotos: d.gallery.map(p),
+          galleryVideos: d.videos.map(p)
+        };
+      }
+
+      function readList(id) {
+        return (document.getElementById(id)?.value || "")
+          .split("\n")
+          .map((s) => s.trim())
+          .filter(Boolean);
+      }
+      function writeList(id, list) {
+        const el = document.getElementById(id);
+        if (el) el.value = list.join("\n");
+      }
+      function sameList(a, b) {
+        return a.length === b.length && a.every((v, i) => v === b[i]);
+      }
+
+      function applyTemplateMediaDefaults() {
+        const key = currentTplKey();
+        const nd = tplDefaults(key);
+        const od = tplDefaults(appliedTplKey);
+        if (nd) {
+          Object.entries(SINGLE_MEDIA).forEach(([id, k]) => {
+            const cur = getVal(id);
+            if (!cur || (od && cur === od[k])) setVal(id, nd[k] || "");
+          });
+          const g = readList("clGalleryPhotos");
+          if (!g.length || (od && sameList(g, od.galleryPhotos))) writeList("clGalleryPhotos", nd.galleryPhotos);
+          const v = readList("clGalleryVideos");
+          if (!v.length || (od && sameList(v, od.galleryVideos))) writeList("clGalleryVideos", nd.galleryVideos);
+        }
+        appliedTplKey = key;
+        refreshMediaUI();
+      }
+
+      function resetAllMediaToDefault() {
+        const nd = tplDefaults(currentTplKey());
+        if (!nd) return;
+        Object.entries(SINGLE_MEDIA).forEach(([id, k]) => setVal(id, nd[k] || ""));
+        writeList("clGalleryPhotos", nd.galleryPhotos);
+        writeList("clGalleryVideos", nd.galleryVideos);
+        refreshMediaUI();
+        markDirty(true);
+      }
+
+      function setBadge(id, isCustom, emptyText) {
+        const b = document.getElementById(`badge-${id}`);
+        if (!b) return;
+        b.textContent = isCustom ? "Kustom" : emptyText;
+        b.classList.toggle("is-custom", isCustom);
+      }
+
+      function refreshMediaUI() {
+        const key = currentTplKey();
+        const nd = tplDefaults(key);
+        const hint = document.getElementById("clMediaThemeHint");
+        if (hint) {
+          hint.textContent = nd
+            ? `Foto, video, dan musik bawaan tema "${key}" sudah dimuat. Ganti satu per satu sesuai kebutuhan.`
+            : "Pilih tema di tab Dasar agar foto dan video bawaan tema terisi otomatis.";
+        }
+
+        Object.entries(SINGLE_MEDIA).forEach(([id, k]) => {
+          const val = getVal(id);
+          const def = nd ? nd[k] : "";
+          const isCustom = Boolean(val) && val !== def;
+          const emptyText = k === "coverVideo" ? (def ? "Bawaan Tema" : "Opsional") : "Bawaan Tema";
+          setBadge(id, isCustom, emptyText);
+          const resetBtn = document.querySelector(`[data-reset-media="${id}"]`);
+          if (resetBtn) resetBtn.hidden = !isCustom;
+          if (PHOTO_IDS.includes(id)) paintThumb(id);
+        });
+
+        const cv = document.getElementById("clCoverVideoPreview");
+        if (cv) {
+          const src = getVal("clCoverVideo");
+          if (src) {
+            const resolved = resolveAdminAsset(src);
+            if (cv.getAttribute("data-src") !== resolved) {
+              cv.setAttribute("data-src", resolved);
+              cv.src = resolved;
+            }
+            cv.hidden = false;
+          } else {
+            cv.removeAttribute("src");
+            cv.removeAttribute("data-src");
+            cv.hidden = true;
+          }
+        }
+
+        const au = document.getElementById("clMusicAudioPreview");
+        if (au) {
+          const src = getVal("clMusicUrl");
+          if (src) {
+            const resolved = resolveAdminAsset(src);
+            if (au.getAttribute("data-src") !== resolved) {
+              au.setAttribute("data-src", resolved);
+              au.src = resolved;
+            }
+            au.hidden = false;
+          } else {
+            au.removeAttribute("src");
+            au.removeAttribute("data-src");
+            au.hidden = true;
+          }
+        }
+
+        renderGalleryGrid(nd);
+        renderVideoGrid(nd);
+      }
+
+      function renderGalleryGrid(nd) {
+        const grid = document.getElementById("clGalleryGrid");
+        if (!grid) return;
+        const list = readList("clGalleryPhotos");
+        const def = nd ? nd.galleryPhotos : [];
+        const isCustom = !sameList(list, def);
+        document.getElementById("clGalleryCount").textContent = String(list.length);
+        setBadge("clGalleryPhotos", isCustom, "Bawaan Tema");
+        const rb = document.getElementById("clResetGalleryBtn");
+        if (rb) rb.hidden = !(isCustom && nd);
+
+        if (!list.length) {
+          grid.innerHTML = '<div class="adm-empty" style="grid-column:1/-1;padding:14px;"><p>Belum ada foto galeri.</p></div>';
+          return;
+        }
+        grid.innerHTML = list
+          .map(
+            (u, i) => `
+          <div class="adm-gal-item">
+            <div class="adm-gal-thumb">
+              <img src="${escAttr(resolveAdminAsset(u))}" alt="" loading="lazy" />
+              <span class="adm-gal-idx">${i + 1}</span>
+            </div>
+            <div class="adm-gal-actions">
+              <label class="adm-btn adm-btn-sm" style="cursor:pointer;">
+                <span>Ganti</span>
+                <input type="file" accept="image/*" hidden data-gal-replace="${i}" />
+              </label>
+              <button type="button" class="adm-btn adm-btn-danger adm-btn-sm" data-gal-del="${i}">Hapus</button>
+            </div>
+          </div>`
+          )
+          .join("");
+
+        grid.querySelectorAll("[data-gal-del]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const l = readList("clGalleryPhotos");
+            l.splice(Number(btn.getAttribute("data-gal-del")), 1);
+            writeList("clGalleryPhotos", l);
+            refreshMediaUI();
+            markDirty(true);
+          });
+        });
+        grid.querySelectorAll("[data-gal-replace]").forEach((inp) => {
+          inp.addEventListener("change", async () => {
+            const file = inp.files && inp.files[0];
+            if (!file) return;
+            const idx = Number(inp.getAttribute("data-gal-replace"));
+            const span = inp.parentElement?.querySelector("span");
+            if (span) span.textContent = "...";
+            try {
+              const url = await uploadClientMediaFile(file, `gal-${idx + 1}`);
+              const l = readList("clGalleryPhotos");
+              l[idx] = url;
+              writeList("clGalleryPhotos", l);
+              showToast("Foto galeri diganti.");
+              markDirty(true);
+              refreshMediaUI();
+            } catch (err) {
+              showToast(String(err.message || err), true);
+              if (span) span.textContent = "Ganti";
+            }
+          });
+        });
+      }
+
+      function renderVideoGrid(nd) {
+        const box = document.getElementById("clVideoGrid");
+        if (!box) return;
+        const list = readList("clGalleryVideos");
+        const def = nd ? nd.galleryVideos : [];
+        const isCustom = !sameList(list, def);
+        document.getElementById("clVideoCount").textContent = String(list.length);
+        setBadge("clGalleryVideos", isCustom, def.length ? "Bawaan Tema" : "Opsional");
+        const rb = document.getElementById("clResetVideosBtn");
+        if (rb) rb.hidden = !(isCustom && nd);
+
+        if (!list.length) {
+          box.innerHTML = '<div class="adm-empty" style="padding:14px;margin-top:8px;"><p>Belum ada video galeri.</p></div>';
+          return;
+        }
+        box.innerHTML = list
+          .map(
+            (u, i) => `
+          <div class="adm-vid-card">
+            <video class="adm-vid-preview" src="${escAttr(resolveAdminAsset(u))}" muted playsinline controls preload="metadata"></video>
+            <input type="text" class="adm-input" value="${escAttr(u)}" data-vid-url="${i}" />
+            <div class="adm-media-btns">
+              <label class="adm-btn adm-btn-sm" style="cursor:pointer;">
+                <span>Ganti Video</span>
+                <input type="file" accept="video/mp4,video/webm" hidden data-vid-replace="${i}" />
+              </label>
+              <button type="button" class="adm-btn adm-btn-danger adm-btn-sm" data-vid-del="${i}">Hapus</button>
+            </div>
+          </div>`
+          )
+          .join("");
+
+        box.querySelectorAll("[data-vid-del]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const l = readList("clGalleryVideos");
+            l.splice(Number(btn.getAttribute("data-vid-del")), 1);
+            writeList("clGalleryVideos", l);
+            refreshMediaUI();
+            markDirty(true);
+          });
+        });
+        box.querySelectorAll("[data-vid-url]").forEach((inp) => {
+          inp.addEventListener("change", () => {
+            const l = readList("clGalleryVideos");
+            const idx = Number(inp.getAttribute("data-vid-url"));
+            const v = inp.value.trim();
+            if (v) l[idx] = v;
+            else l.splice(idx, 1);
+            writeList("clGalleryVideos", l);
+            refreshMediaUI();
+            markDirty(true);
+          });
+        });
+        box.querySelectorAll("[data-vid-replace]").forEach((inp) => {
+          inp.addEventListener("change", async () => {
+            const file = inp.files && inp.files[0];
+            if (!file) return;
+            const idx = Number(inp.getAttribute("data-vid-replace"));
+            const span = inp.parentElement?.querySelector("span");
+            if (span) span.textContent = "...";
+            try {
+              const url = await uploadRawMediaFile(file, `vid-${idx + 1}`);
+              const l = readList("clGalleryVideos");
+              l[idx] = url;
+              writeList("clGalleryVideos", l);
+              showToast("Video diganti.");
+              markDirty(true);
+              refreshMediaUI();
+            } catch (err) {
+              showToast(String(err.message || err), true);
+              if (span) span.textContent = "Ganti Video";
+            }
+          });
+        });
+      }
+
+      async function uploadRawMediaFile(file, slot) {
+        await serverCheckReady;
+        if (file.size > 3 * 1024 * 1024) {
+          throw new Error("Ukuran file maksimal 3 MB. Untuk file lebih besar, tempel URL langsung.");
+        }
+        if (serverMode !== "vercel-github" && serverMode !== "astro") {
+          throw new Error("Upload video/musik hanya tersedia di server online. Tempel URL file sebagai gantinya.");
+        }
+        const dataUrl = await new Promise((resolve, reject) => {
+          const r = new FileReader();
+          r.onload = () => resolve(r.result);
+          r.onerror = () => reject(new Error("Gagal membaca file."));
+          r.readAsDataURL(file);
+        });
+        const slug =
+          document.getElementById("clSlug").value.trim().toLowerCase().replace(/[^a-z0-9_-]+/g, "-").replace(/^-+|-+$/g, "") ||
+          "klien";
+        const res = await fetch("/api/cms?action=upload-media", {
+          method: "POST",
+          credentials: "same-origin",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ slug, slot, dataUrl })
+        });
+        const j = await res.json().catch(() => ({}));
+        if (!res.ok || !j.ok) throw new Error(j.error || `Gagal upload file (HTTP ${res.status})`);
+        return j.url;
+      }
+
+      function mediaForSave(id) {
+        const val = getVal(id);
+        const nd = tplDefaults(currentTplKey());
+        return nd && val === nd[SINGLE_MEDIA[id]] ? "" : val;
+      }
+      function listForSave(id, defKey) {
+        const list = readList(id);
+        const nd = tplDefaults(currentTplKey());
+        return nd && sameList(list, nd[defKey]) ? [] : list;
+      }
+
+      ["clCoverVideo", "clMusicUrl"].forEach((id) => {
+        document.getElementById(id)?.addEventListener("input", () => refreshMediaUI());
+      });
+      document.getElementById("clGalleryPhotos")?.addEventListener("input", () => refreshMediaUI());
+      document.getElementById("clGalleryVideos")?.addEventListener("input", () => refreshMediaUI());
+      ["input", "change"].forEach((evt) => {
+        document.getElementById("clTemplateUrl")?.addEventListener(evt, applyTemplateMediaDefaults);
+      });
+
+      document.querySelectorAll("[data-reset-media]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = btn.getAttribute("data-reset-media");
+          const nd = tplDefaults(currentTplKey());
+          setVal(id, nd ? nd[SINGLE_MEDIA[id]] || "" : "");
+          refreshMediaUI();
+          markDirty(true);
+        });
+      });
+      document.getElementById("clResetGalleryBtn")?.addEventListener("click", () => {
+        const nd = tplDefaults(currentTplKey());
+        if (!nd) return;
+        writeList("clGalleryPhotos", nd.galleryPhotos);
+        refreshMediaUI();
+        markDirty(true);
+      });
+      document.getElementById("clResetVideosBtn")?.addEventListener("click", () => {
+        const nd = tplDefaults(currentTplKey());
+        if (!nd) return;
+        writeList("clGalleryVideos", nd.galleryVideos);
+        refreshMediaUI();
+        markDirty(true);
+      });
+      document.getElementById("clResetAllMediaBtn")?.addEventListener("click", resetAllMediaToDefault);
+
+      document.querySelectorAll("[data-upload-video], [data-upload-audio]").forEach((fileInput) => {
+        fileInput.addEventListener("change", async () => {
+          const file = fileInput.files && fileInput.files[0];
+          if (!file) return;
+          const targetId = fileInput.getAttribute("data-upload-video") || fileInput.getAttribute("data-upload-audio");
+          const slot = fileInput.getAttribute("data-upload-slot") || "media";
+          const span = fileInput.parentElement?.querySelector("span");
+          const orig = span ? span.textContent : "Upload";
+          if (span) span.textContent = "Mengunggah...";
+          try {
+            const url = await uploadRawMediaFile(file, slot);
+            setVal(targetId, url);
+            showToast("File berhasil diunggah.");
+            markDirty(true);
+            refreshMediaUI();
+          } catch (err) {
+            showPersistentError(String(err.message || err));
+            showToast(String(err.message || err), true);
+          } finally {
+            fileInput.value = "";
+            if (span) span.textContent = orig;
+          }
+        });
+      });
+
+      document.getElementById("clVideoUploadInput")?.addEventListener("change", async (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const span = e.target.parentElement?.querySelector("span");
+        const orig = span ? span.textContent : "+ Upload MP4";
+        if (span) span.textContent = "Mengunggah...";
+        try {
+          const l = readList("clGalleryVideos");
+          const url = await uploadRawMediaFile(file, `vid-${l.length + 1}`);
+          l.push(url);
+          writeList("clGalleryVideos", l);
+          showToast("Video ditambahkan.");
+          markDirty(true);
+          refreshMediaUI();
+        } catch (err) {
+          showPersistentError(String(err.message || err));
+          showToast(String(err.message || err), true);
+        } finally {
+          e.target.value = "";
+          if (span) span.textContent = orig;
+        }
+      });
+
+      document.getElementById("clAddVideoUrlBtn")?.addEventListener("click", () => {
+        const url = (prompt("Tempel URL video (.mp4):") || "").trim();
+        if (!url) return;
+        const l = readList("clGalleryVideos");
+        l.push(url);
+        writeList("clGalleryVideos", l);
+        refreshMediaUI();
+        markDirty(true);
+      });
 
       ["clOgImage", "clCoverPhoto", "clCouplePhoto", "clGroomPhoto", "clBridePhoto"].forEach((id) => {
         document.getElementById(id)?.addEventListener("input", () => updateThumbPreview(id));
@@ -1867,6 +2503,7 @@ import UndangkaLogo from '../components/UndangkaLogo.astro';
             uploaded++;
           }
           showToast(`${uploaded} foto galeri berhasil diunggah.`);
+          refreshMediaUI();
         } catch (err) {
           showPersistentError(String(err.message || err));
           showToast(String(err.message || err), true);
@@ -1886,6 +2523,7 @@ import UndangkaLogo from '../components/UndangkaLogo.astro';
         if (m) document.getElementById("clOgImage").value = `/templates/${m[1]}/assets/og-share.jpg`;
         else if (t.thumbnail) document.getElementById("clOgImage").value = t.thumbnail.startsWith("/") ? t.thumbnail : `/${t.thumbnail}`;
         updateThumbPreview("clOgImage");
+        applyTemplateMediaDefaults();
       });
 
       function setVal(id, v) {
@@ -1902,6 +2540,8 @@ import UndangkaLogo from '../components/UndangkaLogo.astro';
         document.getElementById("clOgImage").value = "/og-default.jpg";
         ["clOgImage", "clCoverPhoto", "clCouplePhoto", "clGroomPhoto", "clBridePhoto"].forEach(updateThumbPreview);
         document.getElementById("clientFormHeading").textContent = "Buat Link Klien";
+        appliedTplKey = "";
+        refreshMediaUI();
         document.getElementById("submitClientBtn").querySelector("span").textContent = "Simpan Link Klien";
         document.getElementById("cancelClientEditBtn").hidden = true;
       }
@@ -1958,6 +2598,8 @@ import UndangkaLogo from '../components/UndangkaLogo.astro';
         setVal("clCoverVideo", ct.coverVideo);
         setVal("clGalleryVideos", Array.isArray(ct.galleryVideos) ? ct.galleryVideos.join("\n") : "");
         setVal("clMusicUrl", ct.musicUrl || c.musicUrl);
+        appliedTplKey = currentTplKey();
+        applyTemplateMediaDefaults();
 
         ["clOgImage", "clCoverPhoto", "clCouplePhoto", "clGroomPhoto", "clBridePhoto"].forEach(updateThumbPreview);
         document.getElementById("submitClientBtn").querySelector("span").textContent = "Update Link Klien";
@@ -2182,14 +2824,14 @@ import UndangkaLogo from '../components/UndangkaLogo.astro';
           bank2Number: getVal("clBank2Num"),
           bank2Holder: getVal("clBank2Holder"),
           giftAddress: getVal("clGiftAddr"),
-          coverPhoto: getVal("clCoverPhoto"),
-          couplePhoto: getVal("clCouplePhoto"),
-          groomPhoto: getVal("clGroomPhoto"),
-          bridePhoto: getVal("clBridePhoto"),
-          galleryPhotos,
-          coverVideo: getVal("clCoverVideo"),
-          galleryVideos,
-          musicUrl: getVal("clMusicUrl")
+          coverPhoto: mediaForSave("clCoverPhoto"),
+          couplePhoto: mediaForSave("clCouplePhoto"),
+          groomPhoto: mediaForSave("clGroomPhoto"),
+          bridePhoto: mediaForSave("clBridePhoto"),
+          galleryPhotos: listForSave("clGalleryPhotos", "galleryPhotos"),
+          coverVideo: mediaForSave("clCoverVideo"),
+          galleryVideos: listForSave("clGalleryVideos", "galleryVideos"),
+          musicUrl: mediaForSave("clMusicUrl")
         };
 
         const prevClients = JSON.parse(JSON.stringify(state.clients));

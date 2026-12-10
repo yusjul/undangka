@@ -390,15 +390,26 @@ export default async function handler(req, res) {
         .replace(/[^a-z0-9_-]+/g, '-')
         .slice(0, 32) || 'photo';
       const dataUrl = String(body.dataUrl || '');
-      const match = dataUrl.match(/^data:image\/(jpeg|jpg|png|webp);base64,([A-Za-z0-9+/=\s]+)$/i);
+      const match = dataUrl.match(/^data:(image\/(jpeg|jpg|png|webp)|video\/(mp4|webm)|audio\/(mpeg|mp3));base64,([A-Za-z0-9+/=\s]+)$/i);
       if (!match) {
-        return sendJson(res, 400, { ok: false, error: 'Format gambar harus JPG, PNG, atau WEBP.' });
+        return sendJson(res, 400, { ok: false, error: 'Format file harus JPG, PNG, WEBP, MP4, WEBM, atau MP3.' });
       }
-      const rawExt = match[1].toLowerCase() === 'jpeg' ? 'jpg' : match[1].toLowerCase();
-      const base64Clean = match[2].replace(/\s+/g, '');
+      const mimeType = match[1].toLowerCase();
+      const rawExt = mimeType.startsWith('image/')
+        ? (match[2].toLowerCase() === 'jpeg' ? 'jpg' : match[2].toLowerCase())
+        : mimeType.startsWith('video/')
+          ? match[3].toLowerCase()
+          : 'mp3';
+      const base64Clean = match[5].replace(/\s+/g, '');
       const byteSize = Math.floor((base64Clean.length * 3) / 4);
-      if (byteSize > 2 * 1024 * 1024) {
-        return sendJson(res, 413, { ok: false, error: 'Ukuran foto terlalu besar (maksimal 2 MB).' });
+      const maxBytes = mimeType.startsWith('image/') ? 2 * 1024 * 1024 : 3.2 * 1024 * 1024;
+      if (byteSize > maxBytes) {
+        return sendJson(res, 413, {
+          ok: false,
+          error: mimeType.startsWith('image/')
+            ? 'Ukuran foto terlalu besar (maksimal 2 MB).'
+            : 'Ukuran video/audio maksimal 3 MB untuk upload langsung. Untuk file lebih besar, tempel URL langsung.'
+        });
       }
 
       const fileName = `${slot}-${Date.now()}.${rawExt}`;
