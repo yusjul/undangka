@@ -20,7 +20,7 @@
 
   const PROFILES = {
     "bugis-obsidian": {
-      coupleDisplay: ["Alya & Fadhil"],
+      coupleDisplay: ["Fadhil & Alya", "Alya & Fadhil"],
       groomShort: ["Fadhil"],
       brideShort: ["Alya"],
       groomFull: ["Fadhil Pratama, S.T.", "Fadhil Pratama"],
@@ -32,10 +32,10 @@
       dates: ["Sabtu, 24 Juli 2027", "24/07/2027"],
       bank1Name: ["BANK BCA"],
       bank1Num: ["7840 9921 45", "7840992145"],
-      bank1Holder: ["Alya Ramadhani"],
+      bank1Holder: ["Fadhil Pratama"],
       bank2Name: ["BANK MANDIRI"],
       bank2Num: ["1520 0884 7120", "152008847120"],
-      bank2Holder: ["Fadhil Pratama"],
+      bank2Holder: ["Alya Ramadhani"],
       coverImgs: ["obsidian-seated.jpg"],
       coupleImgs: ["umbrella-couple.jpg"],
       groomImgs: ["groom-portrait.jpg"],
