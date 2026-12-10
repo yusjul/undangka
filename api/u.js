@@ -167,7 +167,7 @@ export default async function handler(req, res) {
   <meta name="twitter:description" content="${escapeHtml(pageDesc)}" />
   <meta name="twitter:image" content="${escapeHtml(absOgImg)}" />
   <style>html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#05060c;}iframe{width:100%;height:100%;border:0;display:block;}</style>
-  <script>window.__UNDANGKA_CLIENT__ = ${safeClientJson};</script>
+  <script>window.__UNDANGKA_CLIENT_LIVE__ = true; window.__UNDANGKA_CLIENT__ = ${safeClientJson};</script>
 </head>
 <body>
   <iframe src="${escapeHtml(iframeSrc)}" title="${escapeHtml(pageTitle)}" allow="autoplay; clipboard-write; fullscreen"></iframe>

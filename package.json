@@ -7,6 +7,7 @@
   "scripts": {
     "dev": "astro dev",
     "start": "astro dev",
+    "prebuild": "node scripts/sync-themes-data.mjs",
     "build": "astro build",
     "preview": "astro preview"
   },

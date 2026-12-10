@@ -6,7 +6,9 @@ const COOKIE_NAME = 'undangka_admin_session';
 const DEFAULT_REPO = (process.env.GITHUB_REPO || 'yusjul/undangka').trim();
 const DEFAULT_BRANCH = (process.env.GITHUB_BRANCH || 'main').trim();
 const CMS_PATH = 'src/data/cms.json';
-const THEMES_JS_PATH = 'public/js/themes-data.js';
+
+// Warm-instance SHA cache to avoid unnecessary GET roundtrips before PUT
+let cachedCmsSha = '';
 
 function getEnvToken() {
   return String(process.env.GITHUB_TOKEN || '').trim();
@@ -156,15 +158,21 @@ async function fetchGithubFile(filePath) {
   return { ok: true, status: res.status, error: '', data };
 }
 
-async function putGithubFile(filePath, utf8Content, message, attempt = 0) {
+async function putGithubFile(filePath, utf8Content, message, knownSha = '', attempt = 0) {
   const token = getEnvToken();
   if (!token) throw new Error('GITHUB_TOKEN belum diatur di Vercel Environment Variables.');
 
-  const existing = await fetchGithubFile(filePath);
-  if (!existing.ok && existing.status !== 404) {
-    throw new Error(
-      `Gagal membaca ${filePath} dari GitHub (${existing.error}). Periksa izin Contents: Read and write pada GITHUB_TOKEN.`
-    );
+  let sha = String(knownSha || '').trim();
+  if (!sha) {
+    const existing = await fetchGithubFile(filePath);
+    if (!existing.ok && existing.status !== 404) {
+      throw new Error(
+        `Gagal membaca ${filePath} dari GitHub (${existing.error}). Periksa izin Contents: Read and write pada GITHUB_TOKEN.`
+      );
+    }
+    if (existing.ok && existing.data && existing.data.sha) {
+      sha = existing.data.sha;
+    }
   }
 
   const body = {
@@ -172,9 +180,7 @@ async function putGithubFile(filePath, utf8Content, message, attempt = 0) {
     content: Buffer.from(utf8Content, 'utf-8').toString('base64'),
     branch: DEFAULT_BRANCH
   };
-  if (existing.ok && existing.data && existing.data.sha) {
-    body.sha = existing.data.sha;
-  }
+  if (sha) body.sha = sha;
 
   const url = `https://api.github.com/repos/${DEFAULT_REPO}/contents/${filePath}`;
   const res = await fetch(url, {
@@ -187,8 +193,9 @@ async function putGithubFile(filePath, utf8Content, message, attempt = 0) {
     cache: 'no-store'
   });
 
-  if (res.status === 409 && attempt < 1) {
-    return putGithubFile(filePath, utf8Content, message, attempt + 1);
+  // If SHA was stale (409 conflict or 422 missing/wrong sha), fetch fresh SHA once and retry
+  if ((res.status === 409 || res.status === 422) && attempt < 1) {
+    return putGithubFile(filePath, utf8Content, message, '', attempt + 1);
   }
 
   if (!res.ok) {
@@ -213,11 +220,12 @@ async function getLiveCmsData() {
   try {
     const ghFile = await fetchGithubFile(CMS_PATH);
     if (ghFile.ok && ghFile.data && ghFile.data.content) {
+      if (ghFile.data.sha) cachedCmsSha = ghFile.data.sha;
       const decoded = Buffer.from(ghFile.data.content.replace(/\n/g, ''), 'base64').toString('utf-8');
-      return { source: 'github', data: JSON.parse(decoded) };
+      return { source: 'github', sha: ghFile.data.sha || '', data: JSON.parse(decoded) };
     }
   } catch {}
-  return { source: 'bundled', data: readBundledCms() };
+  return { source: 'bundled', sha: '', data: readBundledCms() };
 }
 
 function sendJson(res, status, obj) {
@@ -260,14 +268,18 @@ export default async function handler(req, res) {
       'Cache-Control',
       isFresh ? 'no-store, max-age=0' : 'public, s-maxage=5, stale-while-revalidate=30'
     );
-    return sendJson(res, 200, { ok: true, source: live.source, data: live.data });
+    return sendJson(res, 200, { ok: true, source: live.source, sha: live.sha, data: live.data });
   }
 
   if (action === 'status' && req.method === 'GET') {
     res.setHeader('Cache-Control', 'no-store, max-age=0');
-    const gh = hasGitHubToken
-      ? await checkGithubAccess()
-      : { connected: false, canPush: false, error: 'GITHUB_TOKEN belum diatur.' };
+    const includeData = urlObj.searchParams.get('includeData') === '1' && authenticated;
+    const [gh, live] = await Promise.all([
+      hasGitHubToken
+        ? checkGithubAccess()
+        : Promise.resolve({ connected: false, canPush: false, error: 'GITHUB_TOKEN belum diatur.' }),
+      includeData ? getLiveCmsData() : Promise.resolve(null)
+    ]);
     return sendJson(res, 200, {
       ok: true,
       mode: 'vercel-github',
@@ -278,7 +290,8 @@ export default async function handler(req, res) {
       githubCanPush: gh.canPush,
       githubError: gh.error,
       authenticated,
-      repo: DEFAULT_REPO
+      repo: DEFAULT_REPO,
+      ...(live ? { data: live.data, sha: live.sha, source: live.source } : {})
     });
   }
 
@@ -322,37 +335,32 @@ export default async function handler(req, res) {
       });
     }
     try {
-      const data = await readBodyJson(req);
-      const pretty = JSON.stringify(data, null, 2);
-      const jsBanner =
-        '/**\n * UNDANGANTA — FILE DATA UTAMA CMS (DIKELOLA OTOMATIS LEWAT /admin)\n */\n\nwindow.UNDANGANTA_CONFIG = ' +
-        pretty +
-        ';\n';
+      const startedAt = Date.now();
+      const body = await readBodyJson(req);
+      const isWrapped = body && typeof body === 'object' && body.data && typeof body.data === 'object' && !Array.isArray(body.data);
+      const data = isWrapped ? body.data : body;
+      const expectedSha = String((isWrapped ? body.expectedSha : '') || cachedCmsSha || '').trim();
 
+      const pretty = JSON.stringify(data, null, 2);
+
+      // Single fast atomic PUT to src/data/cms.json (themes-data.js is auto-synced during Vercel build via prebuild)
       const commitRes = await putGithubFile(
         CMS_PATH,
         pretty + '\n',
-        'cms: update website content & clients from /admin'
+        'cms: update website content & clients from /admin',
+        expectedSha
       );
 
-      // Sinkronisasi mirror themes-data.js (non-blocking agar tidak membatalkan simpan utama jika terjadi 409)
-      let jsSyncWarning = '';
-      try {
-        await putGithubFile(
-          THEMES_JS_PATH,
-          jsBanner,
-          'cms: sync public/js/themes-data.js from /admin'
-        );
-      } catch (e) {
-        jsSyncWarning = String(e.message || e);
-      }
+      const newSha = commitRes?.content?.sha || '';
+      if (newSha) cachedCmsSha = newSha;
 
       return sendJson(res, 200, {
         ok: true,
+        sha: newSha,
         commitSha: commitRes?.commit?.sha || '',
         clientsCount: Array.isArray(data.clients) ? data.clients.length : 0,
-        warning: jsSyncWarning,
-        message: 'Tersimpan permanen ke GitHub dan langsung aktif di website.'
+        elapsedMs: Date.now() - startedAt,
+        message: 'Tersimpan permanen ke server dan langsung aktif.'
       });
     } catch (err) {
       return sendJson(res, 500, { ok: false, error: String(err.message || err) });
@@ -397,16 +405,13 @@ export default async function handler(req, res) {
       const relPath = `uploads/clients/${slug}/${fileName}`;
       const ghPath = `public/${relPath}`;
 
+      // Unique timestamped filename: skip unnecessary GET roundtrip and PUT directly
       const token = getEnvToken();
-      const existing = await fetchGithubFile(ghPath);
       const putBody = {
         message: `media(${slug}): upload ${fileName} from /admin`,
         content: base64Clean,
         branch: DEFAULT_BRANCH
       };
-      if (existing.ok && existing.data && existing.data.sha) {
-        putBody.sha = existing.data.sha;
-      }
 
       const ghRes = await fetch(`https://api.github.com/repos/${DEFAULT_REPO}/contents/${ghPath}`, {
         method: 'PUT',

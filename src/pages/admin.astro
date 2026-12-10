@@ -1253,6 +1253,7 @@ import UndangkaLogo from '../components/UndangkaLogo.astro';
       }
 
       let state = getInitialConfig();
+      let currentCmsSha = "";
 
       function markDirty(isDirty) {
         const b = document.getElementById("unsavedBadge");
@@ -1341,6 +1342,7 @@ import UndangkaLogo from '../components/UndangkaLogo.astro';
           if (!r.ok) return;
           const j = await r.json();
           if (j && j.ok && j.data) {
+            if (j.sha) currentCmsSha = j.sha;
             state = normalizeState(j.data);
             localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
             renderAllEditors();
@@ -1351,7 +1353,7 @@ import UndangkaLogo from '../components/UndangkaLogo.astro';
 
       async function checkServerMode() {
         try {
-          const r1 = await fetch("/api/cms?action=status", { credentials: "same-origin" });
+          const r1 = await fetch("/api/cms?action=status&includeData=1", { credentials: "same-origin" });
           if (r1.ok) {
             const d1 = await r1.json();
             if (d1 && d1.ok) {
@@ -1363,7 +1365,15 @@ import UndangkaLogo from '../components/UndangkaLogo.astro';
                 showLoginGate();
               } else {
                 hideLoginGate();
-                await hydrateFromLiveServer();
+                if (d1.data) {
+                  if (d1.sha) currentCmsSha = d1.sha;
+                  state = normalizeState(d1.data);
+                  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+                  renderAllEditors();
+                  markDirty(false);
+                } else {
+                  await hydrateFromLiveServer();
+                }
               }
               return;
             }
@@ -1436,20 +1446,26 @@ import UndangkaLogo from '../components/UndangkaLogo.astro';
           if (saveBtn) saveBtn.disabled = true;
           if (saveSpan) saveSpan.textContent = "Menyimpan...";
           try {
+            const payload =
+              serverMode === "vercel-github"
+                ? { data: state, expectedSha: currentCmsSha }
+                : state;
             const res = await fetch("/api/cms?action=save", {
               method: "POST",
               credentials: "same-origin",
               headers: { "Content-Type": "application/json" },
-              body: JSON.stringify(state)
+              body: JSON.stringify(payload)
             });
             const d = await res.json().catch(() => ({}));
             if (res.ok && d && d.ok) {
+              if (d.sha) currentCmsSha = d.sha;
               localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
               markDirty(false);
               if (!silent) {
+                const sec = d.elapsedMs ? ` (${(d.elapsedMs / 1000).toFixed(1)} dtk)` : "";
                 showToast(
                   serverMode === "vercel-github"
-                    ? "Tersimpan permanen ke server dan langsung aktif."
+                    ? `Tersimpan permanen ke server${sec} dan langsung aktif.`
                     : "Tersimpan ke file proyek lokal."
                 );
               }
@@ -2191,6 +2207,9 @@ import UndangkaLogo from '../components/UndangkaLogo.astro';
           if (existingIdx >= 0) state.clients[existingIdx] = item;
           else state.clients.push(item);
         }
+
+        // Optimistic render so list updates instantly while server commit completes
+        renderCmsClients();
 
         const ok = await persistState();
         submitBtn.disabled = false;

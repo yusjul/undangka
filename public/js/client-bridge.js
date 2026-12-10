@@ -813,27 +813,39 @@
   }
 
   async function boot() {
-    // 1. Fast synchronous paint from parent window if available
-    try {
-      const parentClient = window.parent && window.parent.__UNDANGKA_CLIENT__;
-      if (parentClient && String(parentClient.slug || "").toLowerCase() === clientSlug) {
-        hydrateClientContent(parentClient);
-      }
-    } catch {}
-
-    // 2. Always wire live server wishes
+    // Always wire live server wishes immediately
     initLiveWishes();
 
-    // 3. Fetch latest authoritative client data from /api/u?slug=<slug>&format=json
+    // 1. If parent page was served live by /api/u, hydrate synchronously (0ms, no extra fetch)
+    let parentClient = null;
+    let parentIsLive = false;
+    try {
+      parentClient = window.parent && window.parent.__UNDANGKA_CLIENT__;
+      parentIsLive = Boolean(window.parent && window.parent.__UNDANGKA_CLIENT_LIVE__);
+    } catch {}
+
+    if (parentIsLive && parentClient && String(parentClient.slug || "").toLowerCase() === clientSlug) {
+      hydrateClientContent(parentClient);
+      return;
+    }
+
+    // 2. Otherwise (e.g. statically generated /u/<slug>/index.html), fetch latest live client FIRST
+    //    so newly saved edits take effect immediately without stale double-replacement.
     try {
       const res = await fetch(`/api/u?slug=${encodeURIComponent(clientSlug)}&format=json`, { cache: "no-store" });
       if (res.ok) {
         const json = await res.json();
         if (json && json.ok && json.client) {
           hydrateClientContent(json.client);
+          return;
         }
       }
     } catch {}
+
+    // 3. Offline / Laragon static fallback
+    if (parentClient && String(parentClient.slug || "").toLowerCase() === clientSlug) {
+      hydrateClientContent(parentClient);
+    }
   }
 
   if (document.readyState === "loading") {
