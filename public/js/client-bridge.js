@@ -19,6 +19,29 @@
   if (!clientSlug) return; // Mode Preview Katalog: biarkan demo asli template
 
   const PROFILES = {
+    "bugis-obsidian": {
+      coupleDisplay: ["Alya & Fadhil"],
+      groomShort: ["Fadhil"],
+      brideShort: ["Alya"],
+      groomFull: ["Fadhil Pratama, S.T.", "Fadhil Pratama"],
+      brideFull: ["Alya Ramadhani, S.Ars.", "Alya Ramadhani"],
+      groomParents: ["Putra Pertama dari Bapak Ir. H. Darmawan & Ibu Hj. Siti Rahma"],
+      brideParents: ["Putri Kedua dari Bapak H. Ahmad Syarif & Ibu Hj. Nurhayati"],
+      groomIg: ["@fadhil.pratama"],
+      brideIg: ["@alya.ramadhani"],
+      dates: ["Sabtu, 24 Juli 2027", "24/07/2027"],
+      bank1Name: ["BANK BCA"],
+      bank1Num: ["7840 9921 45", "7840992145"],
+      bank1Holder: ["Alya Ramadhani"],
+      bank2Name: ["BANK MANDIRI"],
+      bank2Num: ["1520 0884 7120", "152008847120"],
+      bank2Holder: ["Fadhil Pratama"],
+      coverImgs: ["obsidian-seated.jpg"],
+      coupleImgs: ["umbrella-couple.jpg"],
+      groomImgs: ["groom-portrait.jpg"],
+      brideImgs: ["bride-portrait.jpg"],
+      darkWish: true
+    },
     "mocha-atelier": {
       coupleDisplay: ["Rafka & Nabila"],
       groomShort: ["Rafka"],
@@ -402,13 +425,33 @@
     if (galList.length) {
       const galSec = document.getElementById("galeri");
       if (galSec) {
-        const galImgs = [...galSec.querySelectorAll(".ph-slide img, .ph-thumb img, .gal-item img, .gallery-card img, .mosaic-card img")];
+        const galImgs = [...galSec.querySelectorAll(".ph-slide img, .ph-thumb img, .sheet-cell img, .gal-item img, .gallery-card img, .mosaic-card img")];
         galImgs.forEach((img, i) => {
           const nextSrc = galList[i % galList.length];
           img.src = nextSrc;
           if (img.dataset && img.dataset.full) img.dataset.full = nextSrc;
         });
       }
+    }
+
+    // Cover Video & Gallery Video Slideshow URLs (TM-07 / TM-08)
+    const coverVidUrl = resolveUrl(c.coverVideo);
+    if (coverVidUrl) {
+      document.querySelectorAll("#coverVideo, .desk-bg-video").forEach((v) => {
+        v.src = coverVidUrl;
+        v.load?.();
+        v.play?.().catch(() => {});
+      });
+    }
+    const vidList = Array.isArray(c.galleryVideos)
+      ? c.galleryVideos.map(resolveUrl).filter(Boolean)
+      : [];
+    if (vidList.length) {
+      const vidEls = [...document.querySelectorAll("#videoSlideshow .vid-slide video")];
+      vidEls.forEach((v, i) => {
+        v.src = vidList[i % vidList.length];
+        v.load?.();
+      });
     }
   }
 
@@ -602,6 +645,13 @@
     function renderWishes(wishes) {
       const countEl = document.getElementById("wishCountPill");
       if (countEl) countEl.textContent = `${wishes.length} Ucapan`;
+      const hEl = document.getElementById("countHadir");
+      const tEl = document.getElementById("countTidak");
+      if (hEl || tEl) {
+        const hadirCount = wishes.filter((w) => w.status === "Hadir").length;
+        if (hEl) hEl.textContent = String(hadirCount);
+        if (tEl) tEl.textContent = String(wishes.length - hadirCount);
+      }
 
       if (!wishes.length) {
         listEl.innerHTML = `<div style="padding:20px;text-align:center;font-size:13px;opacity:0.75;border-radius:12px;border:1px dashed currentColor;">Belum ada ucapan. Jadilah yang pertama mengirim doa restu.</div>`;

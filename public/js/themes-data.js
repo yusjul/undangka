@@ -180,6 +180,25 @@ window.UNDANGANTA_CONFIG = {
       "previewUrl": "templates/mocha-atelier/index.html",
       "musicUrl": "templates/mocha-atelier/music.mp3",
       "featured": true
+    },
+    {
+      "id": "TM-08",
+      "title": "Bugis Obsidian Gold — Video Cover & Slideshow",
+      "category": "Adat Nusantara",
+      "price": "Rp 99K",
+      "badge": "TERBARU",
+      "rating": "5.0",
+      "tags": [
+        "Video Cover",
+        "Video & Photo Slideshow",
+        "Adat Bugis Gold",
+        "Mappacci & Akad"
+      ],
+      "thumbnail": "templates/bugis-obsidian/assets/thumb-showcase.png",
+      "heroImage": "templates/bugis-obsidian/assets/umbrella-couple.jpg",
+      "previewUrl": "templates/bugis-obsidian/index.html",
+      "musicUrl": "templates/bugis-obsidian/music.mp3",
+      "featured": true
     }
   ],
   "pricing": [

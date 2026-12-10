@@ -1014,6 +1014,16 @@ import UndangkaLogo from '../components/UndangkaLogo.astro';
                   </div>
 
                   <div class="adm-field">
+                    <label class="adm-label" for="clCoverVideo">URL Video Cover (.mp4, Opsional)</label>
+                    <input type="text" id="clCoverVideo" class="adm-input" placeholder="https://.../cover.mp4" />
+                  </div>
+
+                  <div class="adm-field">
+                    <label class="adm-label" for="clGalleryVideos">URL Video Slideshow (1 per baris, Opsional)</label>
+                    <textarea id="clGalleryVideos" class="adm-textarea" style="min-height:56px;" placeholder="https://.../clip-1.mp4"></textarea>
+                  </div>
+
+                  <div class="adm-field">
                     <label class="adm-label" for="clMusicUrl">URL Musik MP3 (Opsional)</label>
                     <input type="text" id="clMusicUrl" class="adm-input" placeholder="Kosongkan untuk pakai musik bawaan tema" />
                   </div>
@@ -1929,6 +1939,8 @@ import UndangkaLogo from '../components/UndangkaLogo.astro';
         setVal("clGroomPhoto", ct.groomPhoto);
         setVal("clBridePhoto", ct.bridePhoto);
         setVal("clGalleryPhotos", Array.isArray(ct.galleryPhotos) ? ct.galleryPhotos.join("\n") : "");
+        setVal("clCoverVideo", ct.coverVideo);
+        setVal("clGalleryVideos", Array.isArray(ct.galleryVideos) ? ct.galleryVideos.join("\n") : "");
         setVal("clMusicUrl", ct.musicUrl || c.musicUrl);
 
         ["clOgImage", "clCoverPhoto", "clCouplePhoto", "clGroomPhoto", "clBridePhoto"].forEach(updateThumbPreview);
@@ -2121,6 +2133,10 @@ import UndangkaLogo from '../components/UndangkaLogo.astro';
           .split("\n")
           .map((s) => s.trim())
           .filter(Boolean);
+        const galleryVideos = (document.getElementById("clGalleryVideos")?.value || "")
+          .split("\n")
+          .map((s) => s.trim())
+          .filter(Boolean);
 
         const content = {
           groomShort: getVal("clGroomShort"),
@@ -2155,6 +2171,8 @@ import UndangkaLogo from '../components/UndangkaLogo.astro';
           groomPhoto: getVal("clGroomPhoto"),
           bridePhoto: getVal("clBridePhoto"),
           galleryPhotos,
+          coverVideo: getVal("clCoverVideo"),
+          galleryVideos,
           musicUrl: getVal("clMusicUrl")
         };
 

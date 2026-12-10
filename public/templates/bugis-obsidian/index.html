@@ -1,0 +1,2038 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>The Wedding of Alya &amp; Fadhil</title>
+  <meta name="description" content="Undangan Pernikahan Digital Alya &amp; Fadhil — Adat Bugis Obsidian Gold." />
+  <meta property="og:title" content="The Wedding of Alya &amp; Fadhil" />
+  <meta property="og:description" content="Tanpa mengurangi rasa hormat, kami mengundang Bapak/Ibu/Saudara/i untuk hadir di acara pernikahan kami." />
+  <meta property="og:image" content="assets/og-share.jpg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600;1,700&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-obsidian: #131315;
+      --bg-deep: #0c0c0e;
+      --card-charcoal: #2a2a2d;
+      --card-charcoal-2: #353538;
+      --gold: #e5c158;
+      --gold-bright: #f2d479;
+      --gold-deep: #b89232;
+      --gold-soft: rgba(229, 193, 88, 0.28);
+      --ivory: #f8f5ee;
+      --muted: rgba(248, 245, 238, 0.72);
+      --silver-card-top: #e8e9ec;
+      --silver-card-bot: #c8cbd1;
+      --font-script: 'Great Vibes', cursive;
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-arab: 'Amiri', serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg-deep);
+      color: var(--ivory);
+      font-family: var(--font-sans);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    body.locked { overflow: hidden; height: 100vh; }
+    img, video { display: block; max-width: 100%; }
+    button { font-family: inherit; cursor: pointer; border: 0; background: none; color: inherit; }
+    a { color: inherit; text-decoration: none; }
+
+    /* =========================================================================
+       01. DESKTOP SPLIT-SCREEN LAYOUT (>= 860px) — STICKY LEFT + 480px RIGHT
+       ========================================================================= */
+    .inv-layout {
+      display: flex;
+      min-height: 100vh;
+      width: 100%;
+    }
+
+    .desktop-showcase {
+      display: none;
+    }
+
+    .invite-shell {
+      position: relative;
+      width: 100%;
+      max-width: 480px;
+      margin: 0 auto;
+      background: var(--bg-obsidian);
+      min-height: 100vh;
+      box-shadow: 0 0 60px rgba(0, 0, 0, 0.75);
+      overflow-x: clip;
+    }
+
+    @media (min-width: 860px) {
+      .desktop-showcase {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        width: calc(100% - 480px);
+        overflow: hidden;
+        background: #0d0d0f;
+        border-right: 1px solid rgba(229, 193, 88, 0.2);
+        z-index: 10;
+      }
+
+      .desk-bg-video {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        opacity: 0.28;
+        filter: blur(2px) saturate(0.95);
+        transform: scale(1.04);
+      }
+
+      .desk-scrim {
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(circle at 50% 42%, rgba(19, 19, 21, 0.45), rgba(10, 10, 12, 0.9));
+      }
+
+      .desk-stage {
+        position: relative;
+        z-index: 2;
+        text-align: center;
+        padding: 36px;
+        max-width: 440px;
+      }
+
+      .desk-arch {
+        width: 230px;
+        height: 300px;
+        margin: 0 auto 24px;
+        border-radius: 130px 130px 0 0;
+        overflow: hidden;
+        box-shadow: 10px 10px 0 var(--gold), 0 24px 48px rgba(0, 0, 0, 0.6);
+      }
+      .desk-arch img { width: 100%; height: 100%; object-fit: cover; object-position: center 18%; }
+
+      .desk-kicker {
+        font-family: var(--font-serif);
+        font-size: 16px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--gold);
+      }
+      .desk-names {
+        font-family: var(--font-script);
+        font-size: 56px;
+        font-weight: 400;
+        line-height: 1.15;
+        color: var(--ivory);
+        margin-top: 6px;
+      }
+      .desk-date {
+        margin-top: 10px;
+        font-size: 13px;
+        letter-spacing: 0.2em;
+        color: var(--gold-bright);
+      }
+      .desk-quote {
+        margin-top: 16px;
+        font-family: var(--font-serif);
+        font-style: italic;
+        font-size: 15.5px;
+        line-height: 1.6;
+        color: var(--muted);
+      }
+
+      .invite-shell {
+        margin: 0 0 0 auto;
+        width: 480px;
+        max-width: 480px;
+      }
+    }
+
+    /* =========================================================================
+       02. FULL-BLEED VIDEO COVER OVERLAY — CURTAIN SLIDE-UP REVEAL (o1.mp4)
+       ========================================================================= */
+    .cover-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      text-align: center;
+      padding: 58px 24px 36px;
+      background: #141312;
+      overflow: hidden;
+      transform: translateY(0);
+      transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.95s ease;
+    }
+    .cover-overlay.is-opened {
+      transform: translateY(-104%);
+      pointer-events: none;
+    }
+
+    @media (min-width: 860px) {
+      .cover-overlay {
+        left: auto;
+        right: 0;
+        width: 480px;
+      }
+    }
+
+    .cover-video-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 22%;
+      z-index: 0;
+    }
+
+    .cover-scrim {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background:
+        linear-gradient(180deg, rgba(16, 15, 13, 0.58) 0%, rgba(16, 15, 13, 0.14) 36%, rgba(16, 15, 13, 0.2) 64%, rgba(12, 12, 14, 0.86) 100%);
+    }
+
+    .cover-top, .cover-bottom {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+    }
+
+    .cover-kicker {
+      font-family: var(--font-serif);
+      font-size: 16px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      color: var(--ivory);
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.65);
+    }
+
+    .cover-couple {
+      font-family: var(--font-script);
+      font-size: clamp(44px, 11vw, 54px);
+      font-weight: 400;
+      line-height: 1.15;
+      color: var(--ivory);
+      margin-top: 6px;
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.65);
+    }
+
+    .cover-guest-label {
+      font-size: 12.5px;
+      color: rgba(248, 245, 238, 0.85);
+      letter-spacing: 0.04em;
+    }
+
+    .cover-guest-name {
+      font-size: 20px;
+      font-weight: 700;
+      color: #ffffff;
+      margin: 4px 0 14px;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
+    }
+
+    .btn-gold-open {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 12px 28px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+      color: #161410;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      box-shadow: 0 10px 26px rgba(229, 193, 88, 0.34);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .btn-gold-open:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 32px rgba(229, 193, 88, 0.48);
+    }
+    .btn-gold-open svg {
+      width: 17px; height: 17px; stroke: currentColor; fill: none; stroke-width: 2;
+    }
+
+    .cover-note {
+      margin-top: 12px;
+      font-size: 11px;
+      color: rgba(248, 245, 238, 0.72);
+    }
+
+    /* =========================================================================
+       03. REVERSIBLE 4-DIRECTION MOTION & EDGE ORNAMENTS (EXACT o1.mp4 + REVERSE)
+       ========================================================================= */
+    [data-anim] {
+      opacity: 0;
+      will-change: transform, opacity;
+      transition:
+        opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0ms),
+        transform 0.85s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0ms);
+    }
+    [data-anim="bottom"] { transform: translateY(34px); }
+    [data-anim="top"]    { transform: translateY(-28px); }
+    [data-anim="left"]   { transform: translateX(-56px); }
+    [data-anim="right"]  { transform: translateX(56px); }
+    [data-anim="bloom"]  { transform: scale(0.88); }
+
+    [data-anim].in-view {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+
+    .edge-ornament {
+      position: absolute;
+      width: 82px;
+      height: 82px;
+      pointer-events: none;
+      z-index: 3;
+      opacity: 0;
+      transition: opacity 0.85s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .edge-ornament.tl { top: 8px; left: 8px; transform: translate(-24px, -24px) scale(0.82); }
+    .edge-ornament.tr { top: 8px; right: 8px; transform: translate(24px, -24px) scale(0.82) scaleX(-1); }
+    .edge-ornament.bl { bottom: 8px; left: 8px; transform: translate(-24px, 24px) scale(0.82) scaleY(-1); }
+    .edge-ornament.br { bottom: 8px; right: 8px; transform: translate(24px, 24px) scale(0.82) scale(-1, -1); }
+
+    .inv-sec.sec-active .edge-ornament.tl { opacity: 0.92; transform: translate(0, 0) scale(1); }
+    .inv-sec.sec-active .edge-ornament.tr { opacity: 0.92; transform: translate(0, 0) scale(1) scaleX(-1); }
+    .inv-sec.sec-active .edge-ornament.bl { opacity: 0.92; transform: translate(0, 0) scale(1) scaleY(-1); }
+    .inv-sec.sec-active .edge-ornament.br { opacity: 0.92; transform: translate(0, 0) scale(1) scale(-1, -1); }
+
+    /* Repeating Gold Bugis Lace Wave Ribbon */
+    .gold-wave-ribbon {
+      width: 100%;
+      height: 44px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='44' viewBox='0 0 120 44'%3E%3Cpath d='M0 24 Q15 4 30 24 T60 24 T90 24 T120 24 L120 34 Q105 14 90 34 T60 34 T30 34 T0 34 Z' fill='%23e5c158' fill-opacity='0.9'/%3E%3Cpath d='M0 16 Q15 0 30 16 T60 16 T90 16 T120 16' fill='none' stroke='%23f2d479' stroke-width='1.5'/%3E%3Ccircle cx='15' cy='21' r='2.5' fill='%23131315'/%3E%3Ccircle cx='45' cy='21' r='2.5' fill='%23131315'/%3E%3Ccircle cx='75' cy='21' r='2.5' fill='%23131315'/%3E%3Ccircle cx='105' cy='21' r='2.5' fill='%23131315'/%3E%3Cpath d='M0 39 Q15 27 30 39 T60 39 T90 39 T120 39' fill='none' stroke='%23e5c158' stroke-width='1.2' opacity='0.8'/%3E%3C/svg%3E");
+      background-repeat: repeat-x;
+      background-size: 120px 44px;
+      pointer-events: none;
+    }
+
+    .gold-lace-line {
+      width: 100%;
+      height: 26px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='26' viewBox='0 0 64 26'%3E%3Cpath d='M0 13 Q16 2 32 13 T64 13' fill='none' stroke='%23e5c158' stroke-width='1.4'/%3E%3Cpath d='M0 13 Q16 24 32 13 T64 13' fill='none' stroke='%23e5c158' stroke-width='1.4'/%3E%3Ccircle cx='16' cy='13' r='2.2' fill='%23e5c158'/%3E%3Ccircle cx='48' cy='13' r='2.2' fill='%23e5c158'/%3E%3Ccircle cx='32' cy='13' r='3' fill='none' stroke='%23f2d479' stroke-width='1.2'/%3E%3C/svg%3E");
+      background-repeat: repeat-x;
+      background-size: 64px 26px;
+    }
+
+    /* =========================================================================
+       04. SECTIONS: HERO, AYAT, MEMPELAI, SAVE THE DATE & 3 EVENT CARDS
+       ========================================================================= */
+    .inv-sec {
+      position: relative;
+      padding: 54px 22px;
+      overflow: hidden;
+    }
+
+    /* Hero Arch */
+    .hero-sec {
+      padding: 64px 24px 0;
+      text-align: center;
+      min-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .hero-arch-frame {
+      width: 264px;
+      height: 356px;
+      margin: 18px auto 0;
+      border-radius: 150px 150px 0 0;
+      overflow: hidden;
+      box-shadow: 10px 10px 0 var(--gold);
+      background: #242321;
+    }
+    .hero-arch-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 16%;
+    }
+
+    .hero-script-names {
+      font-family: var(--font-script);
+      font-size: 48px;
+      font-weight: 400;
+      color: var(--gold);
+      margin-top: 24px;
+      line-height: 1.15;
+    }
+
+    .gold-flourish {
+      width: 190px;
+      height: 28px;
+      margin: 6px auto 12px;
+      color: var(--gold);
+    }
+
+    .hero-date-text {
+      font-family: var(--font-serif);
+      font-size: 15px;
+      letter-spacing: 0.08em;
+      color: var(--ivory);
+      margin-bottom: 34px;
+    }
+
+    /* Verse Section */
+    .verse-sec {
+      padding: 46px 24px 36px;
+      text-align: center;
+    }
+    .arab-text {
+      font-family: var(--font-arab);
+      font-size: 23px;
+      line-height: 2.05;
+      color: var(--gold-bright);
+      direction: rtl;
+      margin: 10px 0 18px;
+    }
+    .verse-trans {
+      font-size: 13px;
+      line-height: 1.75;
+      color: var(--muted);
+      max-width: 390px;
+      margin: 0 auto 14px;
+    }
+    .verse-ref {
+      font-family: var(--font-serif);
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--gold);
+      margin-bottom: 28px;
+    }
+    .songkok-svg {
+      width: 118px;
+      height: 82px;
+      margin: 14px auto 16px;
+      color: var(--gold);
+    }
+    .salam-title {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 17px;
+      color: var(--gold-bright);
+      margin-bottom: 6px;
+    }
+    .salam-sub {
+      font-size: 12.5px;
+      line-height: 1.6;
+      color: var(--muted);
+    }
+
+    /* Mempelai Alternating Left/Right Arch Layout (EXACT o1.mp4) */
+    .mempelai-sec {
+      padding: 26px 0 42px;
+    }
+
+    .couple-row {
+      display: grid;
+      grid-template-columns: 48% 52%;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+    .couple-row.is-groom {
+      grid-template-columns: 52% 48%;
+    }
+
+    .couple-arch-left {
+      height: 254px;
+      border-radius: 0 130px 0 0;
+      overflow: hidden;
+      box-shadow: 7px 7px 0 var(--gold);
+      background: #232220;
+    }
+    .couple-arch-right {
+      height: 254px;
+      border-radius: 130px 0 0 0;
+      overflow: hidden;
+      box-shadow: -7px 7px 0 var(--gold);
+      background: #232220;
+    }
+    .couple-arch-left img,
+    .couple-arch-right img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 15%;
+    }
+
+    .couple-bio {
+      padding: 12px 16px;
+      text-align: center;
+    }
+    .couple-icon-svg {
+      width: 56px;
+      height: 44px;
+      margin: 0 auto 8px;
+      color: var(--gold);
+    }
+    .couple-name-full {
+      font-family: var(--font-serif);
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--gold-bright);
+      line-height: 1.2;
+    }
+    .couple-parents {
+      margin-top: 8px;
+      font-size: 12px;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+    .ig-gold-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 12px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+      color: #141310;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+    .ig-gold-pill svg {
+      width: 13px; height: 13px; stroke: currentColor; fill: none; stroke-width: 2;
+    }
+
+    .amp-center {
+      text-align: center;
+      margin: 8px 0 14px;
+      font-family: var(--font-script);
+      font-size: 56px;
+      line-height: 1;
+      color: var(--gold);
+    }
+
+    /* Save The Date + Rumah Bugis + 4 Gold Boxes */
+    .date-sec {
+      padding: 36px 20px 44px;
+      text-align: center;
+    }
+    .script-line-head {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .script-line-head::before,
+    .script-line-head::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+    .script-title {
+      font-family: var(--font-script);
+      font-size: 40px;
+      font-weight: 400;
+      color: var(--gold);
+      line-height: 1.15;
+    }
+
+    .rumah-bugis-svg {
+      width: 210px;
+      height: 118px;
+      margin: 6px auto 22px;
+      color: var(--gold);
+    }
+
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      max-width: 340px;
+      margin: 0 auto 18px;
+    }
+    .cd-gold-box {
+      background: linear-gradient(160deg, var(--gold-bright), var(--gold));
+      color: #161410;
+      border-radius: 12px;
+      padding: 12px 6px;
+      box-shadow: 0 8px 20px rgba(229, 193, 88, 0.22);
+    }
+    .cd-num {
+      display: block;
+      font-size: 24px;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+    .cd-lbl {
+      display: block;
+      margin-top: 3px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      opacity: 0.85;
+    }
+
+    .btn-gold-sm {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 20px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+      color: #161410;
+      font-size: 12.5px;
+      font-weight: 700;
+      transition: transform 0.2s ease, filter 0.2s ease;
+    }
+    .btn-gold-sm:hover { transform: translateY(-2px); filter: brightness(1.06); }
+    .btn-gold-sm svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 2; }
+
+    /* 3 Stacked Charcoal Event Cards (Mappacci, Akad, Resepsi) */
+    .events-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      margin-top: 28px;
+    }
+    .event-charcoal-card {
+      background: var(--card-charcoal);
+      border: 1px solid rgba(229, 193, 88, 0.22);
+      border-radius: 18px;
+      padding: 28px 22px 24px;
+      text-align: center;
+      box-shadow: 0 16px 34px rgba(0, 0, 0, 0.4);
+    }
+    .event-ico-svg {
+      width: 64px;
+      height: 54px;
+      margin: 0 auto 8px;
+      color: var(--gold);
+    }
+    .event-title-script {
+      font-family: var(--font-script);
+      font-size: 38px;
+      font-weight: 400;
+      color: var(--gold-bright);
+      line-height: 1.1;
+    }
+    .event-hairline {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      margin: 14px 0 16px;
+      opacity: 0.65;
+    }
+    .event-meta-list {
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .event-meta-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--ivory);
+    }
+    .event-meta-row svg {
+      width: 16px; height: 16px; stroke: var(--gold); fill: none; stroke-width: 1.9;
+      flex-shrink: 0; margin-top: 2px;
+    }
+
+    /* =========================================================================
+       05. DUAL VIDEO + PHOTO SLIDESHOW GALLERY (TATA LETAK MIRIP TEMA 7!)
+       ========================================================================= */
+    .gallery-sec {
+      padding: 46px 18px 48px;
+      background: #1b1b1e;
+      border-top: 1px solid rgba(229, 193, 88, 0.18);
+      border-bottom: 1px solid rgba(229, 193, 88, 0.18);
+    }
+
+    .gallery-head {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+    .gallery-icon-svg {
+      width: 44px;
+      height: 44px;
+      margin: 0 auto 6px;
+      color: var(--gold);
+    }
+
+    /* 1. Widescreen 16:9 Video Slideshow (Tema 7 Style) */
+    .video-reel-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      font-size: 11.5px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .video-slideshow-card {
+      border-radius: 16px;
+      overflow: hidden;
+      background: #0e0e10;
+      border: 1px solid rgba(229, 193, 88, 0.34);
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.55);
+      margin-bottom: 24px;
+    }
+
+    .video-viewport {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #09090b;
+      overflow: hidden;
+    }
+
+    .vid-slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.6s ease;
+    }
+    .vid-slide.is-active {
+      opacity: 1;
+      pointer-events: auto;
+      z-index: 2;
+    }
+    .vid-slide video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .vid-top-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      z-index: 4;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(12, 12, 14, 0.72);
+      border: 1px solid rgba(229, 193, 88, 0.45);
+      backdrop-filter: blur(8px);
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--gold-bright);
+    }
+    .vid-live-dot {
+      width: 6px; height: 6px; border-radius: 50%; background: var(--gold);
+      display: inline-block;
+    }
+
+    .vid-nav-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 5;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: rgba(14, 14, 16, 0.72);
+      border: 1px solid rgba(229, 193, 88, 0.5);
+      color: var(--gold-bright);
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .vid-nav-arrow.prev { left: 10px; }
+    .vid-nav-arrow.next { right: 10px; }
+
+    .vid-controls-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 12px;
+      background: #141417;
+      border-top: 1px solid rgba(229, 193, 88, 0.2);
+    }
+    .vid-chapter-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+    .vid-tab-btn {
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(229, 193, 88, 0.22);
+      transition: all 0.2s;
+    }
+    .vid-tab-btn.is-active {
+      background: var(--gold);
+      color: #141310;
+      border-color: var(--gold);
+    }
+    .vid-play-btn {
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--gold-bright);
+      background: rgba(229, 193, 88, 0.14);
+      border: 1px solid rgba(229, 193, 88, 0.4);
+    }
+
+    /* 2. Portrait Photo Slideshow + 2-Column Fade Grid */
+    .photo-slideshow-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(229, 193, 88, 0.34);
+      background: #101012;
+      margin-bottom: 12px;
+    }
+    .ph-slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.65s ease;
+    }
+    .ph-slide.is-active {
+      opacity: 1;
+      pointer-events: auto;
+      z-index: 2;
+    }
+    .ph-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 18%;
+      cursor: zoom-in;
+    }
+    .ph-bottom-hud {
+      position: absolute;
+      left: 10px;
+      right: 10px;
+      bottom: 10px;
+      z-index: 5;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: rgba(14, 14, 16, 0.78);
+      border: 1px solid rgba(229, 193, 88, 0.38);
+      backdrop-filter: blur(10px);
+    }
+    .ph-caption { font-size: 11.5px; color: var(--ivory); font-weight: 500; }
+    .ph-controls { display: flex; align-items: center; gap: 8px; }
+    .ph-ctrl-btn {
+      width: 24px; height: 24px; border-radius: 50%;
+      background: rgba(229, 193, 88, 0.18); color: var(--gold-bright);
+      display: flex; align-items: center; justify-content: center; font-size: 15px;
+    }
+    .ph-counter { font-size: 11px; font-weight: 700; color: var(--gold); }
+
+    .contact-sheet-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .sheet-cell {
+      position: relative;
+      aspect-ratio: 3 / 4;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1.5px solid rgba(229, 193, 88, 0.22);
+      padding: 0;
+      transition: border-color 0.2s, transform 0.25s;
+    }
+    .sheet-cell.is-active {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 2px rgba(229, 193, 88, 0.3);
+    }
+    .sheet-cell img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 18%;
+    }
+
+    /* =========================================================================
+       06. WEDDING GIFT — SILVER METALLIC CARDS SLIDING FROM LEFT (o1.mp4)
+       ========================================================================= */
+    .gift-sec {
+      padding: 46px 20px;
+      text-align: center;
+    }
+    .gift-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-top: 20px;
+    }
+    .silver-bank-card {
+      background: linear-gradient(145deg, var(--silver-card-top) 0%, #d8dbe0 52%, var(--silver-card-bot) 100%);
+      color: #1b1c1f;
+      border-radius: 16px;
+      padding: 20px 20px 18px;
+      text-align: left;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.42);
+      border: 1px solid rgba(255, 255, 255, 0.65);
+    }
+    .bank-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+    .bank-label-sub { font-size: 11.5px; font-weight: 600; color: #52555c; }
+    .bank-logo-pill {
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: #0e3a8a;
+    }
+    .bank-num-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .bank-field-lbl {
+      display: block;
+      font-size: 10.5px;
+      color: #5b5f68;
+      margin-bottom: 2px;
+    }
+    .bank-num-val {
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: #141518;
+    }
+    .bank-card-foot {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(20, 21, 24, 0.12);
+    }
+    .bank-holder {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #1a1b1f;
+    }
+
+    /* =========================================================================
+       07. GUEST BOOK / RSVP — LIVE WISHES + HADIR / TIDAK HADIR COUNTERS (o1.mp4)
+       ========================================================================= */
+    .guestbook-sec {
+      padding: 44px 18px 54px;
+      text-align: center;
+    }
+    .guestbook-card {
+      background: var(--card-charcoal);
+      border: 1px solid rgba(229, 193, 88, 0.22);
+      border-radius: 18px;
+      padding: 26px 18px;
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.45);
+    }
+    .gb-note-box {
+      margin: 14px 0 18px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: rgba(15, 15, 17, 0.65);
+      border: 1px solid rgba(229, 193, 88, 0.16);
+      font-size: 12px;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+    .gb-counters {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .gb-stat-box {
+      padding: 10px 8px;
+      border-radius: 10px;
+      color: #ffffff;
+      font-weight: 700;
+    }
+    .gb-stat-box.is-hadir { background: #2f7a44; }
+    .gb-stat-box.is-tidak { background: #a83232; }
+    .gb-stat-num { display: block; font-size: 20px; line-height: 1.1; }
+    .gb-stat-lbl { display: block; font-size: 11.5px; opacity: 0.92; margin-top: 2px; }
+
+    .gb-form {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      text-align: left;
+      margin-bottom: 18px;
+    }
+    .gb-input, .gb-select, .gb-textarea {
+      width: 100%;
+      padding: 10px 13px;
+      border-radius: 9px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: #ffffff;
+      color: #161618;
+      font-family: inherit;
+      font-size: 13.5px;
+      outline: none;
+    }
+    .gb-textarea { min-height: 82px; resize: vertical; }
+
+    /* =========================================================================
+       08. FULL-BLEED PORTRAIT FINALE (o1.mp4 00:38-00:43)
+       ========================================================================= */
+    .finale-sec {
+      position: relative;
+      height: 540px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: center;
+      text-align: center;
+      padding: 36px 24px 92px;
+    }
+    .finale-photo {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 16%;
+    }
+    .finale-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(14, 14, 16, 0.1) 0%, rgba(14, 14, 16, 0.35) 55%, rgba(12, 12, 14, 0.92) 100%);
+    }
+    .finale-content {
+      position: relative;
+      z-index: 2;
+    }
+    .finale-kicker {
+      font-size: 12px;
+      letter-spacing: 0.28em;
+      color: var(--gold-bright);
+      text-transform: uppercase;
+    }
+    .finale-names {
+      font-family: var(--font-script);
+      font-size: 50px;
+      color: var(--ivory);
+      line-height: 1.15;
+      margin-top: 4px;
+    }
+
+    /* =========================================================================
+       09. FLOATING GOLD MUSIC FAB, AUTO-SCROLL & BOTTOM NAV (RIGHT-ALIGNED ON DESKTOP)
+       ========================================================================= */
+    .music-fab,
+    .autoscroll-fab {
+      position: fixed;
+      right: max(16px, calc(50% - 224px));
+      z-index: 70;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s ease, transform 0.25s ease;
+    }
+    .music-fab {
+      bottom: 78px;
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+      color: #161410;
+      box-shadow: 0 8px 22px rgba(229, 193, 88, 0.36);
+    }
+    .autoscroll-fab {
+      bottom: 132px;
+      background: rgba(24, 24, 27, 0.9);
+      border: 1px solid rgba(229, 193, 88, 0.55);
+      color: var(--gold-bright);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+    }
+    .music-fab.visible,
+    .autoscroll-fab.visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .music-fab svg, .autoscroll-fab svg {
+      width: 19px; height: 19px; stroke: currentColor; fill: none; stroke-width: 2.1;
+      stroke-linecap: round; stroke-linejoin: round;
+    }
+
+    .floating-nav {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translate(-50%, 24px);
+      width: calc(100% - 28px);
+      max-width: 440px;
+      z-index: 65;
+      padding: 6px 8px;
+      border-radius: 999px;
+      background: rgba(18, 18, 21, 0.9);
+      border: 1px solid rgba(229, 193, 88, 0.32);
+      backdrop-filter: blur(16px);
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 2px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+    .floating-nav.visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translate(-50%, 0);
+    }
+    .nav-pill-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      padding: 5px 2px;
+      border-radius: 999px;
+      font-size: 9.8px;
+      font-weight: 600;
+      color: rgba(248, 245, 238, 0.65);
+      transition: all 0.2s ease;
+    }
+    .nav-pill-item svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 1.8; }
+    .nav-pill-item.active {
+      background: var(--gold);
+      color: #161410;
+    }
+
+    @media (min-width: 860px) {
+      .music-fab, .autoscroll-fab {
+        right: 22px;
+      }
+      .floating-nav {
+        left: auto;
+        right: 20px;
+        width: 440px;
+        transform: translateY(24px);
+      }
+      .floating-nav.visible { transform: translateY(0); }
+    }
+
+    /* Lightbox & Toast */
+    .lightbox-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(8, 8, 10, 0.94);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .lightbox-modal[hidden] { display: none !important; }
+    .lightbox-modal img { max-height: 86vh; max-width: 92vw; border-radius: 12px; border: 1px solid var(--gold-soft); }
+    .lightbox-close {
+      position: absolute; top: 18px; right: 18px;
+      width: 40px; height: 40px; border-radius: 50%;
+      background: rgba(255, 255, 255, 0.14); color: #fff; font-size: 22px;
+    }
+
+    .toast-pill {
+      position: fixed;
+      bottom: 84px;
+      left: 50%;
+      transform: translateX(-50%) translateY(14px);
+      z-index: 180;
+      padding: 9px 18px;
+      border-radius: 999px;
+      background: #141417;
+      border: 1px solid var(--gold);
+      color: var(--gold-bright);
+      font-size: 12.5px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s, transform 0.25s;
+    }
+    .toast-pill.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* === AESTHETIC HAIRLINE SCROLLBAR === */
+    #wishList,
+    .wish-list {
+      max-height: 360px;
+      overflow-y: auto;
+      padding-right: 8px;
+      overscroll-behavior: contain;
+      scroll-behavior: smooth;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(229, 193, 88, 0.36) transparent;
+    }
+    html, body, .invite-shell {
+      scrollbar-width: thin;
+      scrollbar-color: rgba(229, 193, 88, 0.32) transparent;
+    }
+    #wishList::-webkit-scrollbar,
+    html::-webkit-scrollbar,
+    body::-webkit-scrollbar,
+    .invite-shell::-webkit-scrollbar { width: 4px; height: 4px; }
+    #wishList::-webkit-scrollbar-track,
+    html::-webkit-scrollbar-track,
+    body::-webkit-scrollbar-track,
+    .invite-shell::-webkit-scrollbar-track { background: transparent; }
+    #wishList::-webkit-scrollbar-thumb,
+    html::-webkit-scrollbar-thumb,
+    body::-webkit-scrollbar-thumb,
+    .invite-shell::-webkit-scrollbar-thumb { background: rgba(229, 193, 88, 0.36); border-radius: 999px; }
+    #wishList::-webkit-scrollbar-thumb:hover { background: rgba(229, 193, 88, 0.65); }
+    #wishList::-webkit-scrollbar-button,
+    html::-webkit-scrollbar-button,
+    body::-webkit-scrollbar-button { display: none; width: 0; height: 0; }
+  </style>
+</head>
+<body class="locked">
+  <!-- SHARED GOLD FILIGREE CORNER SYMBOL -->
+  <svg width="0" height="0" style="position:absolute;" aria-hidden="true">
+    <defs>
+      <g id="goldCornerFiligree">
+        <path d="M6 6 L64 6 C46 10 38 18 32 30 C28 18 18 12 6 12 Z" fill="#e5c158" opacity="0.9"/>
+        <path d="M6 6 L6 64 C10 46 18 38 30 32 C18 28 12 18 12 6 Z" fill="#e5c158" opacity="0.9"/>
+        <path d="M12 12 C24 12 36 22 44 44 C22 36 12 24 12 12 Z" fill="none" stroke="#f2d479" stroke-width="1.6"/>
+        <circle cx="18" cy="18" r="3" fill="#131315" stroke="#e5c158" stroke-width="1.4"/>
+        <path d="M36 10 Q48 10 54 18 M10 36 Q10 48 18 54" fill="none" stroke="#e5c158" stroke-width="1.4" stroke-linecap="round"/>
+      </g>
+    </defs>
+  </svg>
+
+  <!-- AUDIO PLAYER -->
+  <audio id="bgAudio" src="music.mp3" loop preload="auto"></audio>
+
+  <!-- FULL-SCREEN VIDEO COVER OVERLAY (SLIDES UPWARD ON OPEN LIKE o1.mp4!) -->
+  <section class="cover-overlay" id="coverOverlay" aria-label="Sampul Undangan">
+    <video
+      id="coverVideo"
+      class="cover-video-bg"
+      src="assets/cover-video.mp4"
+      poster="assets/umbrella-couple.jpg"
+      autoplay
+      muted
+      loop
+      playsinline
+    ></video>
+    <div class="cover-scrim" aria-hidden="true"></div>
+
+    <div class="cover-top">
+      <p class="cover-kicker">The Wedding Of</p>
+      <h1 class="cover-couple">Alya &amp; Fadhil</h1>
+    </div>
+
+    <div class="cover-bottom">
+      <p class="cover-guest-label">Kepada Yth.</p>
+      <div class="cover-guest-name" id="guestNameDisplay">Tamu Undangan</div>
+      <button type="button" class="btn-gold-open" id="openInviteBtn">
+        <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+        <span>Buka Undangan</span>
+      </button>
+      <p class="cover-note">Mohon maaf apabila ada kesalahan penulisan nama/gelar</p>
+    </div>
+  </section>
+
+  <!-- SPLIT-SCREEN LAYOUT -->
+  <div class="inv-layout">
+    <!-- DESKTOP LEFT STICKY SHOWCASE (>= 860px) -->
+    <aside class="desktop-showcase" aria-label="Showcase Desktop">
+      <video class="desk-bg-video" src="assets/cover-video.mp4" poster="assets/obsidian-seated.jpg" autoplay muted loop playsinline></video>
+      <div class="desk-scrim" aria-hidden="true"></div>
+      <div class="desk-stage">
+        <div class="desk-arch">
+          <img src="assets/umbrella-couple.jpg" alt="Alya &amp; Fadhil" />
+        </div>
+        <p class="desk-kicker">The Wedding Of</p>
+        <h2 class="desk-names">Alya &amp; Fadhil</h2>
+        <p class="desk-date">Sabtu, 24 Juli 2027</p>
+        <p class="desk-quote">
+          “Dan di antara tanda-tanda kebesaran-Nya ialah Dia menciptakan pasangan-pasangan untukmu agar kamu merasa tenteram kepadanya.”
+        </p>
+      </div>
+    </aside>
+
+    <!-- RIGHT COLUMN: 480px INVITATION STAGE -->
+    <main class="invite-shell" id="inviteShell">
+      <!-- 01. HERO ARCH WITH GOLD OFFSET SHADOW & BUGIS WAVE RIBBON -->
+      <section class="inv-sec hero-sec" id="beranda">
+        <div class="edge-ornament tl"><svg viewBox="0 0 72 72"><use href="#goldCornerFiligree" /></svg></div>
+        <div class="edge-ornament tr"><svg viewBox="0 0 72 72"><use href="#goldCornerFiligree" /></svg></div>
+
+        <div>
+          <div class="hero-arch-frame" data-anim="bloom">
+            <img src="assets/umbrella-couple.jpg" alt="Alya &amp; Fadhil" />
+          </div>
+          <h2 class="hero-script-names" data-anim="bottom" style="--d:80ms;">Alya &amp; Fadhil</h2>
+          <svg class="gold-flourish" viewBox="0 0 200 28" data-anim="bloom" style="--d:140ms;" aria-hidden="true">
+            <path d="M12 14 H76 M124 14 H188" stroke="currentColor" stroke-width="1.2" opacity="0.75"/>
+            <path d="M84 14 C90 4, 110 4, 116 14 C110 24, 90 24, 84 14 Z" fill="none" stroke="currentColor" stroke-width="1.5"/>
+            <circle cx="100" cy="14" r="3.2" fill="currentColor"/>
+            <path d="M68 10 Q76 14 68 18 M132 10 Q124 14 132 18" fill="none" stroke="currentColor" stroke-width="1.3"/>
+          </svg>
+          <p class="hero-date-text" data-anim="bottom" style="--d:180ms;">Sabtu, 24 Juli 2027</p>
+        </div>
+
+        <div class="gold-wave-ribbon" data-anim="bottom" style="margin:0 -24px;" aria-hidden="true"></div>
+      </section>
+
+      <!-- 02. AR-RUM AYAT 21 & SONGKOK TO BONE LINE-ART -->
+      <section class="inv-sec verse-sec" id="salam">
+        <p class="arab-text" data-anim="bottom">
+          وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُمْ مِنْ أَنْفُسِكُمْ أَزْوَاجًا لِتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُمْ مَوَدَّةً وَرَحْمَةً ۚ إِنَّ فِي ذَٰلِكَ لَآيَاتٍ لِقَوْمٍ يَتَفَكَّرُونَ
+        </p>
+        <p class="verse-trans" data-anim="bottom" style="--d:80ms;">
+          Di antara tanda-tanda (kebesaran)-Nya ialah bahwa Dia menciptakan pasangan-pasangan untukmu dari (jenis) dirimu sendiri agar kamu merasa tenteram kepadanya. Dia menjadikan di antaramu rasa cinta dan kasih sayang.
+        </p>
+        <p class="verse-ref" data-anim="bottom" style="--d:130ms;">QS. Ar-Rum : 21</p>
+
+        <div class="gold-lace-line" data-anim="bloom" style="margin:8px -24px 24px;" aria-hidden="true"></div>
+
+        <!-- Minimalist Gold Songkok To Bone SVG (o1.mp4 00:08) -->
+        <svg class="songkok-svg" viewBox="0 0 120 82" data-anim="bloom" aria-hidden="true">
+          <ellipse cx="60" cy="20" rx="44" ry="11" fill="none" stroke="currentColor" stroke-width="2.4"/>
+          <path d="M16 20 V62 C16 70 36 75 60 75 C84 75 104 70 104 62 V20" fill="none" stroke="currentColor" stroke-width="2.4"/>
+          <path d="M16 42 C34 49 86 49 104 42" fill="none" stroke="currentColor" stroke-width="2.4"/>
+          <path d="M16 53 C34 60 86 60 104 53" fill="none" stroke="currentColor" stroke-width="4.5" opacity="0.88"/>
+        </svg>
+
+        <p class="salam-title" data-anim="bottom">Assalamu'alaikum Wr. Wb.</p>
+        <p class="salam-sub" data-anim="bottom" style="--d:80ms;">
+          Kami bermaksud menyelenggarakan pernikahan Putra-Putri kami:
+        </p>
+      </section>
+
+      <!-- 03. MEMPELAI — ASYMMETRIC LEFT/RIGHT ARCH SLIDE-IN (o1.mp4 00:10-00:12) -->
+      <section class="inv-sec mempelai-sec" id="mempelai">
+        <!-- Bride Row: Left Arch + Right Bio -->
+        <div class="couple-row">
+          <div class="couple-arch-left" data-anim="left">
+            <img src="assets/bride-portrait.jpg" alt="Alya Ramadhani" />
+          </div>
+          <div class="couple-bio" data-anim="right" style="--d:90ms;">
+            <!-- Gold Bugis Saloko Crown Line-Art -->
+            <svg class="couple-icon-svg" viewBox="0 0 64 46" aria-hidden="true">
+              <path d="M10 38 C16 22, 48 22, 54 38" fill="none" stroke="currentColor" stroke-width="2.2"/>
+              <path d="M16 32 L12 18 M24 27 L22 12 M32 25 L32 8 M40 27 L42 12 M48 32 L52 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="12" cy="16" r="2.2" fill="currentColor"/>
+              <circle cx="22" cy="10" r="2.4" fill="currentColor"/>
+              <circle cx="32" cy="6" r="2.8" fill="currentColor"/>
+              <circle cx="42" cy="10" r="2.4" fill="currentColor"/>
+              <circle cx="52" cy="16" r="2.2" fill="currentColor"/>
+            </svg>
+            <h3 class="couple-name-full">Alya Ramadhani, S.Ars.</h3>
+            <p class="couple-parents">Putri Kedua dari Bapak H. Ahmad Syarif &amp; Ibu Hj. Nurhayati</p>
+            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="ig-gold-pill">
+              <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/></svg>
+              <span>@alya.ramadhani</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="amp-center" data-anim="bloom">&amp;</div>
+
+        <!-- Groom Row: Left Bio + Right Arch -->
+        <div class="couple-row is-groom">
+          <div class="couple-bio" data-anim="left" style="--d:90ms;">
+            <!-- Gold Passapu / Songkok Line-Art -->
+            <svg class="couple-icon-svg" viewBox="0 0 64 46" aria-hidden="true">
+              <rect x="14" y="14" width="36" height="22" rx="4" fill="none" stroke="currentColor" stroke-width="2.2"/>
+              <path d="M14 27 H50" stroke="currentColor" stroke-width="4" opacity="0.85"/>
+              <path d="M46 14 L54 8 V24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <h3 class="couple-name-full">Fadhil Pratama, S.T.</h3>
+            <p class="couple-parents">Putra Pertama dari Bapak Ir. H. Darmawan &amp; Ibu Hj. Siti Rahma</p>
+            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="ig-gold-pill">
+              <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/></svg>
+              <span>@fadhil.pratama</span>
+            </a>
+          </div>
+          <div class="couple-arch-right" data-anim="right">
+            <img src="assets/groom-portrait.jpg" alt="Fadhil Pratama" />
+          </div>
+        </div>
+
+        <div class="gold-lace-line" data-anim="bloom" style="margin-top:26px;" aria-hidden="true"></div>
+      </section>
+
+      <!-- 04. SAVE THE DATE + RUMAH PANGGUNG BUGIS + 4 GOLD BOXES + 3 EVENT CARDS -->
+      <section class="inv-sec date-sec" id="acara">
+        <div class="script-line-head" data-anim="top">
+          <h2 class="script-title">Save The Date</h2>
+        </div>
+
+        <!-- Minimalist Gold Rumah Adat Bugis Line-Art SVG (o1.mp4 00:14) -->
+        <svg class="rumah-bugis-svg" viewBox="0 0 220 120" data-anim="bloom" aria-hidden="true">
+          <path d="M22 52 L64 18 L106 52 Z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/>
+          <path d="M96 52 L146 16 L198 52 Z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/>
+          <rect x="30" y="52" width="68" height="36" fill="none" stroke="currentColor" stroke-width="2.4"/>
+          <rect x="98" y="52" width="90" height="36" fill="none" stroke="currentColor" stroke-width="2.4"/>
+          <rect x="44" y="62" width="14" height="16" fill="none" stroke="currentColor" stroke-width="2"/>
+          <rect x="70" y="62" width="14" height="16" fill="none" stroke="currentColor" stroke-width="2"/>
+          <rect x="114" y="62" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"/>
+          <rect x="148" y="62" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"/>
+          <path d="M36 88 V108 M64 88 V108 M98 88 V108 M142 88 V108 M182 88 V108 M18 108 H202" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+        </svg>
+
+        <!-- 4 Solid Gold Countdown Boxes -->
+        <div class="countdown-grid" data-anim="bottom">
+          <div class="cd-gold-box"><span class="cd-num" id="cdDays">00</span><span class="cd-lbl">D</span></div>
+          <div class="cd-gold-box"><span class="cd-num" id="cdHours">00</span><span class="cd-lbl">H</span></div>
+          <div class="cd-gold-box"><span class="cd-num" id="cdMins">00</span><span class="cd-lbl">M</span></div>
+          <div class="cd-gold-box"><span class="cd-num" id="cdSecs">00</span><span class="cd-lbl">S</span></div>
+        </div>
+
+        <a
+          href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=The+Wedding+of+Alya+%26+Fadhil&dates=20270724T010000Z/20270724T080000Z"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-gold-sm"
+          data-anim="bottom"
+          style="--d:80ms;"
+        >
+          <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          <span>Simpan ke Kalender</span>
+        </a>
+
+        <!-- 3 Stacked Charcoal Event Cards: Mappacci, Akad, Resepsi -->
+        <div class="events-stack">
+          <article class="event-charcoal-card" data-anim="bottom">
+            <svg class="event-ico-svg" viewBox="0 0 64 56" aria-hidden="true">
+              <path d="M18 46 V20 C18 17 22 17 22 20 V30 M22 18 C22 15 26 15 26 18 V30 M26 20 C26 17 30 17 30 20 V36 C30 44 24 48 18 46 Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M46 46 V20 C46 17 42 17 42 20 V30 M42 18 C42 15 38 15 38 18 V30 M38 20 C38 17 34 17 34 20 V36 C34 44 40 48 46 46 Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <h3 class="event-title-script event-title">Mappacci</h3>
+            <div class="event-hairline"></div>
+            <div class="event-meta-list">
+              <div class="event-meta-row">
+                <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                <span>Jumat, 23 Juli 2027</span>
+              </div>
+              <div class="event-meta-row">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                <span class="event-time">19.30 WITA – Selesai</span>
+              </div>
+              <div class="event-meta-row">
+                <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                <span><strong class="event-venue">Kediaman Mempelai Wanita</strong><br /><span class="event-address">Jl. Metro Tanjung Bunga, Kota Makassar</span></span>
+              </div>
+            </div>
+            <a href="https://maps.google.com/?q=The+Rinra+Makassar" target="_blank" rel="noopener noreferrer" class="btn-gold-sm">
+              <svg viewBox="0 0 24 24"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+              <span>Menuju Lokasi</span>
+            </a>
+          </article>
+
+          <article class="event-charcoal-card" data-anim="bottom" style="--d:80ms;">
+            <svg class="event-ico-svg" viewBox="0 0 64 56" aria-hidden="true">
+              <circle cx="24" cy="34" r="14" fill="none" stroke="currentColor" stroke-width="2.2"/>
+              <circle cx="40" cy="34" r="14" fill="none" stroke="currentColor" stroke-width="2.2"/>
+              <path d="M32 18 C32 18 25 13 25 9 C25 6.5 27.2 5 29.3 5 C30.8 5 31.6 6 32 7 C32.4 6 33.2 5 34.7 5 C36.8 5 39 6.5 39 9 C39 13 32 18 32 18 Z" fill="none" stroke="currentColor" stroke-width="1.9"/>
+            </svg>
+            <h3 class="event-title-script event-title">Akad Nikah</h3>
+            <div class="event-hairline"></div>
+            <div class="event-meta-list">
+              <div class="event-meta-row">
+                <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                <span>Sabtu, 24 Juli 2027</span>
+              </div>
+              <div class="event-meta-row">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                <span class="event-time">08.30 – 10.30 WITA</span>
+              </div>
+              <div class="event-meta-row">
+                <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                <span><strong class="event-venue">The Rinra Makassar</strong><br /><span class="event-address">Jl. Metro Tanjung Bunga No. 2, Makassar</span></span>
+              </div>
+            </div>
+            <a href="https://maps.google.com/?q=The+Rinra+Makassar" target="_blank" rel="noopener noreferrer" class="btn-gold-sm">
+              <svg viewBox="0 0 24 24"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+              <span>Menuju Lokasi</span>
+            </a>
+          </article>
+
+          <article class="event-charcoal-card" data-anim="bottom" style="--d:140ms;">
+            <svg class="event-ico-svg" viewBox="0 0 64 56" aria-hidden="true">
+              <path d="M18 12 H28 L26 28 C25 32 21 32 20 28 Z M23 31 V46 M17 46 H29" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M36 12 H46 L44 28 C43 32 39 32 38 28 Z M41 31 V46 M35 46 H47" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <h3 class="event-title-script event-title">Resepsi</h3>
+            <div class="event-hairline"></div>
+            <div class="event-meta-list">
+              <div class="event-meta-row">
+                <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                <span>Sabtu, 24 Juli 2027</span>
+              </div>
+              <div class="event-meta-row">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                <span class="event-time">11.00 – 15.00 WITA</span>
+              </div>
+              <div class="event-meta-row">
+                <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                <span><strong class="event-venue">Ballroom The Rinra Makassar</strong><br /><span class="event-address">Jl. Metro Tanjung Bunga No. 2, Makassar</span></span>
+              </div>
+            </div>
+            <a href="https://maps.google.com/?q=The+Rinra+Makassar" target="_blank" rel="noopener noreferrer" class="btn-gold-sm">
+              <svg viewBox="0 0 24 24"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+              <span>Menuju Lokasi</span>
+            </a>
+          </article>
+        </div>
+      </section>
+
+      <!-- 05. GALLERY — DUAL VIDEO SLIDESHOW & PHOTO SLIDESHOW (TATA LETAK MIRIP TEMA 7!) -->
+      <section class="inv-sec gallery-sec" id="galeri">
+        <div class="edge-ornament tl"><svg viewBox="0 0 72 72"><use href="#goldCornerFiligree" /></svg></div>
+        <div class="edge-ornament tr"><svg viewBox="0 0 72 72"><use href="#goldCornerFiligree" /></svg></div>
+        <div class="edge-ornament bl"><svg viewBox="0 0 72 72"><use href="#goldCornerFiligree" /></svg></div>
+        <div class="edge-ornament br"><svg viewBox="0 0 72 72"><use href="#goldCornerFiligree" /></svg></div>
+
+        <div class="gallery-head" data-anim="top">
+          <svg class="gallery-icon-svg" viewBox="0 0 48 48" aria-hidden="true">
+            <rect x="6" y="10" width="28" height="22" rx="3" fill="none" stroke="currentColor" stroke-width="2.2"/>
+            <path d="M12 26 L18 20 L23 25 L27 21 L32 26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M14 36 H40 V16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+          <h2 class="script-title">The Memorable Wedding Gallery</h2>
+        </div>
+
+        <!-- 1. WIDESCREEN 16:9 VIDEO SLIDESHOW -->
+        <div class="video-reel-bar" data-anim="bottom">
+          <span>Prewedding Video Reel</span>
+          <span id="vidCounterTxt">01 / 03</span>
+        </div>
+
+        <div class="video-slideshow-card" id="videoSlideshow" data-anim="bloom">
+          <div class="video-viewport">
+            <div class="vid-slide is-active" data-vid-title="01 · Payung Teduh">
+              <span class="vid-top-badge"><i class="vid-live-dot"></i> 01 · Payung Teduh</span>
+              <video src="assets/video-slide-1.mp4" poster="assets/umbrella-couple.jpg" muted loop playsinline preload="metadata"></video>
+            </div>
+            <div class="vid-slide" data-vid-title="02 · Obsidian Velvet">
+              <span class="vid-top-badge"><i class="vid-live-dot"></i> 02 · Obsidian Velvet</span>
+              <video src="assets/video-slide-2.mp4" poster="assets/obsidian-seated.jpg" muted loop playsinline preload="metadata"></video>
+            </div>
+            <div class="vid-slide" data-vid-title="03 · Sacred Moment">
+              <span class="vid-top-badge"><i class="vid-live-dot"></i> 03 · Sacred Moment</span>
+              <video src="assets/video-slide-3.mp4" poster="assets/umbrella-couple.jpg" muted loop playsinline preload="metadata"></video>
+            </div>
+            <button type="button" class="vid-nav-arrow prev" id="vidPrevBtn" aria-label="Video Sebelumnya">‹</button>
+            <button type="button" class="vid-nav-arrow next" id="vidNextBtn" aria-label="Video Berikutnya">›</button>
+          </div>
+          <div class="vid-controls-bar">
+            <div class="vid-chapter-tabs" id="vidTabs">
+              <button type="button" class="vid-tab-btn is-active" data-vid-idx="0">Film 01</button>
+              <button type="button" class="vid-tab-btn" data-vid-idx="1">Film 02</button>
+              <button type="button" class="vid-tab-btn" data-vid-idx="2">Film 03</button>
+            </div>
+            <button type="button" class="vid-play-btn" id="vidPlayToggle">
+              <span id="vidPlayLabel">Pause</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 2. PORTRAIT PHOTO SLIDESHOW + 2-COLUMN FADE-IN GRID -->
+        <div class="photo-slideshow-stage" id="photoSlideshow" data-anim="bottom">
+          <div class="ph-slide is-active" data-caption="Obsidian Studio · 01">
+            <img src="assets/obsidian-seated.jpg" alt="Galeri 1" data-lightbox />
+          </div>
+          <div class="ph-slide" data-caption="Payung Teduh · 02">
+            <img src="assets/umbrella-couple.jpg" alt="Galeri 2" data-lightbox />
+          </div>
+          <div class="ph-slide" data-caption="Mempelai Wanita · 03">
+            <img src="assets/bride-portrait.jpg" alt="Galeri 3" data-lightbox />
+          </div>
+          <div class="ph-slide" data-caption="Mempelai Pria · 04">
+            <img src="assets/groom-portrait.jpg" alt="Galeri 4" data-lightbox />
+          </div>
+          <div class="ph-slide" data-caption="Velvet Portrait · 05">
+            <img src="assets/obsidian-seated.jpg" alt="Galeri 5" style="object-position:center 30%;" data-lightbox />
+          </div>
+          <div class="ph-slide" data-caption="Eternal Promise · 06">
+            <img src="assets/umbrella-couple.jpg" alt="Galeri 6" style="object-position:center 28%;" data-lightbox />
+          </div>
+
+          <div class="ph-bottom-hud">
+            <span class="ph-caption" id="phCaptionTxt">Obsidian Studio · 01</span>
+            <div class="ph-controls">
+              <button type="button" class="ph-ctrl-btn" id="phPrevBtn" aria-label="Foto Sebelumnya">‹</button>
+              <span class="ph-counter" id="phCounterTxt">01 / 06</span>
+              <button type="button" class="ph-ctrl-btn" id="phNextBtn" aria-label="Foto Berikutnya">›</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-sheet-grid" id="photoThumbGrid">
+          <button type="button" class="sheet-cell is-active" data-ph-idx="0" data-anim="left"><img src="assets/obsidian-seated.jpg" alt="Thumb 1" /></button>
+          <button type="button" class="sheet-cell" data-ph-idx="1" data-anim="right"><img src="assets/umbrella-couple.jpg" alt="Thumb 2" /></button>
+          <button type="button" class="sheet-cell" data-ph-idx="2" data-anim="left" style="--d:60ms;"><img src="assets/bride-portrait.jpg" alt="Thumb 3" /></button>
+          <button type="button" class="sheet-cell" data-ph-idx="3" data-anim="right" style="--d:60ms;"><img src="assets/groom-portrait.jpg" alt="Thumb 4" /></button>
+          <button type="button" class="sheet-cell" data-ph-idx="4" data-anim="left" style="--d:110ms;"><img src="assets/obsidian-seated.jpg" alt="Thumb 5" style="object-position:center 32%;" /></button>
+          <button type="button" class="sheet-cell" data-ph-idx="5" data-anim="right" style="--d:110ms;"><img src="assets/umbrella-couple.jpg" alt="Thumb 6" style="object-position:center 28%;" /></button>
+        </div>
+      </section>
+
+      <!-- 06. WEDDING GIFT — SILVER CARDS SLIDING FROM LEFT (o1.mp4 00:28-00:31) -->
+      <section class="inv-sec gift-sec" id="amplop">
+        <div class="script-line-head" data-anim="top">
+          <h2 class="script-title">Wedding Gift</h2>
+        </div>
+
+        <div class="gift-cards">
+          <article class="silver-bank-card" data-anim="left">
+            <div class="bank-card-top">
+              <span class="bank-label-sub">Amplop Digital</span>
+              <span class="bank-logo-pill">BANK BCA</span>
+            </div>
+            <div class="bank-num-row">
+              <div>
+                <span class="bank-field-lbl">Nomor Rekening</span>
+                <span class="bank-num-val">7840 9921 45</span>
+              </div>
+              <button type="button" class="btn-gold-sm" data-copy="7840992145">
+                <svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <span>Salin</span>
+              </button>
+            </div>
+            <div class="bank-card-foot">
+              <div>
+                <span class="bank-field-lbl">Atas Nama</span>
+                <span class="bank-holder">Alya Ramadhani</span>
+              </div>
+              <div style="text-align:right;">
+                <span class="bank-field-lbl">Pernikahan</span>
+                <span class="bank-holder">24/07/2027</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="silver-bank-card" data-anim="left" style="--d:100ms;">
+            <div class="bank-card-top">
+              <span class="bank-label-sub">Amplop Digital</span>
+              <span class="bank-logo-pill">BANK MANDIRI</span>
+            </div>
+            <div class="bank-num-row">
+              <div>
+                <span class="bank-field-lbl">Nomor Rekening</span>
+                <span class="bank-num-val">1520 0884 7120</span>
+              </div>
+              <button type="button" class="btn-gold-sm" data-copy="152008847120">
+                <svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <span>Salin</span>
+              </button>
+            </div>
+            <div class="bank-card-foot">
+              <div>
+                <span class="bank-field-lbl">Atas Nama</span>
+                <span class="bank-holder">Fadhil Pratama</span>
+              </div>
+              <div style="text-align:right;">
+                <span class="bank-field-lbl">Pernikahan</span>
+                <span class="bank-holder">24/07/2027</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 07. GUEST BOOK / RSVP — LIVE WISHES + HADIR & TIDAK HADIR BOXES (o1.mp4 00:32-00:36) -->
+      <section class="inv-sec guestbook-sec" id="ucapan">
+        <div class="guestbook-card" data-anim="bottom">
+          <svg class="gallery-icon-svg" viewBox="0 0 56 48" aria-hidden="true">
+            <path d="M8 10 C8 7 11 5 15 5 H33 C37 5 40 7 40 10 V22 C40 25 37 27 33 27 H19 L11 33 V27 C9 26 8 24 8 22 Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+            <path d="M40 17 H44 C47 17 49 19 49 22 V32 C49 34 48 36 46 37 V42 L39 37 H26 C23 37 21 35 21 32 V27" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+          </svg>
+          <h2 class="script-title">Guest Book</h2>
+
+          <div class="gb-note-box">
+            Berikan doa restu dan konfirmasi kehadiran Anda untuk kedua mempelai.
+          </div>
+
+          <div class="gb-counters">
+            <div class="gb-stat-box is-hadir">
+              <span class="gb-stat-num" id="countHadir">2</span>
+              <span class="gb-stat-lbl">Hadir</span>
+            </div>
+            <div class="gb-stat-box is-tidak">
+              <span class="gb-stat-num" id="countTidak">0</span>
+              <span class="gb-stat-lbl">Doa Restu / Tidak Hadir</span>
+            </div>
+          </div>
+
+          <form id="wishForm" class="gb-form">
+            <input type="text" id="wishName" class="gb-input" placeholder="Nama Anda" required />
+            <textarea id="wishMessage" class="gb-textarea" placeholder="Tulis doa dan ucapan terbaik untuk Alya &amp; Fadhil..." required></textarea>
+            <select id="wishAttend" class="gb-select">
+              <option value="Hadir">InsyaAllah Hadir</option>
+              <option value="Doa Restu">Kirim Doa Restu</option>
+              <option value="Tidak Hadir">Berhalangan Hadir</option>
+            </select>
+            <button type="submit" class="btn-gold-sm" style="width:100%;height:42px;font-size:13.5px;">
+              <span>Kirim Ucapan</span>
+            </button>
+          </form>
+
+          <div id="wishList" class="wish-list"></div>
+        </div>
+      </section>
+
+      <!-- 08. FULL-BLEED PORTRAIT FINALE (o1.mp4 00:38-00:43) -->
+      <section class="inv-sec finale-sec" id="penutup">
+        <img src="assets/obsidian-seated.jpg" alt="Alya &amp; Fadhil" class="finale-photo" />
+        <div class="finale-scrim" aria-hidden="true"></div>
+        <div class="finale-content" data-anim="bottom">
+          <p class="finale-kicker">With Love</p>
+          <h2 class="finale-names">Alya &amp; Fadhil</h2>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- FLOATING GOLD MUSIC FAB, AUTO-SCROLL & BOTTOM NAV -->
+  <button type="button" class="autoscroll-fab" id="autoScrollBtn" aria-label="Auto Scroll" title="Auto Scroll">
+    <svg viewBox="0 0 24 24"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
+  </button>
+
+  <button type="button" class="music-fab" id="musicBtn" aria-label="Putar / Jeda Musik" title="Musik">
+    <svg id="musicIcon" viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+  </button>
+
+  <nav class="floating-nav" id="floatingNav" aria-label="Navigasi Undangan">
+    <a href="#beranda" class="nav-pill-item active" data-sec="beranda">
+      <svg viewBox="0 0 24 24"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+      <span>Home</span>
+    </a>
+    <a href="#mempelai" class="nav-pill-item" data-sec="mempelai">
+      <svg viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+      <span>Mempelai</span>
+    </a>
+    <a href="#acara" class="nav-pill-item" data-sec="acara">
+      <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      <span>Acara</span>
+    </a>
+    <a href="#galeri" class="nav-pill-item" data-sec="galeri">
+      <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>
+      <span>Galeri</span>
+    </a>
+    <a href="#amplop" class="nav-pill-item" data-sec="amplop">
+      <svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13"/><path d="M3 12h18"/></svg>
+      <span>Gift</span>
+    </a>
+    <a href="#ucapan" class="nav-pill-item" data-sec="ucapan">
+      <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      <span>Ucapan</span>
+    </a>
+  </nav>
+
+  <!-- LIGHTBOX & TOAST -->
+  <div class="lightbox-modal" id="lightboxModal" hidden>
+    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Tutup">×</button>
+    <img src="" alt="Preview Foto" id="lightboxImg" />
+  </div>
+  <div class="toast-pill" id="toast">Tersalin</div>
+
+  <script>
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      const guestParam = params.get("to");
+      const musicParam = params.get("music");
+
+      const guestEl = document.getElementById("guestNameDisplay");
+      if (guestParam && guestEl) guestEl.textContent = guestParam;
+
+      const audio = document.getElementById("bgAudio");
+      if (musicParam && audio) audio.src = musicParam;
+
+      const cover = document.getElementById("coverOverlay");
+      const openBtn = document.getElementById("openInviteBtn");
+      const musicBtn = document.getElementById("musicBtn");
+      const musicIcon = document.getElementById("musicIcon");
+      const autoBtn = document.getElementById("autoScrollBtn");
+      const nav = document.getElementById("floatingNav");
+
+      let isPlaying = false;
+      function updateMusicIcon() {
+        if (!musicIcon) return;
+        musicIcon.innerHTML = isPlaying
+          ? '<rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/>'
+          : '<polygon points="6 4 20 12 6 20 6 4"/>';
+      }
+
+      function playAudio() {
+        if (!audio) return;
+        audio.play().then(() => { isPlaying = true; updateMusicIcon(); }).catch(() => {});
+      }
+
+      openBtn.addEventListener("click", () => {
+        cover.classList.add("is-opened");
+        document.body.classList.remove("locked");
+        musicBtn.classList.add("visible");
+        autoBtn.classList.add("visible");
+        nav.classList.add("visible");
+        playAudio();
+        syncActiveVideoPlayback();
+      });
+
+      musicBtn.addEventListener("click", () => {
+        if (!audio) return;
+        if (isPlaying) {
+          audio.pause();
+          isPlaying = false;
+          updateMusicIcon();
+        } else {
+          playAudio();
+        }
+      });
+
+      // Auto-Scroll
+      let autoScrolling = false;
+      let autoRaf = null;
+      function stepScroll() {
+        if (!autoScrolling) return;
+        window.scrollBy(0, 0.75);
+        if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 4) {
+          autoScrolling = false;
+          return;
+        }
+        autoRaf = requestAnimationFrame(stepScroll);
+      }
+      autoBtn.addEventListener("click", () => {
+        autoScrolling = !autoScrolling;
+        autoBtn.style.background = autoScrolling ? "var(--gold)" : "rgba(24,24,27,0.9)";
+        autoBtn.style.color = autoScrolling ? "#161410" : "var(--gold-bright)";
+        if (autoScrolling) stepScroll();
+        else cancelAnimationFrame(autoRaf);
+      });
+      ["wheel", "touchstart", "mousedown"].forEach((ev) => {
+        window.addEventListener(ev, () => {
+          if (autoScrolling) {
+            autoScrolling = false;
+            autoBtn.style.background = "rgba(24,24,27,0.9)";
+            autoBtn.style.color = "var(--gold-bright)";
+            cancelAnimationFrame(autoRaf);
+          }
+        }, { passive: true });
+      });
+
+      // Reversible 4-Direction Scroll Reveal & Edge Ornaments
+      const animIO = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) entry.target.classList.add("in-view");
+            else entry.target.classList.remove("in-view");
+          });
+        },
+        { threshold: 0.14 }
+      );
+      document.querySelectorAll("[data-anim]").forEach((el) => animIO.observe(el));
+
+      const secIO = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            entry.target.classList.toggle("sec-active", entry.isIntersecting);
+            if (entry.isIntersecting) {
+              const id = entry.target.id;
+              document.querySelectorAll(".nav-pill-item").forEach((a) => {
+                a.classList.toggle("active", a.getAttribute("data-sec") === id);
+              });
+            }
+          });
+        },
+        { threshold: 0.22 }
+      );
+      document.querySelectorAll(".inv-sec").forEach((s) => secIO.observe(s));
+
+      // Countdown Timer
+      const targetDate = new Date("2027-07-24T08:30:00+08:00").getTime();
+      const pad = (n) => String(Math.max(0, Math.floor(n))).padStart(2, "0");
+      function tickCd() {
+        const diff = Math.max(0, targetDate - Date.now());
+        document.getElementById("cdDays").textContent = pad(diff / 86400000);
+        document.getElementById("cdHours").textContent = pad((diff % 86400000) / 3600000);
+        document.getElementById("cdMins").textContent = pad((diff % 3600000) / 60000);
+        document.getElementById("cdSecs").textContent = pad((diff % 60000) / 1000);
+      }
+      tickCd();
+      setInterval(tickCd, 1000);
+
+      // Video Slideshow (Tema 7 Architecture)
+      const vidSlides = [...document.querySelectorAll("#videoSlideshow .vid-slide")];
+      const vidTabs = [...document.querySelectorAll("#vidTabs .vid-tab-btn")];
+      const vidCounter = document.getElementById("vidCounterTxt");
+      const vidPlayBtn = document.getElementById("vidPlayToggle");
+      const vidPlayLbl = document.getElementById("vidPlayLabel");
+      let vidIdx = 0;
+      let vidPlaying = true;
+
+      function syncActiveVideoPlayback() {
+        vidSlides.forEach((sl, i) => {
+          const v = sl.querySelector("video");
+          if (!v) return;
+          if (i === vidIdx && vidPlaying) {
+            v.play().catch(() => {});
+          } else {
+            v.pause();
+          }
+        });
+      }
+
+      function setVideoSlide(next) {
+        vidIdx = (next + vidSlides.length) % vidSlides.length;
+        vidSlides.forEach((s, i) => s.classList.toggle("is-active", i === vidIdx));
+        vidTabs.forEach((t, i) => t.classList.toggle("is-active", i === vidIdx));
+        if (vidCounter) vidCounter.textContent = `${pad(vidIdx + 1)} / ${pad(vidSlides.length)}`;
+        syncActiveVideoPlayback();
+      }
+      document.getElementById("vidPrevBtn")?.addEventListener("click", () => setVideoSlide(vidIdx - 1));
+      document.getElementById("vidNextBtn")?.addEventListener("click", () => setVideoSlide(vidIdx + 1));
+      vidTabs.forEach((t) => t.addEventListener("click", () => setVideoSlide(Number(t.getAttribute("data-vid-idx")))));
+      vidPlayBtn?.addEventListener("click", () => {
+        vidPlaying = !vidPlaying;
+        if (vidPlayLbl) vidPlayLbl.textContent = vidPlaying ? "Pause" : "Play";
+        syncActiveVideoPlayback();
+      });
+      setInterval(() => { if (vidPlaying) setVideoSlide(vidIdx + 1); }, 7000);
+
+      // Photo Slideshow + 2-Column Thumb Grid + Lightbox
+      const phSlides = [...document.querySelectorAll("#photoSlideshow .ph-slide")];
+      const phThumbs = [...document.querySelectorAll("#photoThumbGrid .sheet-cell")];
+      const phCaption = document.getElementById("phCaptionTxt");
+      const phCounter = document.getElementById("phCounterTxt");
+      let phIdx = 0;
+
+      function setPhotoSlide(next) {
+        phIdx = (next + phSlides.length) % phSlides.length;
+        phSlides.forEach((s, i) => s.classList.toggle("is-active", i === phIdx));
+        phThumbs.forEach((t, i) => t.classList.toggle("is-active", i === phIdx));
+        if (phCaption) phCaption.textContent = phSlides[phIdx]?.getAttribute("data-caption") || "";
+        if (phCounter) phCounter.textContent = `${pad(phIdx + 1)} / ${pad(phSlides.length)}`;
+      }
+      document.getElementById("phPrevBtn")?.addEventListener("click", () => setPhotoSlide(phIdx - 1));
+      document.getElementById("phNextBtn")?.addEventListener("click", () => setPhotoSlide(phIdx + 1));
+      phThumbs.forEach((t) => t.addEventListener("click", () => setPhotoSlide(Number(t.getAttribute("data-ph-idx")))));
+      setInterval(() => setPhotoSlide(phIdx + 1), 5200);
+
+      const lbModal = document.getElementById("lightboxModal");
+      const lbImg = document.getElementById("lightboxImg");
+      document.querySelectorAll("[data-lightbox]").forEach((img) => {
+        img.addEventListener("click", () => {
+          lbImg.src = img.src;
+          lbModal.hidden = false;
+        });
+      });
+      document.getElementById("lightboxClose")?.addEventListener("click", () => (lbModal.hidden = true));
+      lbModal?.addEventListener("click", (e) => { if (e.target === lbModal) lbModal.hidden = true; });
+
+      // Copy Bank Buttons + Toast
+      const toastEl = document.getElementById("toast");
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add("show");
+        setTimeout(() => toastEl.classList.remove("show"), 2600);
+      }
+      document.querySelectorAll("[data-copy]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          navigator.clipboard?.writeText(btn.getAttribute("data-copy"));
+          showToast("Nomor rekening tersalin");
+        });
+      });
+
+      // Local Demo Guest Book (automatically overridden by client-bridge.js on /u/[slug]!)
+      const WISH_KEY = "UNDANGKA_BUGIS_OBSIDIAN_WISHES_V1";
+      const seedWishes = [
+        { name: "Andi Sulaiman", status: "Hadir", msg: "Barakallahu lakuma Alya & Fadhil! Lancar sampai hari-H." },
+        { name: "Nurul & Keluarga", status: "Hadir", msg: "Selamat menempuh hidup baru, semoga sakinah mawaddah warahmah." }
+      ];
+      let wishes = seedWishes;
+      try {
+        const s = JSON.parse(localStorage.getItem(WISH_KEY) || "null");
+        if (Array.isArray(s) && s.length) wishes = s;
+      } catch {}
+
+      function esc(v) { return String(v || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+      function renderDemoWishes() {
+        const hCount = wishes.filter((w) => w.status === "Hadir").length;
+        const tCount = wishes.length - hCount;
+        document.getElementById("countHadir").textContent = String(hCount);
+        document.getElementById("countTidak").textContent = String(tCount);
+        document.getElementById("wishList").innerHTML = wishes
+          .map((w) => `
+            <article style="padding:13px 14px;border-radius:12px;background:rgba(255,255,255,0.06);border:1px solid rgba(229,193,88,0.18);margin-bottom:10px;text-align:left;">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:5px;">
+                <strong style="font-size:13.5px;color:#f2d479;">${esc(w.name)}</strong>
+                <span style="font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:999px;background:rgba(229,193,88,0.16);color:#f2d479;">${esc(w.status)}</span>
+              </div>
+              <p style="font-size:12.5px;line-height:1.55;color:rgba(248,245,238,0.88);">${esc(w.msg)}</p>
+            </article>`)
+          .join("");
+      }
+      renderDemoWishes();
+
+      document.getElementById("wishForm")?.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = document.getElementById("wishName").value.trim();
+        const msg = document.getElementById("wishMessage").value.trim();
+        const status = document.getElementById("wishAttend").value;
+        if (!name || !msg) return;
+        wishes.unshift({ name, status, msg });
+        try { localStorage.setItem(WISH_KEY, JSON.stringify(wishes)); } catch {}
+        renderDemoWishes();
+        document.getElementById("wishMessage").value = "";
+        showToast("Ucapan terkirim!");
+      });
+
+      const shot = params.get("shot");
+      if (shot === "hero" || shot === "gallery") {
+        cover.style.display = "none";
+        document.body.classList.remove("locked");
+        musicBtn.classList.add("visible");
+        nav.classList.add("visible");
+        document.querySelectorAll("[data-anim]").forEach((el) => el.classList.add("in-view"));
+        document.querySelectorAll(".inv-sec").forEach((el) => el.classList.add("sec-active"));
+        if (shot === "gallery") {
+          setTimeout(() => document.getElementById("galeri")?.scrollIntoView({ behavior: "instant" }), 120);
+        }
+      }
+    })();
+  </script>
+  <script src="../../js/client-bridge.js" defer></script>
+</body>
+</html>
