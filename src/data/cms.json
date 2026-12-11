@@ -339,7 +339,7 @@
             "time": "10.00 WITA",
             "venue": "Kolaka",
             "address": "Sulawesi Tenggara",
-            "maps": ""
+            "maps": "https://maps.app.goo.gl/m7hbKsZGn2tR5YRb8"
           },
           {
             "enabled": true,
@@ -356,7 +356,7 @@
         "event1Time": "10.00 WITA",
         "event1Venue": "Kolaka",
         "event1Address": "Sulawesi Tenggara",
-        "event1Maps": "",
+        "event1Maps": "https://maps.app.goo.gl/m7hbKsZGn2tR5YRb8",
         "event2Title": "",
         "event2Date": "Minggu, 27 Desember 2026",
         "event2Time": "11:00 - 15:00",
