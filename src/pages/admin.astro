@@ -351,6 +351,33 @@ import UndangkaLogo from '../components/UndangkaLogo.astro';
       margin-top: 8px; font-size: 11.5px; color: var(--adm-muted);
     }
     .adm-raw-toggle summary { cursor: pointer; user-select: none; margin-bottom: 6px; }
+    .adm-switch-wrap {
+      display: inline-flex; align-items: center; gap: 6px; cursor: pointer; user-select: none;
+    }
+    .adm-switch-txt {
+      font-size: 11px; font-weight: 600; color: var(--adm-muted); min-width: 44px; text-align: right;
+    }
+    .adm-switch-wrap.is-on .adm-switch-txt { color: var(--adm-ok-text); }
+    .adm-switch {
+      position: relative; display: inline-block; width: 32px; height: 18px; flex-shrink: 0;
+    }
+    .adm-switch input { opacity: 0; width: 0; height: 0; position: absolute; }
+    .adm-switch-slider {
+      position: absolute; inset: 0; border-radius: 999px;
+      background: var(--adm-border-strong); transition: background 0.16s ease;
+    }
+    .adm-switch-slider::before {
+      content: ""; position: absolute; left: 2px; top: 2px; width: 14px; height: 14px;
+      border-radius: 50%; background: var(--adm-surface); transition: transform 0.16s ease;
+    }
+    .adm-switch input:checked + .adm-switch-slider { background: #16a34a; }
+    .adm-switch input:checked + .adm-switch-slider::before { transform: translateX(14px); background: #ffffff; }
+    .adm-card-off { opacity: 0.68; border-style: dashed !important; }
+    .adm-card-body[hidden] { display: none !important; }
+    .adm-sub-divider {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 6px 0 8px; margin-top: 6px; border-top: 1px dashed var(--adm-border);
+    }
     .adm-stat-row {
       display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px;
     }
@@ -944,62 +971,118 @@ import UndangkaLogo from '../components/UndangkaLogo.astro';
                     <button type="button" class="adm-btn adm-btn-sm" id="clResetEventsBtn" style="height:26px;padding:0 8px;font-size:11px;">Reset Bawaan</button>
                   </div>
 
-                  <div class="adm-field">
-                    <label class="adm-label" for="clEventIso">Tanggal &amp; Jam Countdown</label>
-                    <input type="datetime-local" id="clEventIso" class="adm-input" />
+                  <div class="adm-sub-card" id="clCountdownCard">
+                    <div class="adm-media-card-top" style="margin-bottom:8px;">
+                      <label class="adm-label" for="clEventIso" style="margin:0;">Hitung Mundur (Countdown)</label>
+                      <label class="adm-switch-wrap is-on" data-switch-wrap="clShowCountdown">
+                        <span class="adm-switch-txt">Aktif</span>
+                        <span class="adm-switch"><input type="checkbox" id="clShowCountdown" checked /><span class="adm-switch-slider"></span></span>
+                      </label>
+                    </div>
+                    <div class="adm-card-body" id="body-clShowCountdown">
+                      <input type="datetime-local" id="clEventIso" class="adm-input" />
+                    </div>
                   </div>
 
                   <div id="clEventsContainer"></div>
 
-                  <div class="adm-sub-card">
-                    <div class="adm-media-card-top" style="margin-bottom:10px;">
-                      <strong style="font-size:12.5px;color:var(--adm-text);">E-Amplop (Rekening Digital)</strong>
-                      <div style="display:flex;align-items:center;gap:6px;">
+                  <div class="adm-sub-card" id="clEamplopCard">
+                    <div class="adm-media-card-top" style="margin-bottom:8px;">
+                      <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                        <strong style="font-size:12.5px;color:var(--adm-text);">E-Amplop (Rekening Digital)</strong>
                         <span class="adm-source-pill" id="badge-clBanks">Bawaan Tema</span>
+                      </div>
+                      <div style="display:flex;align-items:center;gap:8px;">
                         <button type="button" class="adm-btn adm-btn-sm" id="clResetBanksBtn" style="height:24px;padding:0 8px;font-size:11px;" hidden>Reset</button>
+                        <label class="adm-switch-wrap is-on" data-switch-wrap="clShowEamplop">
+                          <span class="adm-switch-txt">Aktif</span>
+                          <span class="adm-switch"><input type="checkbox" id="clShowEamplop" checked /><span class="adm-switch-slider"></span></span>
+                        </label>
                       </div>
                     </div>
-                    <div class="adm-grid-2">
-                      <div class="adm-field">
-                        <label class="adm-label" for="clBank1Name">Bank 1</label>
-                        <input type="text" id="clBank1Name" class="adm-input" placeholder="BANK BCA" />
+                    <div class="adm-card-body" id="body-clShowEamplop">
+                      <div class="adm-sub-divider" style="border-top:0;margin-top:0;padding-top:2px;">
+                        <span style="font-size:11.5px;font-weight:600;color:var(--adm-text-2);">Rekening 1</span>
+                        <label class="adm-switch-wrap is-on" data-switch-wrap="clShowBank1">
+                          <span class="adm-switch-txt">Aktif</span>
+                          <span class="adm-switch"><input type="checkbox" id="clShowBank1" checked /><span class="adm-switch-slider"></span></span>
+                        </label>
                       </div>
-                      <div class="adm-field">
-                        <label class="adm-label" for="clBank1Num">No. Rekening 1</label>
-                        <input type="text" id="clBank1Num" class="adm-input" placeholder="1234 5678 90" />
+                      <div class="adm-card-body" id="body-clShowBank1">
+                        <div class="adm-grid-2">
+                          <div class="adm-field">
+                            <label class="adm-label" for="clBank1Name">Bank 1</label>
+                            <input type="text" id="clBank1Name" class="adm-input" placeholder="BANK BCA" />
+                          </div>
+                          <div class="adm-field">
+                            <label class="adm-label" for="clBank1Num">No. Rekening 1</label>
+                            <input type="text" id="clBank1Num" class="adm-input" placeholder="1234 5678 90" />
+                          </div>
+                        </div>
+                        <div class="adm-field">
+                          <label class="adm-label" for="clBank1Holder">Atas Nama 1</label>
+                          <input type="text" id="clBank1Holder" class="adm-input" placeholder="Fadhil Pratama" />
+                        </div>
                       </div>
-                    </div>
-                    <div class="adm-field">
-                      <label class="adm-label" for="clBank1Holder">Atas Nama 1</label>
-                      <input type="text" id="clBank1Holder" class="adm-input" placeholder="Fadhil Pratama" />
-                    </div>
-                    <div class="adm-grid-2">
-                      <div class="adm-field">
-                        <label class="adm-label" for="clBank2Name">Bank 2</label>
-                        <input type="text" id="clBank2Name" class="adm-input" placeholder="BANK MANDIRI" />
+
+                      <div class="adm-sub-divider">
+                        <span style="font-size:11.5px;font-weight:600;color:var(--adm-text-2);">Rekening 2</span>
+                        <label class="adm-switch-wrap is-on" data-switch-wrap="clShowBank2">
+                          <span class="adm-switch-txt">Aktif</span>
+                          <span class="adm-switch"><input type="checkbox" id="clShowBank2" checked /><span class="adm-switch-slider"></span></span>
+                        </label>
                       </div>
-                      <div class="adm-field">
-                        <label class="adm-label" for="clBank2Num">No. Rekening 2</label>
-                        <input type="text" id="clBank2Num" class="adm-input" placeholder="0987 6543 21" />
+                      <div class="adm-card-body" id="body-clShowBank2">
+                        <div class="adm-grid-2">
+                          <div class="adm-field">
+                            <label class="adm-label" for="clBank2Name">Bank 2</label>
+                            <input type="text" id="clBank2Name" class="adm-input" placeholder="BANK MANDIRI" />
+                          </div>
+                          <div class="adm-field">
+                            <label class="adm-label" for="clBank2Num">No. Rekening 2</label>
+                            <input type="text" id="clBank2Num" class="adm-input" placeholder="0987 6543 21" />
+                          </div>
+                        </div>
+                        <div class="adm-field" style="margin-bottom:0;">
+                          <label class="adm-label" for="clBank2Holder">Atas Nama 2</label>
+                          <input type="text" id="clBank2Holder" class="adm-input" placeholder="Alya Ramadhani" />
+                        </div>
                       </div>
-                    </div>
-                    <div class="adm-field" style="margin-bottom:0;">
-                      <label class="adm-label" for="clBank2Holder">Atas Nama 2</label>
-                      <input type="text" id="clBank2Holder" class="adm-input" placeholder="Alya Ramadhani" />
                     </div>
                   </div>
 
                   <div class="adm-sub-card" id="clGiftAddrCard">
-                    <div class="adm-media-card-top" style="margin-bottom:10px;">
-                      <strong style="font-size:12.5px;color:var(--adm-text);">Send Gift (Alamat Kirim Kado)</strong>
-                      <div style="display:flex;align-items:center;gap:6px;">
+                    <div class="adm-media-card-top" style="margin-bottom:8px;">
+                      <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                        <strong style="font-size:12.5px;color:var(--adm-text);">Send Gift (Alamat Kirim Kado)</strong>
                         <span class="adm-source-pill" id="badge-clGiftAddr">Bawaan Tema</span>
+                      </div>
+                      <div style="display:flex;align-items:center;gap:8px;">
                         <button type="button" class="adm-btn adm-btn-sm" id="clResetGiftBtn" style="height:24px;padding:0 8px;font-size:11px;" hidden>Reset</button>
+                        <label class="adm-switch-wrap is-on" data-switch-wrap="clShowSendGift">
+                          <span class="adm-switch-txt">Aktif</span>
+                          <span class="adm-switch"><input type="checkbox" id="clShowSendGift" checked /><span class="adm-switch-slider"></span></span>
+                        </label>
                       </div>
                     </div>
-                    <div class="adm-field" style="margin-bottom:0;">
-                      <label class="adm-label" for="clGiftAddr">Alamat Lengkap Penerima Kado</label>
-                      <textarea id="clGiftAddr" class="adm-textarea" style="min-height:62px;" placeholder="Alamat lengkap pengiriman kado fisik"></textarea>
+                    <div class="adm-card-body" id="body-clShowSendGift">
+                      <div class="adm-field" style="margin-bottom:0;">
+                        <label class="adm-label" for="clGiftAddr">Alamat Lengkap Penerima Kado</label>
+                        <textarea id="clGiftAddr" class="adm-textarea" style="min-height:62px;" placeholder="Alamat lengkap pengiriman kado fisik"></textarea>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="adm-sub-card" id="clWishesToggleCard">
+                    <div class="adm-media-card-top" style="margin-bottom:0;">
+                      <div>
+                        <strong style="font-size:12.5px;color:var(--adm-text);display:block;">Buku Tamu &amp; Ucapan (RSVP)</strong>
+                        <span style="font-size:11.5px;color:var(--adm-muted);">Nonaktifkan jika tidak ingin menampilkan form ucapan tamu.</span>
+                      </div>
+                      <label class="adm-switch-wrap is-on" data-switch-wrap="clShowWishes">
+                        <span class="adm-switch-txt">Aktif</span>
+                        <span class="adm-switch"><input type="checkbox" id="clShowWishes" checked /><span class="adm-switch-slider"></span></span>
+                      </label>
                     </div>
                   </div>
                 </div>
@@ -1091,9 +1174,9 @@ import UndangkaLogo from '../components/UndangkaLogo.astro';
                     </div>
                   </div>
 
-                  <div class="adm-media-card">
+                  <div class="adm-media-card" id="clGalleryPhotoCard">
                     <div class="adm-media-card-top">
-                      <div style="display:flex;align-items:center;gap:6px;">
+                      <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
                         <label class="adm-label" style="margin:0;">Galeri Foto (<span id="clGalleryCount">0</span>)</label>
                         <span class="adm-source-pill" id="badge-clGalleryPhotos">Bawaan Tema</span>
                       </div>
@@ -1103,36 +1186,50 @@ import UndangkaLogo from '../components/UndangkaLogo.astro';
                           <input type="file" accept="image/*" multiple hidden id="clGalleryUploadInput" />
                         </label>
                         <button type="button" class="adm-btn adm-btn-sm" id="clResetGalleryBtn" hidden>Reset</button>
+                        <label class="adm-switch-wrap is-on" data-switch-wrap="clShowGallery">
+                          <span class="adm-switch-txt">Aktif</span>
+                          <span class="adm-switch"><input type="checkbox" id="clShowGallery" checked /><span class="adm-switch-slider"></span></span>
+                        </label>
                       </div>
                     </div>
-                    <div class="adm-gal-grid" id="clGalleryGrid"></div>
-                    <details class="adm-raw-toggle">
-                      <summary>Edit daftar URL galeri manual</summary>
-                      <textarea id="clGalleryPhotos" class="adm-textarea" style="min-height:76px;" placeholder="1 URL per baris"></textarea>
-                    </details>
+                    <div class="adm-card-body" id="body-clShowGallery">
+                      <div class="adm-gal-grid" id="clGalleryGrid"></div>
+                      <details class="adm-raw-toggle">
+                        <summary>Edit daftar URL galeri manual</summary>
+                        <textarea id="clGalleryPhotos" class="adm-textarea" style="min-height:76px;" placeholder="1 URL per baris"></textarea>
+                      </details>
+                    </div>
                   </div>
 
                   <div class="adm-media-card" id="clCoverVideoCard">
                     <div class="adm-media-card-top">
-                      <label class="adm-label" for="clCoverVideo" style="margin:0;">Video Cover (.mp4)</label>
-                      <span class="adm-source-pill" id="badge-clCoverVideo">Opsional</span>
+                      <div style="display:flex;align-items:center;gap:6px;">
+                        <label class="adm-label" for="clCoverVideo" style="margin:0;">Video Cover (.mp4)</label>
+                        <span class="adm-source-pill" id="badge-clCoverVideo">Opsional</span>
+                      </div>
+                      <label class="adm-switch-wrap is-on" data-switch-wrap="clShowCoverVideo">
+                        <span class="adm-switch-txt">Aktif</span>
+                        <span class="adm-switch"><input type="checkbox" id="clShowCoverVideo" checked /><span class="adm-switch-slider"></span></span>
+                      </label>
                     </div>
-                    <video id="clCoverVideoPreview" class="adm-vid-preview" muted playsinline controls preload="metadata" hidden></video>
-                    <div style="margin-top:8px;display:flex;flex-direction:column;gap:6px;">
-                      <input type="text" id="clCoverVideo" class="adm-input" placeholder="URL video cover (.mp4)" />
-                      <div class="adm-media-btns">
-                        <label class="adm-btn adm-btn-sm" style="cursor:pointer;">
-                          <span>Upload MP4 (≤3 MB)</span>
-                          <input type="file" accept="video/mp4,video/webm" hidden data-upload-video="clCoverVideo" data-upload-slot="cover-vid" />
-                        </label>
-                        <button type="button" class="adm-btn adm-btn-sm" data-reset-media="clCoverVideo" hidden>Reset</button>
+                    <div class="adm-card-body" id="body-clShowCoverVideo">
+                      <video id="clCoverVideoPreview" class="adm-vid-preview" muted playsinline controls preload="metadata" hidden></video>
+                      <div style="margin-top:8px;display:flex;flex-direction:column;gap:6px;">
+                        <input type="text" id="clCoverVideo" class="adm-input" placeholder="URL video cover (.mp4)" />
+                        <div class="adm-media-btns">
+                          <label class="adm-btn adm-btn-sm" style="cursor:pointer;">
+                            <span>Upload MP4 (≤3 MB)</span>
+                            <input type="file" accept="video/mp4,video/webm" hidden data-upload-video="clCoverVideo" data-upload-slot="cover-vid" />
+                          </label>
+                          <button type="button" class="adm-btn adm-btn-sm" data-reset-media="clCoverVideo" hidden>Reset</button>
+                        </div>
                       </div>
                     </div>
                   </div>
 
                   <div class="adm-media-card" id="clGalleryVideosCard">
                     <div class="adm-media-card-top">
-                      <div style="display:flex;align-items:center;gap:6px;">
+                      <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
                         <label class="adm-label" style="margin:0;">Video Galeri / Slideshow (<span id="clVideoCount">0</span>)</label>
                         <span class="adm-source-pill" id="badge-clGalleryVideos">Opsional</span>
                       </div>
@@ -1143,13 +1240,19 @@ import UndangkaLogo from '../components/UndangkaLogo.astro';
                         </label>
                         <button type="button" class="adm-btn adm-btn-sm" id="clAddVideoUrlBtn">+ URL</button>
                         <button type="button" class="adm-btn adm-btn-sm" id="clResetVideosBtn" hidden>Reset</button>
+                        <label class="adm-switch-wrap is-on" data-switch-wrap="clShowGalleryVideos">
+                          <span class="adm-switch-txt">Aktif</span>
+                          <span class="adm-switch"><input type="checkbox" id="clShowGalleryVideos" checked /><span class="adm-switch-slider"></span></span>
+                        </label>
                       </div>
                     </div>
-                    <div id="clVideoGrid"></div>
-                    <details class="adm-raw-toggle">
-                      <summary>Edit daftar URL video manual</summary>
-                      <textarea id="clGalleryVideos" class="adm-textarea" style="min-height:56px;" placeholder="1 URL video .mp4 per baris"></textarea>
-                    </details>
+                    <div class="adm-card-body" id="body-clShowGalleryVideos">
+                      <div id="clVideoGrid"></div>
+                      <details class="adm-raw-toggle">
+                        <summary>Edit daftar URL video manual</summary>
+                        <textarea id="clGalleryVideos" class="adm-textarea" style="min-height:56px;" placeholder="1 URL video .mp4 per baris"></textarea>
+                      </details>
+                    </div>
                   </div>
 
                   <div class="adm-media-card">
@@ -2050,6 +2153,7 @@ import UndangkaLogo from '../components/UndangkaLogo.astro';
         if (!box) return [];
         const cards = [...box.querySelectorAll("[data-ev-card]")];
         return cards.map((card) => ({
+          enabled: card.querySelector("[data-ev-enabled]") ? Boolean(card.querySelector("[data-ev-enabled]").checked) : true,
           title: (card.querySelector('[data-ev-key="title"]')?.value || "").trim(),
           date: (card.querySelector('[data-ev-key="date"]')?.value || "").trim(),
           time: (card.querySelector('[data-ev-key="time"]')?.value || "").trim(),
@@ -2079,6 +2183,7 @@ import UndangkaLogo from '../components/UndangkaLogo.astro';
         box.innerHTML = defs
           .map((def, i) => {
             const cur = currentEventsState[i] || {};
+            const isOn = cur.enabled !== false;
             const valTitle = cur.title || def.title || "";
             const valDate = cur.date || def.date || "";
             const valTime = cur.time || def.time || "";
@@ -2090,41 +2195,49 @@ import UndangkaLogo from '../components/UndangkaLogo.astro';
               def
             );
             return `
-            <div class="adm-sub-card" data-ev-card="${i}">
-              <div class="adm-media-card-top" style="margin-bottom:10px;">
-                <strong style="font-size:12.5px;color:var(--adm-text);">Acara ${i + 1} · ${escHtml(def.title || `Sesi ${i + 1}`)}</strong>
-                <div style="display:flex;align-items:center;gap:6px;">
+            <div class="adm-sub-card ${isOn ? "" : "adm-card-off"}" data-ev-card="${i}">
+              <div class="adm-media-card-top" style="margin-bottom:${isOn ? "10px" : "0"};">
+                <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                  <strong style="font-size:12.5px;color:var(--adm-text);">Acara ${i + 1} · ${escHtml(def.title || `Sesi ${i + 1}`)}</strong>
                   <span class="adm-source-pill ${custom ? "is-custom" : ""}" data-ev-badge="${i}">${custom ? "Kustom" : "Bawaan Tema"}</span>
-                  <button type="button" class="adm-btn adm-btn-sm" data-ev-reset="${i}" style="height:24px;padding:0 8px;font-size:11px;" ${custom ? "" : "hidden"}>Reset</button>
+                </div>
+                <div style="display:flex;align-items:center;gap:8px;">
+                  <button type="button" class="adm-btn adm-btn-sm" data-ev-reset="${i}" style="height:24px;padding:0 8px;font-size:11px;" ${custom && isOn ? "" : "hidden"}>Reset</button>
+                  <label class="adm-switch-wrap ${isOn ? "is-on" : ""}" data-ev-switch-wrap="${i}">
+                    <span class="adm-switch-txt">${isOn ? "Aktif" : "Nonaktif"}</span>
+                    <span class="adm-switch"><input type="checkbox" data-ev-enabled="${i}" ${isOn ? "checked" : ""} /><span class="adm-switch-slider"></span></span>
+                  </label>
                 </div>
               </div>
-              <div class="adm-grid-2">
-                <div class="adm-field">
-                  <label class="adm-label">Nama Acara</label>
-                  <input type="text" class="adm-input" data-ev-key="title" value="${escAttr(valTitle)}" placeholder="${escAttr(def.title || "Akad Nikah")}" />
+              <div class="adm-card-body" data-ev-body="${i}" ${isOn ? "" : "hidden"}>
+                <div class="adm-grid-2">
+                  <div class="adm-field">
+                    <label class="adm-label">Nama Acara</label>
+                    <input type="text" class="adm-input" data-ev-key="title" value="${escAttr(valTitle)}" placeholder="${escAttr(def.title || "Akad Nikah")}" />
+                  </div>
+                  <div class="adm-field">
+                    <label class="adm-label">Tanggal Acara</label>
+                    <input type="text" class="adm-input" data-ev-key="date" value="${escAttr(valDate)}" placeholder="${escAttr(def.date || "Sabtu, 24 Juli 2027")}" />
+                  </div>
+                </div>
+                <div class="adm-grid-2">
+                  <div class="adm-field">
+                    <label class="adm-label">Jam Acara</label>
+                    <input type="text" class="adm-input" data-ev-key="time" value="${escAttr(valTime)}" placeholder="${escAttr(def.time || "08.30 – 10.30 WITA")}" />
+                  </div>
+                  <div class="adm-field">
+                    <label class="adm-label">Tempat / Gedung</label>
+                    <input type="text" class="adm-input" data-ev-key="venue" value="${escAttr(valVenue)}" placeholder="${escAttr(def.venue || "The Rinra Makassar")}" />
+                  </div>
                 </div>
                 <div class="adm-field">
-                  <label class="adm-label">Tanggal Acara</label>
-                  <input type="text" class="adm-input" data-ev-key="date" value="${escAttr(valDate)}" placeholder="${escAttr(def.date || "Sabtu, 24 Juli 2027")}" />
+                  <label class="adm-label">Alamat Lengkap</label>
+                  <input type="text" class="adm-input" data-ev-key="address" value="${escAttr(valAddr)}" placeholder="${escAttr(def.addr || "Jl. Metro Tanjung Bunga No. 2")}" />
                 </div>
-              </div>
-              <div class="adm-grid-2">
-                <div class="adm-field">
-                  <label class="adm-label">Jam Acara</label>
-                  <input type="text" class="adm-input" data-ev-key="time" value="${escAttr(valTime)}" placeholder="${escAttr(def.time || "08.30 – 10.30 WITA")}" />
+                <div class="adm-field" style="margin-bottom:0;">
+                  <label class="adm-label">Link Google Maps</label>
+                  <input type="text" class="adm-input" data-ev-key="maps" value="${escAttr(valMaps)}" placeholder="${escAttr(def.maps || "https://maps.google.com/?q=...")}" />
                 </div>
-                <div class="adm-field">
-                  <label class="adm-label">Tempat / Gedung</label>
-                  <input type="text" class="adm-input" data-ev-key="venue" value="${escAttr(valVenue)}" placeholder="${escAttr(def.venue || "The Rinra Makassar")}" />
-                </div>
-              </div>
-              <div class="adm-field">
-                <label class="adm-label">Alamat Lengkap</label>
-                <input type="text" class="adm-input" data-ev-key="address" value="${escAttr(valAddr)}" placeholder="${escAttr(def.addr || "Jl. Metro Tanjung Bunga No. 2")}" />
-              </div>
-              <div class="adm-field" style="margin-bottom:0;">
-                <label class="adm-label">Link Google Maps</label>
-                <input type="text" class="adm-input" data-ev-key="maps" value="${escAttr(valMaps)}" placeholder="${escAttr(def.maps || "https://maps.google.com/?q=...")}" />
               </div>
             </div>`;
           })
@@ -2136,16 +2249,30 @@ import UndangkaLogo from '../components/UndangkaLogo.astro';
           const syncCardBadge = () => {
             currentEventsState = readEventsFromDom();
             const ev = currentEventsState[idx] || {};
+            const isOn = ev.enabled !== false;
             const custom = isEventCustomized(ev, def);
             const badge = card.querySelector(`[data-ev-badge="${idx}"]`);
             const resetBtn = card.querySelector(`[data-ev-reset="${idx}"]`);
+            const body = card.querySelector(`[data-ev-body="${idx}"]`);
+            const top = card.querySelector(".adm-media-card-top");
+            const swWrap = card.querySelector(`[data-ev-switch-wrap="${idx}"]`);
+            const swTxt = swWrap?.querySelector(".adm-switch-txt");
+            card.classList.toggle("adm-card-off", !isOn);
+            if (body) body.hidden = !isOn;
+            if (top) top.style.marginBottom = isOn ? "10px" : "0";
+            if (swWrap) swWrap.classList.toggle("is-on", isOn);
+            if (swTxt) swTxt.textContent = isOn ? "Aktif" : "Nonaktif";
             if (badge) {
               badge.textContent = custom ? "Kustom" : "Bawaan Tema";
               badge.classList.toggle("is-custom", custom);
             }
-            if (resetBtn) resetBtn.hidden = !custom;
+            if (resetBtn) resetBtn.hidden = !(custom && isOn);
           };
           card.querySelectorAll("[data-ev-key]").forEach((inp) => inp.addEventListener("input", syncCardBadge));
+          card.querySelector(`[data-ev-enabled="${idx}"]`)?.addEventListener("change", () => {
+            syncCardBadge();
+            markDirty(true);
+          });
           card.querySelector(`[data-ev-reset="${idx}"]`)?.addEventListener("click", () => {
             if (!def) return;
             card.querySelector('[data-ev-key="title"]').value = def.title || "";
@@ -2158,6 +2285,86 @@ import UndangkaLogo from '../components/UndangkaLogo.astro';
             markDirty(true);
           });
         });
+      }
+
+      const SECTION_SWITCH_IDS = [
+        "clShowCountdown",
+        "clShowEamplop",
+        "clShowBank1",
+        "clShowBank2",
+        "clShowSendGift",
+        "clShowWishes",
+        "clShowGallery",
+        "clShowCoverVideo",
+        "clShowGalleryVideos"
+      ];
+
+      function syncSwitchUI(id) {
+        const cb = document.getElementById(id);
+        if (!cb) return;
+        const on = Boolean(cb.checked);
+        const wrap = document.querySelector(`[data-switch-wrap="${id}"]`);
+        const txt = wrap?.querySelector(".adm-switch-txt");
+        if (wrap) wrap.classList.toggle("is-on", on);
+        if (txt) txt.textContent = on ? "Aktif" : "Nonaktif";
+        const body = document.getElementById(`body-${id}`);
+        if (body) body.hidden = !on;
+        const cardMap = {
+          clShowCountdown: "clCountdownCard",
+          clShowEamplop: "clEamplopCard",
+          clShowSendGift: "clGiftAddrCard",
+          clShowWishes: "clWishesToggleCard",
+          clShowGallery: "clGalleryPhotoCard",
+          clShowCoverVideo: "clCoverVideoCard",
+          clShowGalleryVideos: "clGalleryVideosCard"
+        };
+        const card = cardMap[id] ? document.getElementById(cardMap[id]) : null;
+        if (card) card.classList.toggle("adm-card-off", !on);
+      }
+
+      SECTION_SWITCH_IDS.forEach((id) => {
+        document.getElementById(id)?.addEventListener("change", () => {
+          syncSwitchUI(id);
+          markDirty(true);
+        });
+      });
+
+      function setSectionSwitches(sec) {
+        const s = sec || {};
+        const map = {
+          clShowCountdown: s.countdown !== false,
+          clShowEamplop: s.eamplop !== false,
+          clShowBank1: s.bank1 !== false,
+          clShowBank2: s.bank2 !== false,
+          clShowSendGift: s.sendgift !== false,
+          clShowWishes: s.wishes !== false,
+          clShowGallery: s.gallery !== false,
+          clShowCoverVideo: s.coverVideo !== false,
+          clShowGalleryVideos: s.galleryVideos !== false
+        };
+        Object.entries(map).forEach(([id, val]) => {
+          const cb = document.getElementById(id);
+          if (cb) cb.checked = Boolean(val);
+          syncSwitchUI(id);
+        });
+      }
+
+      function readSectionSwitches() {
+        const on = (id) => {
+          const cb = document.getElementById(id);
+          return cb ? Boolean(cb.checked) : true;
+        };
+        return {
+          countdown: on("clShowCountdown"),
+          eamplop: on("clShowEamplop"),
+          bank1: on("clShowBank1"),
+          bank2: on("clShowBank2"),
+          sendgift: on("clShowSendGift"),
+          wishes: on("clShowWishes"),
+          gallery: on("clShowGallery"),
+          coverVideo: on("clShowCoverVideo"),
+          galleryVideos: on("clShowGalleryVideos")
+        };
       }
 
       function refreshBankAndGiftBadges() {
@@ -2248,6 +2455,7 @@ import UndangkaLogo from '../components/UndangkaLogo.astro';
           sourceEvents = domEvs.map((ev, i) => {
             const od = oldDefs[i] || {};
             return {
+              enabled: ev.enabled !== false,
               title: ev.title && ev.title !== (od.title || "") ? ev.title : "",
               date: ev.date && ev.date !== (od.date || "") ? ev.date : "",
               time: ev.time && ev.time !== (od.time || "") ? ev.time : "",
@@ -2261,6 +2469,7 @@ import UndangkaLogo from '../components/UndangkaLogo.astro';
         currentEventsState = newDefs.map((def, i) => {
           const src = sourceEvents[i] || {};
           return {
+            enabled: src.enabled !== false,
             title: src.title || def.title || "",
             date: src.date || def.date || "",
             time: src.time || def.time || "",
@@ -2270,6 +2479,7 @@ import UndangkaLogo from '../components/UndangkaLogo.astro';
           };
         });
         renderDynamicEvents(newSchema);
+        if (savedContent) setSectionSwitches(savedContent.sections);
 
         const swapDefault = (id, oldDef, newDef, savedVal) => {
           if (savedContent) {
@@ -2300,6 +2510,7 @@ import UndangkaLogo from '../components/UndangkaLogo.astro';
         return domEvs.map((ev, i) => {
           const def = defs[i] || {};
           return {
+            enabled: ev.enabled !== false,
             title: ev.title && ev.title !== (def.title || "") ? ev.title : "",
             date: ev.date && ev.date !== (def.date || "") ? ev.date : "",
             time: ev.time && ev.time !== (def.time || "") ? ev.time : "",
@@ -2856,6 +3067,7 @@ import UndangkaLogo from '../components/UndangkaLogo.astro';
         ["clOgImage", "clCoverPhoto", "clCouplePhoto", "clGroomPhoto", "clBridePhoto"].forEach(updateThumbPreview);
         document.getElementById("clientFormHeading").textContent = "Buat Link Klien";
         appliedTplKey = "";
+        setSectionSwitches({});
         applyTemplateFormSchema("", "", null);
         refreshMediaUI();
         document.getElementById("submitClientBtn").querySelector("span").textContent = "Simpan Link Klien";
@@ -3114,6 +3326,7 @@ import UndangkaLogo from '../components/UndangkaLogo.astro';
           brideIg: getVal("clBrideIg"),
           quote: getVal("clQuote"),
           eventDateIso: getVal("clEventIso"),
+          sections: readSectionSwitches(),
           events: savedEvents,
           event1Title: evL1.title || "",
           event1Date: evL1.date || "",

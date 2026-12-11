@@ -413,10 +413,17 @@
     if (!acara || !schema || !Array.isArray(schema.events)) return false;
     const userEvents = Array.isArray(c.events) ? c.events : legacyEvents(c);
 
+    let activeEventsCount = 0;
     schema.events.forEach((def, i) => {
       const u = userEvents[i] || {};
       const card = findEventCard(acara, def, schema.events);
       if (!card) return;
+      if (u.enabled === false) {
+        card.hidden = true;
+        card.style.display = "none";
+        return;
+      }
+      activeEventsCount++;
       const val = (k) => String(u[k] || "").trim();
       const changed = (k, defVal) => {
         const v = val(k);
@@ -463,7 +470,141 @@
         card.querySelectorAll('a[href*="maps"], a[href*="goo.gl"]').forEach((a) => a.setAttribute("href", maps));
       }
     });
+
+    if (activeEventsCount === 0 && c.sections && c.sections.countdown === false) {
+      acara.hidden = true;
+      acara.style.display = "none";
+      hideNavTarget("acara");
+    }
     return true;
+  }
+
+  function hideNavTarget(secId) {
+    document.querySelectorAll(`a[href="#${secId}"], [data-target="${secId}"], [data-sec="${secId}"]`).forEach((el) => {
+      el.hidden = true;
+      el.style.display = "none";
+    });
+  }
+
+  function applySectionVisibility(c) {
+    const s = (c && c.sections) || {};
+
+    // 1. Countdown toggle
+    if (s.countdown === false) {
+      const cdWrap =
+        document.querySelector(".countdown-grid, .countdown-editorial, .countdown-tower, .countdown-strip") ||
+        document.getElementById("cdDays")?.parentElement?.parentElement;
+      if (cdWrap) {
+        cdWrap.hidden = true;
+        cdWrap.style.display = "none";
+      }
+    }
+
+    // 2. E-Amplop (Bank 1 / Bank 2) & Send Gift toggles
+    const amplopSec = document.getElementById("amplop");
+    if (amplopSec) {
+      const showEamplop = s.eamplop !== false && !(s.bank1 === false && s.bank2 === false);
+      const showSendGift = s.sendgift !== false;
+      const panelEa = amplopSec.querySelector("#panel-eamplop");
+      const panelSg = amplopSec.querySelector("#panel-sendgift");
+      const switcher = amplopSec.querySelector(".gift-switcher");
+
+      if (!showEamplop && !showSendGift) {
+        amplopSec.hidden = true;
+        amplopSec.style.display = "none";
+        hideNavTarget("amplop");
+      } else {
+        if (panelEa) {
+          if (!showEamplop) {
+            panelEa.hidden = true;
+            panelEa.style.display = "none";
+          } else {
+            const bankCards = [...panelEa.querySelectorAll(".silver-bank-card, .bronze-pass-card, .bank-card, .gift-card")];
+            if (s.bank1 === false && bankCards[0]) {
+              bankCards[0].hidden = true;
+              bankCards[0].style.display = "none";
+            }
+            if (s.bank2 === false && bankCards[1]) {
+              bankCards[1].hidden = true;
+              bankCards[1].style.display = "none";
+            }
+          }
+        }
+        if (panelSg) {
+          if (!showSendGift) {
+            panelSg.hidden = true;
+            panelSg.style.display = "none";
+          } else if (!showEamplop) {
+            panelSg.hidden = false;
+            panelSg.style.display = "";
+          }
+        }
+        if (switcher && (!showEamplop || !showSendGift)) {
+          switcher.hidden = true;
+          switcher.style.display = "none";
+        }
+      }
+    }
+
+    // 3. Cover Video toggle
+    if (s.coverVideo === false) {
+      document.querySelectorAll("#coverVideo, .desk-bg-video").forEach((v) => {
+        try { v.pause(); } catch {}
+        v.hidden = true;
+        v.style.display = "none";
+      });
+    }
+
+    // 4. Gallery Video & Gallery Photos toggles
+    const galSec = document.getElementById("galeri");
+    if (galSec) {
+      const vidBlock = galSec.querySelector("#videoSlideshow");
+      if (s.galleryVideos === false && vidBlock) {
+        vidBlock.querySelectorAll("video").forEach((v) => { try { v.pause(); } catch {} });
+        const vidWrap = vidBlock.closest(".video-stage-wrap, .vid-block") || vidBlock;
+        vidWrap.hidden = true;
+        vidWrap.style.display = "none";
+        const prev = vidWrap.previousElementSibling;
+        if (prev && /video|film|prewedding/i.test(prev.textContent || "")) {
+          prev.hidden = true;
+          prev.style.display = "none";
+        }
+      }
+      if (s.gallery === false) {
+        if (!vidBlock || s.galleryVideos === false) {
+          galSec.hidden = true;
+          galSec.style.display = "none";
+          hideNavTarget("galeri");
+        } else {
+          galSec
+            .querySelectorAll(".photo-slideshow, #photoSlideshow, .contact-sheet, .gallery-grid, .mosaic-grid, .gal-grid, .photo-stage, .atelier-photo-stage")
+            .forEach((el) => {
+              el.hidden = true;
+              el.style.display = "none";
+            });
+        }
+      }
+    }
+
+    // 5. Wishes & RSVP toggle
+    if (s.wishes === false) {
+      const ucapSec = document.getElementById("ucapan");
+      if (ucapSec) {
+        const hasClosing = Boolean(ucapSec.querySelector(".finale-wrap, .finale-ribbon, .finale-palace-wrap, .closing-card"));
+        if (!hasClosing) {
+          ucapSec.hidden = true;
+          ucapSec.style.display = "none";
+          hideNavTarget("ucapan");
+        } else {
+          ucapSec
+            .querySelectorAll(".guestbook-card, .guestbook-sheet, .rsvp-atelier-box, .rsvp-card, .rsvp-box, #rsvpForm, #wishForm, #wishesList")
+            .forEach((el) => {
+              el.hidden = true;
+              el.style.display = "none";
+            });
+        }
+      }
+    }
   }
 
   function hydrateEventSection(client, c) {
@@ -784,6 +925,7 @@
     hydrateGiftAddress(c);
     hydrateCountdown(c.eventDateIso);
     hydratePhotos(profile, c);
+    applySectionVisibility(c);
   }
 
   // =========================================================================
