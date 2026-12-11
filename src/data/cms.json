@@ -311,12 +311,54 @@
         "brideIg": "@Nurianti_Nasir",
         "quote": "",
         "eventDateIso": "",
+        "sections": {
+          "countdown": true,
+          "eamplop": true,
+          "bank1": true,
+          "bank2": true,
+          "sendgift": true,
+          "wishes": true,
+          "gallery": true,
+          "coverVideo": true,
+          "galleryVideos": true
+        },
+        "events": [
+          {
+            "enabled": false,
+            "title": "",
+            "date": "",
+            "time": "",
+            "venue": "",
+            "address": "",
+            "maps": ""
+          },
+          {
+            "enabled": true,
+            "title": "",
+            "date": "Minggu, 20 Desember 2026",
+            "time": "10.30 WITA",
+            "venue": "Kabupaten Kolaka Sulawesi Tenggara",
+            "address": "",
+            "maps": ""
+          },
+          {
+            "enabled": true,
+            "title": "",
+            "date": "Minggu, 27 Desember 2026",
+            "time": "11:00 - 15:00",
+            "venue": "Gedung haji de’ bollo",
+            "address": "Jl. Tumanurung Raya No. 3",
+            "maps": "https://maps.app.goo.gl/u4TM6LUeVTsKqVuWA"
+          }
+        ],
         "event1Title": "",
-        "event1Time": "",
-        "event1Venue": "",
+        "event1Date": "Minggu, 20 Desember 2026",
+        "event1Time": "10.30 WITA",
+        "event1Venue": "Kabupaten Kolaka Sulawesi Tenggara",
         "event1Address": "",
         "event1Maps": "",
-        "event2Title": "Resepsi",
+        "event2Title": "",
+        "event2Date": "Minggu, 27 Desember 2026",
         "event2Time": "11:00 - 15:00",
         "event2Venue": "Gedung haji de’ bollo",
         "event2Address": "Jl. Tumanurung Raya No. 3",
