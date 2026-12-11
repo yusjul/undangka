@@ -1649,6 +1649,29 @@
     #wishList::-webkit-scrollbar-button,
     .wish-postcard-list::-webkit-scrollbar-button,
     .wish-list::-webkit-scrollbar-button,
+    /* E-Amplop & Send Gift Switcher */
+    .gift-switcher {
+      display: inline-flex; align-items: center; gap: 6px; padding: 4px;
+      margin: 4px auto 18px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(223, 195, 141, 0.42);
+    }
+    .gift-tab-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 8px 16px; border: 0; border-radius: 999px; cursor: pointer;
+      background: transparent; color: rgba(247, 243, 232, 0.8);
+      font-family: inherit; font-size: 11px; font-weight: 700; letter-spacing: 0.1em;
+      transition: all 0.2s ease;
+    }
+    .gift-tab-btn svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+    .gift-tab-btn.is-active {
+      background: linear-gradient(135deg, #eed5a2, #c4a05b); color: #0e241b;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28);
+    }
+    .gift-panel[hidden] { display: none !important; }
+    .gift-addr-text { font-size: 13.5px; line-height: 1.65; color: rgba(246, 242, 232, 0.88); margin: 8px 0 16px; }
+    .btn-outline-champagne { display: inline-flex; align-items: center; justify-content: center; gap: 7px; }
+    .btn-outline-champagne svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+
     html::-webkit-scrollbar-button,
     body::-webkit-scrollbar-button,
     .invite-shell::-webkit-scrollbar-button {
@@ -2047,28 +2070,55 @@
 
         <div class="sec-inner">
           <div class="sec-tag px-item" data-speed="-0.12">Tanda Kasih</div>
-          <h2 class="sec-title px-item" data-speed="-0.06">Amplop Digital</h2>
+          <h2 class="sec-title px-item" data-speed="-0.06">Wedding Gift</h2>
           <p class="sec-sub px-item" data-speed="0.04">
             Kehadiran dan doa restu Anda adalah hadiah terindah. Namun apabila ingin memberikan tanda kasih, dapat
-            melalui rekening berikut:
+            memilih fitur berikut:
           </p>
 
-          <div class="bank-card px-item" data-speed="0.12">
-            <div class="bank-name">Bank Central Asia (BCA)</div>
-            <div class="bank-number">7710 8824 9901</div>
-            <div class="bank-holder">a.n. Keenan Alvaro Wijaya</div>
-            <button type="button" class="btn-outline-champagne" data-copy="771088249901">
-              📋 Salin Nomor Rekening
+          <div class="gift-switcher" role="tablist" aria-label="Pilih metode tanda kasih">
+            <button type="button" class="gift-tab-btn is-active" data-gift-tab="eamplop" role="tab" aria-selected="true">
+              <svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+              <span>E-AMPLOP</span>
+            </button>
+            <button type="button" class="gift-tab-btn" data-gift-tab="sendgift" role="tab" aria-selected="false">
+              <svg viewBox="0 0 24 24"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><path d="M12 22V7M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
+              <span>SEND GIFT</span>
             </button>
           </div>
 
-          <div class="bank-card px-item" data-speed="0.2">
-            <div class="bank-name">Bank Mandiri</div>
-            <div class="bank-number">1520 0988 1234</div>
-            <div class="bank-holder">a.n. Clarissa Maharani Putri</div>
-            <button type="button" class="btn-outline-champagne" data-copy="152009881234">
-              📋 Salin Nomor Rekening
-            </button>
+          <div class="gift-panel" id="panel-eamplop">
+            <div class="bank-card px-item" data-speed="0.12">
+              <div class="bank-name">Bank Central Asia (BCA)</div>
+              <div class="bank-number">7710 8824 9901</div>
+              <div class="bank-holder">a.n. Keenan Alvaro Wijaya</div>
+              <button type="button" class="btn-outline-champagne" data-copy="771088249901">
+                <svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <span>Salin Nomor Rekening</span>
+              </button>
+            </div>
+
+            <div class="bank-card px-item" data-speed="0.2">
+              <div class="bank-name">Bank Mandiri</div>
+              <div class="bank-number">1520 0988 1234</div>
+              <div class="bank-holder">a.n. Clarissa Maharani Putri</div>
+              <button type="button" class="btn-outline-champagne" data-copy="152009881234">
+                <svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <span>Salin Nomor Rekening</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="gift-panel" id="panel-sendgift" hidden>
+            <div class="bank-card">
+              <div class="bank-name">Alamat Pengiriman Kado</div>
+              <div class="bank-holder" style="font-weight:700;margin-top:4px;">Keenan &amp; Clarissa</div>
+              <p class="gift-addr-text">Jl. A. P. Pettarani No. 3, Kec. Panakkukang, Kota Makassar, Sulawesi Selatan 90222</p>
+              <button type="button" class="btn-outline-champagne" data-copy="Jl. A. P. Pettarani No. 3, Kec. Panakkukang, Kota Makassar, Sulawesi Selatan 90222">
+                <svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <span>Salin Alamat Pengiriman</span>
+              </button>
+            </div>
           </div>
         </div>
       </section>
@@ -2676,6 +2726,20 @@
         });
       }, { threshold: 0.08, rootMargin: '0px 0px -12px 0px' });
       document.querySelectorAll('.px-sec').forEach((sec) => gardenEdgeIo.observe(sec));
+
+      document.querySelectorAll('[data-gift-tab]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = btn.getAttribute('data-gift-tab');
+          document.querySelectorAll('[data-gift-tab]').forEach((b) => {
+            const active = b === btn;
+            b.classList.toggle('is-active', active);
+            b.setAttribute('aria-selected', String(active));
+          });
+          document.querySelectorAll('.gift-panel').forEach((p) => {
+            p.hidden = p.id !== `panel-${target}`;
+          });
+        });
+      });
     })();
   </script>
   <script src="../../js/client-bridge.js" defer></script>

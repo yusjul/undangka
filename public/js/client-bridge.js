@@ -18,6 +18,25 @@
   const clientSlug = (params.get("client") || "").trim().toLowerCase();
   if (!clientSlug) return; // Mode Preview Katalog: biarkan demo asli template
 
+  const SELF_SRC = (document.currentScript && document.currentScript.src) || "";
+  function loadSchema() {
+    if (window.UNDANGKA_TEMPLATE_SCHEMA) return Promise.resolve();
+    return new Promise((resolve) => {
+      try {
+        const src = SELF_SRC
+          ? SELF_SRC.replace(/client-bridge\.js(\?.*)?$/i, "template-schema.js")
+          : "../../js/template-schema.js";
+        const s = document.createElement("script");
+        s.src = src;
+        s.onload = () => resolve();
+        s.onerror = () => resolve();
+        document.head.appendChild(s);
+      } catch {
+        resolve();
+      }
+    });
+  }
+
   const PROFILES = {
     "bugis-obsidian": {
       coupleDisplay: ["Fadhil & Alya", "Alya & Fadhil"],
@@ -56,7 +75,7 @@
       bank1Name: ["BANK BCA"],
       bank1Num: ["7840 2918 55", "7840291855"],
       bank1Holder: ["Rafka Pratama"],
-      bank2Name: ["BANK MANDIRI"],
+      bank2Name: ["MANDIRI"],
       bank2Num: ["1310 0482 9910", "131004829910"],
       bank2Holder: ["Nabila Ayudia"],
       giftAddr: [
@@ -76,8 +95,8 @@
       brideShort: ["Aulia"],
       groomFull: ["Andi Raka Pratama, S.T.", "Andi Raka Pratama"],
       brideFull: ["Besse Aulia Putri, S.Ked.", "Besse Aulia Putri"],
-      groomIg: ["@andiraka"],
-      brideIg: ["@besseaulia"],
+      groomIg: ["@andiraka.pratama", "@andiraka"],
+      brideIg: ["@besseaulia.p", "@besseaulia"],
       dates: ["Sabtu, 28 November 2026", "28 November 2026", "28 . 11 . 2026"],
       bank1Name: ["Bank Central Asia (BCA)"],
       bank1Num: ["8824 0012 3456", "882400123456"],
@@ -118,7 +137,7 @@
       groomShort: ["Karaeng Reza", "Reza"],
       brideShort: ["Daeng Nadia", "Nadia"],
       groomFull: ["dr. Andi Reza Pahlevi Karaeng Tinggi, Sp.PD", "dr. Andi Reza Pahlevi Karaeng Tinggi"],
-      brideFull: ["Andi Nadia Kusuma Daeng Bau, S.Ars.", "Andi Nadia Kusuma"],
+      brideFull: ["Siti Nadia Maharani Daeng Kebo, S.Ars., M.Des.", "Siti Nadia Maharani Daeng Kebo", "Andi Nadia Kusuma Daeng Bau, S.Ars.", "Andi Nadia Kusuma"],
       groomParents: ["Putra Pertama dari Bapak H. Andi Mallombassang Karaeng Tinggi & Ibu Hj. Siti Aminah Daeng Ngugi"],
       groomIg: ["@karaeng.reza"],
       brideIg: ["@daeng.nadia"],
@@ -128,6 +147,7 @@
       bank1Holder: ["dr. Andi Reza Pahlevi Karaeng Tinggi"],
       bank2Name: ["BANK SULSELBAR · MAKASSAR"],
       bank2Num: ["0130 2026 8891 0", "0130202688910"],
+      bank2Holder: ["Siti Nadia Maharani Daeng Kebo"],
       giftAddr: ["Jl. Sultan Alauddin No. 88, Kec. Tamalate, Kota Makassar, Sulawesi Selatan 90221"],
       coverImgs: ["makassar-cover-bg.jpg"],
       coupleImgs: ["makassar-couple.jpg"],
@@ -140,7 +160,9 @@
       groomShort: ["Keenan"],
       brideShort: ["Clarissa"],
       groomFull: ["dr. Keenan Alvaro Wijaya, Sp.JP", "Keenan Alvaro Wijaya", "Keenan Alvaro"],
-      brideFull: ["Clarissa Maharani Putri, S.Ars.", "Clarissa Maharani Putri"],
+      brideFull: ["Clarissa Maharani Putri, S.Ars., M.Des.", "Clarissa Maharani Putri", "Clarissa Maharani"],
+      groomIg: ["@keenan.alvaro"],
+      brideIg: ["@clarissa.maharani"],
       dates: ["Minggu, 14 Desember 2026", "14 Desember 2026", "14 . 12 . 2026"],
       bank1Name: ["Bank Central Asia (BCA)"],
       bank1Num: ["7710 8824 9901", "771088249901"],
@@ -162,7 +184,7 @@
       brideFull: ["Sitti Aulia Rahma, S.E.", "Sitti Aulia Rahma"],
       groomParents: ["Putra pertama dari Bapak H. Andi Mappatoba & Ibu Hj. St. Nurhayati"],
       groomIg: ["@ardi.mappatoba"],
-      brideIg: ["@sittiaulia"],
+      brideIg: ["@sittiaulia.r", "@sittiaulia"],
       dates: ["24 JANUARI 2027", "Minggu, 24 Januari 2027", "24 Januari 2027"],
       bank1Name: ["BANK SYARIAH INDONESIA"],
       bank1Num: ["7190 4428 15", "7190442815"],
@@ -184,7 +206,7 @@
       brideFull: ["Nabila Zahra, S.Ars.", "Nabila Zahra"],
       groomParents: ["Putra pertama dari Bapak H. Irfan Al-Mansur & Ibu Hj. Salma Rahayu"],
       groomIg: ["@zaydalmansur"],
-      brideIg: ["@nabilazahra"],
+      brideIg: ["@nabilazahra.ars", "@nabilazahra"],
       dates: ["16 JANUARI 2027", "Sabtu, 16 Januari 2027", "16 Januari 2027"],
       bank1Name: ["BANK SYARIAH INDONESIA"],
       bank1Num: ["7204 8819 52", "7204881952"],
@@ -331,7 +353,138 @@
     window.__UNDANGKA_CD_TIMER__ = setInterval(tick, 300);
   }
 
+  // ---------------------------------------------------------------------
+  // ACARA BERBASIS SKEMA TEMA (jumlah & isi kartu mengikuti template asli)
+  // ---------------------------------------------------------------------
+  const ID_MONTHS = ["januari", "februari", "maret", "april", "mei", "juni", "juli", "agustus", "september", "oktober", "november", "desember"];
+  const ID_DAYS = ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
+
+  function parseIdDate(text) {
+    const m = String(text || "").match(/(\d{1,2})\s+([A-Za-z]+)\s+(\d{4})/);
+    if (!m) return null;
+    const low = m[2].toLowerCase();
+    let mi = ID_MONTHS.indexOf(low);
+    if (mi < 0) mi = ID_MONTHS.findIndex((n) => n.startsWith(low.slice(0, 3)));
+    if (mi < 0) return null;
+    const monthName = ID_MONTHS[mi].charAt(0).toUpperCase() + ID_MONTHS[mi].slice(1);
+    const lead = String(text).split(",")[0].trim();
+    const weekday = /^[A-Za-z]+$/.test(lead) && String(text).includes(",")
+      ? lead
+      : ID_DAYS[new Date(Number(m[3]), mi, Number(m[1])).getDay()];
+    return { day: String(Number(m[1])), weekday, monthYear: `${monthName} ${m[3]}` };
+  }
+
+  function legacyEvents(c) {
+    return [
+      { title: c.event1Title, date: c.event1Date, time: c.event1Time, venue: c.event1Venue, address: c.event1Address, maps: c.event1Maps },
+      { title: c.event2Title, date: c.event2Date, time: c.event2Time, venue: c.event2Venue, address: c.event2Address, maps: c.event2Maps }
+    ];
+  }
+
+  function findEventCard(acara, def, allDefs) {
+    const walker = document.createTreeWalker(acara, NodeFilter.SHOW_TEXT);
+    let exact = null;
+    let loose = null;
+    while (walker.nextNode()) {
+      const t = (walker.currentNode.nodeValue || "").trim();
+      if (!t) continue;
+      if (t === def.title) {
+        exact = walker.currentNode;
+        break;
+      }
+      if (!loose && t.includes(def.title)) loose = walker.currentNode;
+    }
+    const node = exact || loose;
+    if (!node || !node.parentElement) return null;
+    const others = allDefs.filter((d) => d !== def).map((d) => d.title);
+    const hasOther = (el) => {
+      const txt = el.textContent || "";
+      return others.some((t) => txt.includes(t));
+    };
+    let el = node.parentElement;
+    while (el.parentElement && el.parentElement !== acara && !hasOther(el.parentElement)) {
+      el = el.parentElement;
+    }
+    return el;
+  }
+
+  function hydrateEventsBySchema(c, schema) {
+    const acara = document.getElementById("acara");
+    if (!acara || !schema || !Array.isArray(schema.events)) return false;
+    const userEvents = Array.isArray(c.events) ? c.events : legacyEvents(c);
+
+    schema.events.forEach((def, i) => {
+      const u = userEvents[i] || {};
+      const card = findEventCard(acara, def, schema.events);
+      if (!card) return;
+      const val = (k) => String(u[k] || "").trim();
+      const changed = (k, defVal) => {
+        const v = val(k);
+        return v && v !== defVal ? v : "";
+      };
+      const reps = [];
+
+      const nt = changed("title", def.title);
+      if (nt) reps.push({ from: def.title, to: nt });
+      const ntime = changed("time", def.time);
+      if (ntime) reps.push({ from: def.time, to: ntime });
+
+      const ndate = changed("date", def.date);
+      if (ndate) {
+        if (def.dateSplit) {
+          const p = parseIdDate(ndate);
+          if (p) {
+            reps.push({ from: def.dateSplit.day, to: p.day, exact: true });
+            reps.push({ from: def.dateSplit.weekday, to: p.weekday, exact: true });
+            reps.push({ from: def.dateSplit.monthYear, to: p.monthYear, exact: true });
+          }
+        } else {
+          reps.push({ from: def.date, to: ndate });
+        }
+      }
+
+      const nv = changed("venue", def.venue);
+      const na = changed("address", def.addr);
+      if (nv || na) {
+        const toV = nv || def.venue;
+        const toA = na || def.addr;
+        if (def.join) {
+          reps.push({ from: def.venue + def.join + def.addr, to: toV + def.join + toA });
+        } else {
+          if (nv) reps.push({ from: def.venue, to: nv });
+          if (na) reps.push({ from: def.addr, to: na });
+        }
+      }
+
+      replaceTextNodes(card, reps);
+
+      const maps = val("maps");
+      if (maps) {
+        card.querySelectorAll('a[href*="maps"], a[href*="goo.gl"]').forEach((a) => a.setAttribute("href", maps));
+      }
+    });
+    return true;
+  }
+
   function hydrateEventSection(client, c) {
+    const key = detectTemplateKey();
+    const schemaAll = window.UNDANGKA_TEMPLATE_SCHEMA || {};
+    if (schemaAll[key] && hydrateEventsBySchema(c, schemaAll[key])) return;
+    hydrateEventSectionLegacy(client, c);
+  }
+
+  function hydrateGiftAddress(c) {
+    const addr = String(c.giftAddress || "").trim();
+    if (!addr) return;
+    document.querySelectorAll(".gift-addr-text, .physical-addr, .parcel-tag-card p").forEach((el) => {
+      el.innerHTML = escapeHtml(addr).replace(/\n/g, "<br />");
+    });
+    const sendPanel = document.getElementById("panel-sendgift");
+    const copyBtn = sendPanel?.querySelector("[data-copy]");
+    if (copyBtn) copyBtn.setAttribute("data-copy", addr);
+  }
+
+  function hydrateEventSectionLegacy(client, c) {
     const acara = document.getElementById("acara");
     if (!acara) return;
 
@@ -588,6 +741,8 @@
       profile.giftAddr.forEach((from) => reps.push({ from, to: c.giftAddress }));
     }
 
+    // Acara dulu (per kartu), baru penggantian global agar tanggal kartu tidak tertimpa
+    hydrateEventSection(client, c);
     replaceTextNodes(document.body, reps);
 
     // Update parent bio paragraphs inside #mempelai even if template parent text differed
@@ -620,11 +775,13 @@
 
     // Update Quote if custom quote provided
     if (c.quote) {
-      const qEl = document.querySelector(".desk-quote, .quote-text, blockquote");
-      if (qEl) qEl.textContent = c.quote;
+      const qEls = document.querySelectorAll(".desk-quote, .showcase-quote, .quote-text, .quote-verse, .capsule-verse-text, .hero-quote, .hero-verse, blockquote");
+      if (qEls.length) {
+        qEls.forEach((qEl) => { qEl.textContent = c.quote; });
+      }
     }
 
-    hydrateEventSection(client, c);
+    hydrateGiftAddress(c);
     hydrateCountdown(c.eventDateIso);
     hydratePhotos(profile, c);
   }
@@ -828,6 +985,7 @@
   async function boot() {
     // Always wire live server wishes immediately
     initLiveWishes();
+    await loadSchema();
 
     // 1. If parent page was served live by /api/u, hydrate synchronously (0ms, no extra fetch)
     let parentClient = null;

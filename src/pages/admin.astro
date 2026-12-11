@@ -891,6 +891,9 @@ import UndangkaLogo from '../components/UndangkaLogo.astro';
 
                 <!-- SUBTAB 2: MEMPELAI & ORANG TUA -->
                 <div class="cl-subpane" id="cl-pane-couple" hidden>
+                  <div class="adm-media-head-bar">
+                    <span id="clCoupleSchemaHint">Pilih tema di tab Dasar untuk menyesuaikan contoh isian mempelai.</span>
+                  </div>
                   <div class="adm-grid-2">
                     <div class="adm-field">
                       <label class="adm-label" for="clGroomShort">Panggilan Pria</label>
@@ -934,64 +937,28 @@ import UndangkaLogo from '../components/UndangkaLogo.astro';
                   </div>
                 </div>
 
-                <!-- SUBTAB 3: ACARA, COUNTDOWN & AMPLOP -->
+                <!-- SUBTAB 3: ACARA, COUNTDOWN, E-AMPLOP & SEND GIFT -->
                 <div class="cl-subpane" id="cl-pane-event" hidden>
+                  <div class="adm-media-head-bar">
+                    <span id="clEventSchemaHint">Pilih tema di tab Dasar agar jumlah form acara sesuai dengan tema.</span>
+                    <button type="button" class="adm-btn adm-btn-sm" id="clResetEventsBtn" style="height:26px;padding:0 8px;font-size:11px;">Reset Bawaan</button>
+                  </div>
+
                   <div class="adm-field">
                     <label class="adm-label" for="clEventIso">Tanggal &amp; Jam Countdown</label>
                     <input type="datetime-local" id="clEventIso" class="adm-input" />
                   </div>
 
-                  <div class="adm-sub-card">
-                    <div class="adm-grid-2">
-                      <div class="adm-field">
-                        <label class="adm-label" for="clEv1Title">Acara 1</label>
-                        <input type="text" id="clEv1Title" class="adm-input" placeholder="Akad Nikah" />
-                      </div>
-                      <div class="adm-field">
-                        <label class="adm-label" for="clEv1Time">Jam Acara 1</label>
-                        <input type="text" id="clEv1Time" class="adm-input" placeholder="08.30 – 10.30 WITA" />
-                      </div>
-                    </div>
-                    <div class="adm-field">
-                      <label class="adm-label" for="clEv1Venue">Tempat Acara 1</label>
-                      <input type="text" id="clEv1Venue" class="adm-input" placeholder="The Rinra Makassar" />
-                    </div>
-                    <div class="adm-field">
-                      <label class="adm-label" for="clEv1Addr">Alamat Acara 1</label>
-                      <input type="text" id="clEv1Addr" class="adm-input" placeholder="Jl. Metro Tanjung Bunga No. 2" />
-                    </div>
-                    <div class="adm-field">
-                      <label class="adm-label" for="clEv1Maps">Google Maps Acara 1</label>
-                      <input type="text" id="clEv1Maps" class="adm-input" placeholder="https://maps.google.com/?q=..." />
-                    </div>
-                  </div>
+                  <div id="clEventsContainer"></div>
 
                   <div class="adm-sub-card">
-                    <div class="adm-grid-2">
-                      <div class="adm-field">
-                        <label class="adm-label" for="clEv2Title">Acara 2</label>
-                        <input type="text" id="clEv2Title" class="adm-input" placeholder="Resepsi" />
-                      </div>
-                      <div class="adm-field">
-                        <label class="adm-label" for="clEv2Time">Jam Acara 2</label>
-                        <input type="text" id="clEv2Time" class="adm-input" placeholder="11.00 – 15.00 WITA" />
+                    <div class="adm-media-card-top" style="margin-bottom:10px;">
+                      <strong style="font-size:12.5px;color:var(--adm-text);">E-Amplop (Rekening Digital)</strong>
+                      <div style="display:flex;align-items:center;gap:6px;">
+                        <span class="adm-source-pill" id="badge-clBanks">Bawaan Tema</span>
+                        <button type="button" class="adm-btn adm-btn-sm" id="clResetBanksBtn" style="height:24px;padding:0 8px;font-size:11px;" hidden>Reset</button>
                       </div>
                     </div>
-                    <div class="adm-field">
-                      <label class="adm-label" for="clEv2Venue">Tempat Acara 2</label>
-                      <input type="text" id="clEv2Venue" class="adm-input" placeholder="Ballroom The Rinra" />
-                    </div>
-                    <div class="adm-field">
-                      <label class="adm-label" for="clEv2Addr">Alamat Acara 2</label>
-                      <input type="text" id="clEv2Addr" class="adm-input" placeholder="Jl. Metro Tanjung Bunga No. 2" />
-                    </div>
-                    <div class="adm-field">
-                      <label class="adm-label" for="clEv2Maps">Google Maps Acara 2</label>
-                      <input type="text" id="clEv2Maps" class="adm-input" placeholder="https://maps.google.com/?q=..." />
-                    </div>
-                  </div>
-
-                  <div class="adm-sub-card">
                     <div class="adm-grid-2">
                       <div class="adm-field">
                         <label class="adm-label" for="clBank1Name">Bank 1</label>
@@ -1004,7 +971,7 @@ import UndangkaLogo from '../components/UndangkaLogo.astro';
                     </div>
                     <div class="adm-field">
                       <label class="adm-label" for="clBank1Holder">Atas Nama 1</label>
-                      <input type="text" id="clBank1Holder" class="adm-input" placeholder="Reski Pratama" />
+                      <input type="text" id="clBank1Holder" class="adm-input" placeholder="Fadhil Pratama" />
                     </div>
                     <div class="adm-grid-2">
                       <div class="adm-field">
@@ -1016,13 +983,23 @@ import UndangkaLogo from '../components/UndangkaLogo.astro';
                         <input type="text" id="clBank2Num" class="adm-input" placeholder="0987 6543 21" />
                       </div>
                     </div>
-                    <div class="adm-field">
+                    <div class="adm-field" style="margin-bottom:0;">
                       <label class="adm-label" for="clBank2Holder">Atas Nama 2</label>
-                      <input type="text" id="clBank2Holder" class="adm-input" placeholder="Fadiah Ramadhani" />
+                      <input type="text" id="clBank2Holder" class="adm-input" placeholder="Alya Ramadhani" />
                     </div>
-                    <div class="adm-field">
-                      <label class="adm-label" for="clGiftAddr">Alamat Kirim Kado</label>
-                      <input type="text" id="clGiftAddr" class="adm-input" placeholder="Alamat lengkap penerima kado" />
+                  </div>
+
+                  <div class="adm-sub-card" id="clGiftAddrCard">
+                    <div class="adm-media-card-top" style="margin-bottom:10px;">
+                      <strong style="font-size:12.5px;color:var(--adm-text);">Send Gift (Alamat Kirim Kado)</strong>
+                      <div style="display:flex;align-items:center;gap:6px;">
+                        <span class="adm-source-pill" id="badge-clGiftAddr">Bawaan Tema</span>
+                        <button type="button" class="adm-btn adm-btn-sm" id="clResetGiftBtn" style="height:24px;padding:0 8px;font-size:11px;" hidden>Reset</button>
+                      </div>
+                    </div>
+                    <div class="adm-field" style="margin-bottom:0;">
+                      <label class="adm-label" for="clGiftAddr">Alamat Lengkap Penerima Kado</label>
+                      <textarea id="clGiftAddr" class="adm-textarea" style="min-height:62px;" placeholder="Alamat lengkap pengiriman kado fisik"></textarea>
                     </div>
                   </div>
                 </div>
@@ -1284,6 +1261,7 @@ import UndangkaLogo from '../components/UndangkaLogo.astro';
   </div>
 
   <script is:inline src="../js/themes-data.js"></script>
+  <script is:inline src="../js/template-schema.js"></script>
   <script is:inline>
     (function () {
       const STORAGE_KEY = "UNDANGANTA_CMS_DATA_V1";
@@ -2039,6 +2017,7 @@ import UndangkaLogo from '../components/UndangkaLogo.astro';
         const key = currentTplKey();
         const nd = tplDefaults(key);
         const od = tplDefaults(appliedTplKey);
+        const prevKey = appliedTplKey;
         if (nd) {
           Object.entries(SINGLE_MEDIA).forEach(([id, k]) => {
             const cur = getVal(id);
@@ -2050,8 +2029,327 @@ import UndangkaLogo from '../components/UndangkaLogo.astro';
           if (!v.length || (od && sameList(v, od.galleryVideos))) writeList("clGalleryVideos", nd.galleryVideos);
         }
         appliedTplKey = key;
+        applyTemplateFormSchema(prevKey, key, null);
         refreshMediaUI();
       }
+
+      // ===== FORM DINAMIS PER TEMA (JUMLAH ACARA, E-AMPLOP, SEND GIFT, MEMPELAI) =====
+      const FALLBACK_EVENTS = [
+        { title: "Akad Nikah", date: "", time: "08.30 – 10.30 WITA", venue: "", addr: "", maps: "" },
+        { title: "Resepsi", date: "", time: "11.00 – 15.00 WITA", venue: "", addr: "", maps: "" }
+      ];
+      let currentEventsState = [];
+
+      function getTplSchema(key) {
+        const all = window.UNDANGKA_TEMPLATE_SCHEMA || {};
+        return all[key] || null;
+      }
+
+      function readEventsFromDom() {
+        const box = document.getElementById("clEventsContainer");
+        if (!box) return [];
+        const cards = [...box.querySelectorAll("[data-ev-card]")];
+        return cards.map((card) => ({
+          title: (card.querySelector('[data-ev-key="title"]')?.value || "").trim(),
+          date: (card.querySelector('[data-ev-key="date"]')?.value || "").trim(),
+          time: (card.querySelector('[data-ev-key="time"]')?.value || "").trim(),
+          venue: (card.querySelector('[data-ev-key="venue"]')?.value || "").trim(),
+          address: (card.querySelector('[data-ev-key="address"]')?.value || "").trim(),
+          maps: (card.querySelector('[data-ev-key="maps"]')?.value || "").trim()
+        }));
+      }
+
+      function isEventCustomized(ev, def) {
+        if (!def) return Boolean(ev.title || ev.date || ev.time || ev.venue || ev.address || ev.maps);
+        return (
+          (ev.title && ev.title !== (def.title || "")) ||
+          (ev.date && ev.date !== (def.date || "")) ||
+          (ev.time && ev.time !== (def.time || "")) ||
+          (ev.venue && ev.venue !== (def.venue || "")) ||
+          (ev.address && ev.address !== (def.addr || "")) ||
+          (ev.maps && ev.maps !== (def.maps || ""))
+        );
+      }
+
+      function renderDynamicEvents(schema) {
+        const box = document.getElementById("clEventsContainer");
+        if (!box) return;
+        const defs = (schema && Array.isArray(schema.events) && schema.events.length) ? schema.events : FALLBACK_EVENTS;
+
+        box.innerHTML = defs
+          .map((def, i) => {
+            const cur = currentEventsState[i] || {};
+            const valTitle = cur.title || def.title || "";
+            const valDate = cur.date || def.date || "";
+            const valTime = cur.time || def.time || "";
+            const valVenue = cur.venue || def.venue || "";
+            const valAddr = cur.address || def.addr || "";
+            const valMaps = cur.maps || def.maps || "";
+            const custom = isEventCustomized(
+              { title: valTitle, date: valDate, time: valTime, venue: valVenue, address: valAddr, maps: valMaps },
+              def
+            );
+            return `
+            <div class="adm-sub-card" data-ev-card="${i}">
+              <div class="adm-media-card-top" style="margin-bottom:10px;">
+                <strong style="font-size:12.5px;color:var(--adm-text);">Acara ${i + 1} · ${escHtml(def.title || `Sesi ${i + 1}`)}</strong>
+                <div style="display:flex;align-items:center;gap:6px;">
+                  <span class="adm-source-pill ${custom ? "is-custom" : ""}" data-ev-badge="${i}">${custom ? "Kustom" : "Bawaan Tema"}</span>
+                  <button type="button" class="adm-btn adm-btn-sm" data-ev-reset="${i}" style="height:24px;padding:0 8px;font-size:11px;" ${custom ? "" : "hidden"}>Reset</button>
+                </div>
+              </div>
+              <div class="adm-grid-2">
+                <div class="adm-field">
+                  <label class="adm-label">Nama Acara</label>
+                  <input type="text" class="adm-input" data-ev-key="title" value="${escAttr(valTitle)}" placeholder="${escAttr(def.title || "Akad Nikah")}" />
+                </div>
+                <div class="adm-field">
+                  <label class="adm-label">Tanggal Acara</label>
+                  <input type="text" class="adm-input" data-ev-key="date" value="${escAttr(valDate)}" placeholder="${escAttr(def.date || "Sabtu, 24 Juli 2027")}" />
+                </div>
+              </div>
+              <div class="adm-grid-2">
+                <div class="adm-field">
+                  <label class="adm-label">Jam Acara</label>
+                  <input type="text" class="adm-input" data-ev-key="time" value="${escAttr(valTime)}" placeholder="${escAttr(def.time || "08.30 – 10.30 WITA")}" />
+                </div>
+                <div class="adm-field">
+                  <label class="adm-label">Tempat / Gedung</label>
+                  <input type="text" class="adm-input" data-ev-key="venue" value="${escAttr(valVenue)}" placeholder="${escAttr(def.venue || "The Rinra Makassar")}" />
+                </div>
+              </div>
+              <div class="adm-field">
+                <label class="adm-label">Alamat Lengkap</label>
+                <input type="text" class="adm-input" data-ev-key="address" value="${escAttr(valAddr)}" placeholder="${escAttr(def.addr || "Jl. Metro Tanjung Bunga No. 2")}" />
+              </div>
+              <div class="adm-field" style="margin-bottom:0;">
+                <label class="adm-label">Link Google Maps</label>
+                <input type="text" class="adm-input" data-ev-key="maps" value="${escAttr(valMaps)}" placeholder="${escAttr(def.maps || "https://maps.google.com/?q=...")}" />
+              </div>
+            </div>`;
+          })
+          .join("");
+
+        box.querySelectorAll("[data-ev-card]").forEach((card) => {
+          const idx = Number(card.getAttribute("data-ev-card"));
+          const def = defs[idx];
+          const syncCardBadge = () => {
+            currentEventsState = readEventsFromDom();
+            const ev = currentEventsState[idx] || {};
+            const custom = isEventCustomized(ev, def);
+            const badge = card.querySelector(`[data-ev-badge="${idx}"]`);
+            const resetBtn = card.querySelector(`[data-ev-reset="${idx}"]`);
+            if (badge) {
+              badge.textContent = custom ? "Kustom" : "Bawaan Tema";
+              badge.classList.toggle("is-custom", custom);
+            }
+            if (resetBtn) resetBtn.hidden = !custom;
+          };
+          card.querySelectorAll("[data-ev-key]").forEach((inp) => inp.addEventListener("input", syncCardBadge));
+          card.querySelector(`[data-ev-reset="${idx}"]`)?.addEventListener("click", () => {
+            if (!def) return;
+            card.querySelector('[data-ev-key="title"]').value = def.title || "";
+            card.querySelector('[data-ev-key="date"]').value = def.date || "";
+            card.querySelector('[data-ev-key="time"]').value = def.time || "";
+            card.querySelector('[data-ev-key="venue"]').value = def.venue || "";
+            card.querySelector('[data-ev-key="address"]').value = def.addr || "";
+            card.querySelector('[data-ev-key="maps"]').value = def.maps || "";
+            syncCardBadge();
+            markDirty(true);
+          });
+        });
+      }
+
+      function refreshBankAndGiftBadges() {
+        const schema = getTplSchema(currentTplKey());
+        const b1 = schema?.banks?.[0] || {};
+        const b2 = schema?.banks?.[1] || {};
+        const bankCustom =
+          (getVal("clBank1Name") && getVal("clBank1Name") !== (b1.name || "")) ||
+          (getVal("clBank1Num") && getVal("clBank1Num") !== (b1.number || "")) ||
+          (getVal("clBank1Holder") && getVal("clBank1Holder") !== (b1.holder || "")) ||
+          (getVal("clBank2Name") && getVal("clBank2Name") !== (b2.name || "")) ||
+          (getVal("clBank2Num") && getVal("clBank2Num") !== (b2.number || "")) ||
+          (getVal("clBank2Holder") && getVal("clBank2Holder") !== (b2.holder || ""));
+        setBadge("clBanks", Boolean(bankCustom), "Bawaan Tema");
+        const rb = document.getElementById("clResetBanksBtn");
+        if (rb) rb.hidden = !(bankCustom && schema);
+
+        const gDef = schema?.giftAddress || "";
+        const gVal = getVal("clGiftAddr");
+        const giftCustom = Boolean(gVal) && gVal !== gDef;
+        setBadge("clGiftAddr", giftCustom, "Bawaan Tema");
+        const rg = document.getElementById("clResetGiftBtn");
+        if (rg) rg.hidden = !(giftCustom && schema);
+      }
+
+      function applyTemplateFormSchema(oldKey, newKey, savedContent) {
+        const oldSchema = getTplSchema(oldKey);
+        const newSchema = getTplSchema(newKey);
+
+        const coupleHint = document.getElementById("clCoupleSchemaHint");
+        if (coupleHint) {
+          coupleHint.textContent = newSchema
+            ? `Tema ${newSchema.label}: mempelai pria lebih dulu, lalu wanita (termasuk orang tua & Instagram).`
+            : "Pilih tema di tab Dasar untuk menyesuaikan contoh isian mempelai.";
+        }
+        if (newSchema && newSchema.couple) {
+          const cp = newSchema.couple;
+          const setPh = (id, v) => { const el = document.getElementById(id); if (el && v) el.placeholder = v; };
+          setPh("clGroomShort", cp.groomShort);
+          setPh("clBrideShort", cp.brideShort);
+          setPh("clGroomFull", cp.groomFull);
+          setPh("clGroomParents", cp.groomParents);
+          setPh("clGroomIg", cp.groomIg);
+          setPh("clBrideFull", cp.brideFull);
+          setPh("clBrideParents", cp.brideParents);
+          setPh("clBrideIg", cp.brideIg);
+        }
+
+        const eventHint = document.getElementById("clEventSchemaHint");
+        const evCount = newSchema ? newSchema.events.length : 2;
+        if (eventHint) {
+          eventHint.textContent = newSchema
+            ? `Tema ${newSchema.label}: ${evCount} sesi acara, E-Amplop (2 rekening), dan Send Gift aktif.`
+            : "Pilih tema di tab Dasar agar jumlah form acara sesuai dengan tema.";
+        }
+
+        const newDefs = newSchema ? newSchema.events : FALLBACK_EVENTS;
+        const oldDefs = oldSchema ? oldSchema.events : [];
+        let sourceEvents = [];
+        if (savedContent) {
+          if (Array.isArray(savedContent.events) && savedContent.events.length) {
+            sourceEvents = savedContent.events;
+          } else {
+            const leg1 = {
+              title: savedContent.event1Title || "",
+              date: savedContent.event1Date || "",
+              time: savedContent.event1Time || "",
+              venue: savedContent.event1Venue || "",
+              address: savedContent.event1Address || "",
+              maps: savedContent.event1Maps || ""
+            };
+            const leg2 = {
+              title: savedContent.event2Title || "",
+              date: savedContent.event2Date || "",
+              time: savedContent.event2Time || "",
+              venue: savedContent.event2Venue || "",
+              address: savedContent.event2Address || "",
+              maps: savedContent.event2Maps || ""
+            };
+            const hasLeg1 = Object.values(leg1).some(Boolean);
+            const hasLeg2 = Object.values(leg2).some(Boolean);
+            if (hasLeg1 || hasLeg2) {
+              sourceEvents = newDefs.length === 3 ? [{}, leg1, leg2] : [leg1, leg2];
+            }
+          }
+        } else {
+          const domEvs = readEventsFromDom();
+          sourceEvents = domEvs.map((ev, i) => {
+            const od = oldDefs[i] || {};
+            return {
+              title: ev.title && ev.title !== (od.title || "") ? ev.title : "",
+              date: ev.date && ev.date !== (od.date || "") ? ev.date : "",
+              time: ev.time && ev.time !== (od.time || "") ? ev.time : "",
+              venue: ev.venue && ev.venue !== (od.venue || "") ? ev.venue : "",
+              address: ev.address && ev.address !== (od.addr || "") ? ev.address : "",
+              maps: ev.maps && ev.maps !== (od.maps || "") ? ev.maps : ""
+            };
+          });
+        }
+
+        currentEventsState = newDefs.map((def, i) => {
+          const src = sourceEvents[i] || {};
+          return {
+            title: src.title || def.title || "",
+            date: src.date || def.date || "",
+            time: src.time || def.time || "",
+            venue: src.venue || def.venue || "",
+            address: src.address || def.addr || "",
+            maps: src.maps || def.maps || ""
+          };
+        });
+        renderDynamicEvents(newSchema);
+
+        const swapDefault = (id, oldDef, newDef, savedVal) => {
+          if (savedContent) {
+            setVal(id, savedVal || newDef || "");
+            return;
+          }
+          const cur = getVal(id);
+          if (!cur || (oldDef && cur === oldDef)) setVal(id, newDef || "");
+        };
+        const ob1 = oldSchema?.banks?.[0] || {};
+        const ob2 = oldSchema?.banks?.[1] || {};
+        const nb1 = newSchema?.banks?.[0] || {};
+        const nb2 = newSchema?.banks?.[1] || {};
+        swapDefault("clBank1Name", ob1.name, nb1.name, savedContent?.bank1Name);
+        swapDefault("clBank1Num", ob1.number, nb1.number, savedContent?.bank1Number);
+        swapDefault("clBank1Holder", ob1.holder, nb1.holder, savedContent?.bank1Holder);
+        swapDefault("clBank2Name", ob2.name, nb2.name, savedContent?.bank2Name);
+        swapDefault("clBank2Num", ob2.number, nb2.number, savedContent?.bank2Number);
+        swapDefault("clBank2Holder", ob2.holder, nb2.holder, savedContent?.bank2Holder);
+        swapDefault("clGiftAddr", oldSchema?.giftAddress, newSchema?.giftAddress, savedContent?.giftAddress);
+        refreshBankAndGiftBadges();
+      }
+
+      function eventsForSave() {
+        const schema = getTplSchema(currentTplKey());
+        const defs = schema ? schema.events : FALLBACK_EVENTS;
+        const domEvs = readEventsFromDom();
+        return domEvs.map((ev, i) => {
+          const def = defs[i] || {};
+          return {
+            title: ev.title && ev.title !== (def.title || "") ? ev.title : "",
+            date: ev.date && ev.date !== (def.date || "") ? ev.date : "",
+            time: ev.time && ev.time !== (def.time || "") ? ev.time : "",
+            venue: ev.venue && ev.venue !== (def.venue || "") ? ev.venue : "",
+            address: ev.address && ev.address !== (def.addr || "") ? ev.address : "",
+            maps: ev.maps && ev.maps !== (def.maps || "") ? ev.maps : ""
+          };
+        });
+      }
+
+      function valOrEmptyIfDefault(id, defVal) {
+        const v = getVal(id);
+        return defVal && v === defVal ? "" : v;
+      }
+
+      ["clBank1Name", "clBank1Num", "clBank1Holder", "clBank2Name", "clBank2Num", "clBank2Holder", "clGiftAddr"].forEach((id) => {
+        document.getElementById(id)?.addEventListener("input", refreshBankAndGiftBadges);
+      });
+
+      document.getElementById("clResetEventsBtn")?.addEventListener("click", () => {
+        const schema = getTplSchema(currentTplKey());
+        const defs = schema ? schema.events : FALLBACK_EVENTS;
+        currentEventsState = defs.map((d) => ({
+          title: d.title || "", date: d.date || "", time: d.time || "",
+          venue: d.venue || "", address: d.addr || "", maps: d.maps || ""
+        }));
+        renderDynamicEvents(schema);
+        markDirty(true);
+      });
+
+      document.getElementById("clResetBanksBtn")?.addEventListener("click", () => {
+        const schema = getTplSchema(currentTplKey());
+        if (!schema) return;
+        setVal("clBank1Name", schema.banks?.[0]?.name || "");
+        setVal("clBank1Num", schema.banks?.[0]?.number || "");
+        setVal("clBank1Holder", schema.banks?.[0]?.holder || "");
+        setVal("clBank2Name", schema.banks?.[1]?.name || "");
+        setVal("clBank2Num", schema.banks?.[1]?.number || "");
+        setVal("clBank2Holder", schema.banks?.[1]?.holder || "");
+        refreshBankAndGiftBadges();
+        markDirty(true);
+      });
+
+      document.getElementById("clResetGiftBtn")?.addEventListener("click", () => {
+        const schema = getTplSchema(currentTplKey());
+        if (!schema) return;
+        setVal("clGiftAddr", schema.giftAddress || "");
+        refreshBankAndGiftBadges();
+        markDirty(true);
+      });
 
       function resetAllMediaToDefault() {
         const nd = tplDefaults(currentTplKey());
@@ -2073,11 +2371,28 @@ import UndangkaLogo from '../components/UndangkaLogo.astro';
       function refreshMediaUI() {
         const key = currentTplKey();
         const nd = tplDefaults(key);
+        const schema = getTplSchema(key);
         const hint = document.getElementById("clMediaThemeHint");
         if (hint) {
+          const vidNote = schema?.media?.coverVideo
+            ? " (termasuk Video Cover & Video Galeri)"
+            : schema?.media?.galleryVideos
+              ? " (termasuk Video Slideshow)"
+              : " (tema foto + musik)";
           hint.textContent = nd
-            ? `Foto, video, dan musik bawaan tema "${key}" sudah dimuat. Ganti satu per satu sesuai kebutuhan.`
+            ? `Media bawaan tema ${schema?.label || key}${vidNote} sudah dimuat. Ganti satu per satu sesuai kebutuhan.`
             : "Pilih tema di tab Dasar agar foto dan video bawaan tema terisi otomatis.";
+        }
+
+        const coverVidCard = document.getElementById("clCoverVideoCard");
+        const galVidCard = document.getElementById("clGalleryVideosCard");
+        if (coverVidCard) {
+          const supportsCoverVid = !schema || Boolean(schema.media?.coverVideo) || Boolean(getVal("clCoverVideo"));
+          coverVidCard.hidden = !supportsCoverVid;
+        }
+        if (galVidCard) {
+          const supportsGalVid = !schema || Boolean(schema.media?.galleryVideos) || Boolean(readList("clGalleryVideos").length);
+          galVidCard.hidden = !supportsGalVid;
         }
 
         Object.entries(SINGLE_MEDIA).forEach(([id, k]) => {
@@ -2541,6 +2856,7 @@ import UndangkaLogo from '../components/UndangkaLogo.astro';
         ["clOgImage", "clCoverPhoto", "clCouplePhoto", "clGroomPhoto", "clBridePhoto"].forEach(updateThumbPreview);
         document.getElementById("clientFormHeading").textContent = "Buat Link Klien";
         appliedTplKey = "";
+        applyTemplateFormSchema("", "", null);
         refreshMediaUI();
         document.getElementById("submitClientBtn").querySelector("span").textContent = "Simpan Link Klien";
         document.getElementById("cancelClientEditBtn").hidden = true;
@@ -2557,6 +2873,12 @@ import UndangkaLogo from '../components/UndangkaLogo.astro';
         setVal("clDate", c.eventDate);
         setVal("clVenue", c.venue);
         setVal("clTemplateUrl", c.templateUrl);
+        const presetSel = document.getElementById("clThemePreset");
+        if (presetSel) {
+          const cleanUrl = String(c.templateUrl || "").replace(/^\/+/, "");
+          const tIdx = (state.themes || []).findIndex((t) => t && String(t.previewUrl || "").replace(/^\/+/, "") === cleanUrl);
+          presetSel.value = tIdx >= 0 ? String(tIdx) : "";
+        }
         setVal("clOgTitle", c.ogTitle);
         setVal("clOgDesc", c.ogDescription);
         setVal("clOgImage", c.ogImage || "/og-default.jpg");
@@ -2572,23 +2894,6 @@ import UndangkaLogo from '../components/UndangkaLogo.astro';
         setVal("clQuote", ct.quote);
 
         setVal("clEventIso", ct.eventDateIso ? String(ct.eventDateIso).slice(0, 16) : "");
-        setVal("clEv1Title", ct.event1Title);
-        setVal("clEv1Time", ct.event1Time);
-        setVal("clEv1Venue", ct.event1Venue);
-        setVal("clEv1Addr", ct.event1Address);
-        setVal("clEv1Maps", ct.event1Maps);
-        setVal("clEv2Title", ct.event2Title);
-        setVal("clEv2Time", ct.event2Time);
-        setVal("clEv2Venue", ct.event2Venue);
-        setVal("clEv2Addr", ct.event2Address);
-        setVal("clEv2Maps", ct.event2Maps);
-        setVal("clBank1Name", ct.bank1Name);
-        setVal("clBank1Num", ct.bank1Number);
-        setVal("clBank1Holder", ct.bank1Holder);
-        setVal("clBank2Name", ct.bank2Name);
-        setVal("clBank2Num", ct.bank2Number);
-        setVal("clBank2Holder", ct.bank2Holder);
-        setVal("clGiftAddr", ct.giftAddress);
 
         setVal("clCoverPhoto", ct.coverPhoto);
         setVal("clCouplePhoto", ct.couplePhoto);
@@ -2600,6 +2905,7 @@ import UndangkaLogo from '../components/UndangkaLogo.astro';
         setVal("clMusicUrl", ct.musicUrl || c.musicUrl);
         appliedTplKey = currentTplKey();
         applyTemplateMediaDefaults();
+        applyTemplateFormSchema("", appliedTplKey, ct);
 
         ["clOgImage", "clCoverPhoto", "clCouplePhoto", "clGroomPhoto", "clBridePhoto"].forEach(updateThumbPreview);
         document.getElementById("submitClientBtn").querySelector("span").textContent = "Update Link Klien";
@@ -2787,14 +3093,15 @@ import UndangkaLogo from '../components/UndangkaLogo.astro';
           `Tanpa mengurangi rasa hormat, kami mengundang Bapak/Ibu/Saudara/i untuk hadir di acara pernikahan kami (${coupleName}).`;
         const ogImage = getVal("clOgImage") || "/og-default.jpg";
 
-        const galleryPhotos = (document.getElementById("clGalleryPhotos")?.value || "")
-          .split("\n")
-          .map((s) => s.trim())
-          .filter(Boolean);
-        const galleryVideos = (document.getElementById("clGalleryVideos")?.value || "")
-          .split("\n")
-          .map((s) => s.trim())
-          .filter(Boolean);
+        const savedEvents = eventsForSave();
+        const schema = getTplSchema(currentTplKey());
+        const b1Def = schema?.banks?.[0] || {};
+        const b2Def = schema?.banks?.[1] || {};
+        const gDef = schema?.giftAddress || "";
+        const legIdx1 = savedEvents.length === 3 ? 1 : 0;
+        const legIdx2 = savedEvents.length === 3 ? 2 : 1;
+        const evL1 = savedEvents[legIdx1] || {};
+        const evL2 = savedEvents[legIdx2] || {};
 
         const content = {
           groomShort: getVal("clGroomShort"),
@@ -2807,23 +3114,26 @@ import UndangkaLogo from '../components/UndangkaLogo.astro';
           brideIg: getVal("clBrideIg"),
           quote: getVal("clQuote"),
           eventDateIso: getVal("clEventIso"),
-          event1Title: getVal("clEv1Title"),
-          event1Time: getVal("clEv1Time"),
-          event1Venue: getVal("clEv1Venue"),
-          event1Address: getVal("clEv1Addr"),
-          event1Maps: getVal("clEv1Maps"),
-          event2Title: getVal("clEv2Title"),
-          event2Time: getVal("clEv2Time"),
-          event2Venue: getVal("clEv2Venue"),
-          event2Address: getVal("clEv2Addr"),
-          event2Maps: getVal("clEv2Maps"),
-          bank1Name: getVal("clBank1Name"),
-          bank1Number: getVal("clBank1Num"),
-          bank1Holder: getVal("clBank1Holder"),
-          bank2Name: getVal("clBank2Name"),
-          bank2Number: getVal("clBank2Num"),
-          bank2Holder: getVal("clBank2Holder"),
-          giftAddress: getVal("clGiftAddr"),
+          events: savedEvents,
+          event1Title: evL1.title || "",
+          event1Date: evL1.date || "",
+          event1Time: evL1.time || "",
+          event1Venue: evL1.venue || "",
+          event1Address: evL1.address || "",
+          event1Maps: evL1.maps || "",
+          event2Title: evL2.title || "",
+          event2Date: evL2.date || "",
+          event2Time: evL2.time || "",
+          event2Venue: evL2.venue || "",
+          event2Address: evL2.address || "",
+          event2Maps: evL2.maps || "",
+          bank1Name: valOrEmptyIfDefault("clBank1Name", b1Def.name),
+          bank1Number: valOrEmptyIfDefault("clBank1Num", b1Def.number),
+          bank1Holder: valOrEmptyIfDefault("clBank1Holder", b1Def.holder),
+          bank2Name: valOrEmptyIfDefault("clBank2Name", b2Def.name),
+          bank2Number: valOrEmptyIfDefault("clBank2Num", b2Def.number),
+          bank2Holder: valOrEmptyIfDefault("clBank2Holder", b2Def.holder),
+          giftAddress: valOrEmptyIfDefault("clGiftAddr", gDef),
           coverPhoto: mediaForSave("clCoverPhoto"),
           couplePhoto: mediaForSave("clCouplePhoto"),
           groomPhoto: mediaForSave("clGroomPhoto"),
@@ -3071,6 +3381,7 @@ import UndangkaLogo from '../components/UndangkaLogo.astro';
 
       renderAllEditors();
       resetThemeForm();
+      resetClientForm();
       serverCheckReady = checkServerMode();
     })();
   </script>

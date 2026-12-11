@@ -2094,6 +2094,27 @@
     #wishList::-webkit-scrollbar-button,
     .wish-postcard-list::-webkit-scrollbar-button,
     .wish-list::-webkit-scrollbar-button,
+    /* E-Amplop & Send Gift Switcher */
+    .gift-switcher {
+      display: inline-flex; align-items: center; gap: 6px; padding: 4px;
+      margin: 14px auto 18px; border-radius: 999px;
+      background: rgba(30, 58, 95, 0.08); border: 1px solid rgba(30, 58, 95, 0.22);
+    }
+    .gift-tab-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 8px 16px; border: 0; border-radius: 999px; cursor: pointer;
+      background: transparent; color: #365273;
+      font-family: inherit; font-size: 11px; font-weight: 700; letter-spacing: 0.1em;
+      transition: all 0.2s ease;
+    }
+    .gift-tab-btn svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+    .gift-tab-btn.is-active {
+      background: #1e3a5f; color: #ffffff;
+      box-shadow: 0 6px 14px rgba(30, 58, 95, 0.22);
+    }
+    .gift-panel[hidden] { display: none !important; }
+    .gift-addr-text { font-size: 13px; line-height: 1.65; color: rgba(255, 255, 255, 0.88); margin: 10px 0 14px; text-align: left; }
+
     html::-webkit-scrollbar-button,
     body::-webkit-scrollbar-button,
     .invite-shell::-webkit-scrollbar-button {
@@ -2674,10 +2695,22 @@
           <h2 class="sec-title">Tanda Kasih</h2>
           <p class="sec-lead">
             Kehadiran dan doa restu Bapak/Ibu/Saudara/i merupakan anugerah terindah. Namun apabila ingin mengirimkan
-            tanda kasih secara digital, dapat melalui rekening berikut:
+            tanda kasih, dapat memilih fitur berikut:
           </p>
         </div>
 
+        <div class="gift-switcher" role="tablist" aria-label="Pilih metode tanda kasih">
+          <button type="button" class="gift-tab-btn is-active" data-gift-tab="eamplop" role="tab" aria-selected="true">
+            <svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+            <span>E-AMPLOP</span>
+          </button>
+          <button type="button" class="gift-tab-btn" data-gift-tab="sendgift" role="tab" aria-selected="false">
+            <svg viewBox="0 0 24 24"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><path d="M12 22V7M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
+            <span>SEND GIFT</span>
+          </button>
+        </div>
+
+        <div class="gift-panel" id="panel-eamplop">
         <div class="gift-cards">
           <div class="gift-card reveal" data-anim="left">
             <div class="gift-top">
@@ -2712,6 +2745,28 @@
                 </svg>
                 <span>Salin</span>
               </button>
+            </div>
+          </div>
+        </div>
+        </div>
+
+        <div class="gift-panel" id="panel-sendgift" hidden>
+          <div class="gift-cards">
+            <div class="gift-card">
+              <div class="gift-top">
+                <span class="gift-bank">ALAMAT PENGIRIMAN KADO</span>
+              </div>
+              <p class="gift-addr-text">Jl. Laksda Adisucipto No. 81, Caturtunggal, Depok, Sleman, DI Yogyakarta 55281</p>
+              <div class="gift-foot">
+                <span class="gift-holder">Arjuna &amp; Sekar</span>
+                <button type="button" class="btn-copy" data-copy="Jl. Laksda Adisucipto No. 81, Caturtunggal, Depok, Sleman, DI Yogyakarta 55281">
+                  <svg class="sf-icon" viewBox="0 0 24 24">
+                    <rect x="9" y="9" width="11" height="11" rx="2" />
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                  </svg>
+                  <span>Salin Alamat</span>
+                </button>
+              </div>
             </div>
           </div>
         </div>
@@ -3255,6 +3310,20 @@
         renderWishes();
         document.getElementById("wishText").value = "";
         showToast("Matur nuwun atas doa restunya");
+      });
+
+      document.querySelectorAll('[data-gift-tab]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = btn.getAttribute('data-gift-tab');
+          document.querySelectorAll('[data-gift-tab]').forEach((b) => {
+            const active = b === btn;
+            b.classList.toggle('is-active', active);
+            b.setAttribute('aria-selected', String(active));
+          });
+          document.querySelectorAll('.gift-panel').forEach((p) => {
+            p.hidden = p.id !== `panel-${target}`;
+          });
+        });
       });
     })();
   </script>

@@ -1247,6 +1247,35 @@
     #wishList::-webkit-scrollbar-thumb:hover { background: rgba(229, 193, 88, 0.65); }
     #wishesList::-webkit-scrollbar-button,
     #wishList::-webkit-scrollbar-button,
+    /* E-Amplop & Send Gift Switcher */
+    .gift-switcher {
+      display: inline-flex; align-items: center; gap: 6px; padding: 4px;
+      margin: 0 auto 18px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(229, 193, 88, 0.38);
+    }
+    .gift-tab-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 8px 16px; border: 0; border-radius: 999px; cursor: pointer;
+      background: transparent; color: rgba(247, 243, 232, 0.72);
+      font-family: inherit; font-size: 11px; font-weight: 700; letter-spacing: 0.12em;
+      transition: all 0.2s ease;
+    }
+    .gift-tab-btn svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+    .gift-tab-btn.is-active {
+      background: linear-gradient(135deg, #f3d57a, #d8aa3d); color: #141416;
+      box-shadow: 0 6px 16px rgba(216, 170, 61, 0.28);
+    }
+    .gift-panel[hidden] { display: none !important; }
+    .gift-ship-card {
+      padding: 22px 20px; border-radius: 18px; text-align: center;
+      background: linear-gradient(160deg, rgba(30, 30, 35, 0.96), rgba(18, 18, 22, 0.98));
+      border: 1px solid rgba(229, 193, 88, 0.38);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.4);
+    }
+    .gift-ship-tag { display: inline-block; font-size: 10.5px; font-weight: 700; letter-spacing: 0.18em; color: #e5c158; text-transform: uppercase; }
+    .gift-ship-recipient { font-family: var(--font-script, 'Great Vibes', cursive); font-size: 30px; color: #f6e7be; margin: 6px 0 8px; font-weight: 400; }
+    .gift-addr-text { font-size: 13px; line-height: 1.65; color: rgba(247, 243, 232, 0.82); margin: 0 0 16px; }
+
     html::-webkit-scrollbar-button,
     body::-webkit-scrollbar-button { display: none; width: 0; height: 0; }
   </style>
@@ -1643,6 +1672,20 @@
           <h2 class="script-title">Wedding Gift</h2>
         </div>
 
+        <div style="text-align:center;">
+          <div class="gift-switcher" role="tablist" aria-label="Pilih metode tanda kasih">
+            <button type="button" class="gift-tab-btn is-active" data-gift-tab="eamplop" role="tab" aria-selected="true">
+              <svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+              <span>E-AMPLOP</span>
+            </button>
+            <button type="button" class="gift-tab-btn" data-gift-tab="sendgift" role="tab" aria-selected="false">
+              <svg viewBox="0 0 24 24"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><path d="M12 22V7M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
+              <span>SEND GIFT</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="gift-panel" id="panel-eamplop">
         <div class="gift-cards">
           <article class="silver-bank-card" data-anim="left">
             <div class="bank-card-top">
@@ -1696,6 +1739,19 @@
                 <span class="bank-holder">24/07/2027</span>
               </div>
             </div>
+          </article>
+        </div>
+        </div>
+
+        <div class="gift-panel" id="panel-sendgift" hidden>
+          <article class="gift-ship-card">
+            <span class="gift-ship-tag">Alamat Pengiriman Kado</span>
+            <h3 class="gift-ship-recipient">Fadhil &amp; Alya</h3>
+            <p class="gift-addr-text">Jl. Metro Tanjung Bunga No. 2, Kec. Tamalate, Kota Makassar, Sulawesi Selatan 90224</p>
+            <button type="button" class="btn-gold-sm" data-copy="Jl. Metro Tanjung Bunga No. 2, Kec. Tamalate, Kota Makassar, Sulawesi Selatan 90224">
+              <svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <span>Salin Alamat</span>
+            </button>
           </article>
         </div>
       </section>
@@ -2065,6 +2121,20 @@
           setTimeout(() => document.getElementById("galeri")?.scrollIntoView({ behavior: "instant" }), 120);
         }
       }
+      // E-Amplop / Send Gift Tab Switcher
+      document.querySelectorAll('[data-gift-tab]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = btn.getAttribute('data-gift-tab');
+          document.querySelectorAll('[data-gift-tab]').forEach((b) => {
+            const active = b === btn;
+            b.classList.toggle('is-active', active);
+            b.setAttribute('aria-selected', String(active));
+          });
+          document.querySelectorAll('.gift-panel').forEach((p) => {
+            p.hidden = p.id !== `panel-${target}`;
+          });
+        });
+      });
     })();
   </script>
   <script src="../../js/client-bridge.js" defer></script>

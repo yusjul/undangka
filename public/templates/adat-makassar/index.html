@@ -2270,6 +2270,26 @@
     #wishList::-webkit-scrollbar-button,
     .wish-postcard-list::-webkit-scrollbar-button,
     .wish-list::-webkit-scrollbar-button,
+    /* E-Amplop & Send Gift Switcher */
+    .gift-switcher {
+      display: inline-flex; align-items: center; gap: 6px; padding: 4px;
+      margin: 0 auto 18px; border-radius: 999px;
+      background: rgba(138, 44, 36, 0.08); border: 1px solid rgba(138, 44, 36, 0.24);
+    }
+    .gift-tab-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 8px 16px; border: 0; border-radius: 999px; cursor: pointer;
+      background: transparent; color: #6e2620;
+      font-family: inherit; font-size: 11px; font-weight: 700; letter-spacing: 0.1em;
+      transition: all 0.2s ease;
+    }
+    .gift-tab-btn svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+    .gift-tab-btn.is-active {
+      background: #8a2c24; color: #fdf8ee;
+      box-shadow: 0 6px 14px rgba(138, 44, 36, 0.25);
+    }
+    .gift-panel[hidden] { display: none !important; }
+
     html::-webkit-scrollbar-button,
     body::-webkit-scrollbar-button,
     .invite-shell::-webkit-scrollbar-button {
@@ -2747,6 +2767,20 @@
             </div>
           </div>
 
+          <div style="text-align:center;">
+            <div class="gift-switcher" role="tablist" aria-label="Pilih metode tanda kasih">
+              <button type="button" class="gift-tab-btn is-active" data-gift-tab="eamplop" role="tab" aria-selected="true">
+                <svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+                <span>E-AMPLOP</span>
+              </button>
+              <button type="button" class="gift-tab-btn" data-gift-tab="sendgift" role="tab" aria-selected="false">
+                <svg viewBox="0 0 24 24"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><path d="M12 22V7M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
+                <span>SEND GIFT</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="gift-panel" id="panel-eamplop">
           <!-- Bank Card 1: Right-Docked Gold Copy Button -->
           <article class="bank-card reveal-left">
             <div class="bank-top">
@@ -2792,7 +2826,9 @@
               </div>
             </div>
           </article>
+          </div>
 
+          <div class="gift-panel" id="panel-sendgift" hidden>
           <!-- Physical Gift / Erang-Erang Card -->
           <article class="physical-gift-card reveal-up">
             <div class="physical-eyebrow-row">
@@ -2803,7 +2839,7 @@
               <span>Kirim Kado Fisik / Erang-Erang</span>
             </div>
             <h3 class="physical-title">Kediaman Karaeng Reza &amp; Daeng Nadia</h3>
-            <p class="physical-addr">Jl. Sultan Alauddin No. 88, Kec. Tamalate, Kota Makassar, Sulawesi Selatan 90221
+            <p class="physical-addr gift-addr-text">Jl. Sultan Alauddin No. 88, Kec. Tamalate, Kota Makassar, Sulawesi Selatan 90221
             </p>
 
             <div class="physical-actions">
@@ -2825,6 +2861,7 @@
               </a>
             </div>
           </article>
+          </div>
         </div>
       </section>
 
@@ -3575,6 +3612,20 @@
           if (br) br.style.transform = `scaleX(-1) translateY(${(-p * 12).toFixed(1)}px)`;
         }
       }, { passive: true });
+
+      document.querySelectorAll('[data-gift-tab]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = btn.getAttribute('data-gift-tab');
+          document.querySelectorAll('[data-gift-tab]').forEach((b) => {
+            const active = b === btn;
+            b.classList.toggle('is-active', active);
+            b.setAttribute('aria-selected', String(active));
+          });
+          document.querySelectorAll('.gift-panel').forEach((p) => {
+            p.hidden = p.id !== `panel-${target}`;
+          });
+        });
+      });
     })();
   </script>
   <script src="../../js/client-bridge.js" defer></script>

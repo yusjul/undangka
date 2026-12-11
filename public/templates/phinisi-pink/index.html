@@ -1770,6 +1770,27 @@
     #wishList::-webkit-scrollbar-button,
     .wish-postcard-list::-webkit-scrollbar-button,
     .wish-list::-webkit-scrollbar-button,
+    /* E-Amplop & Send Gift Switcher */
+    .gift-switcher {
+      display: inline-flex; align-items: center; gap: 6px; padding: 4px;
+      margin: 14px auto 18px; border-radius: 999px;
+      background: rgba(157, 67, 90, 0.08); border: 1px solid rgba(157, 67, 90, 0.24);
+    }
+    .gift-tab-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 8px 16px; border: 0; border-radius: 999px; cursor: pointer;
+      background: transparent; color: #7e3549;
+      font-family: inherit; font-size: 11px; font-weight: 700; letter-spacing: 0.1em;
+      transition: all 0.2s ease;
+    }
+    .gift-tab-btn svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+    .gift-tab-btn.is-active {
+      background: #9d435a; color: #ffffff;
+      box-shadow: 0 6px 14px rgba(157, 67, 90, 0.24);
+    }
+    .gift-panel[hidden] { display: none !important; }
+    .gift-addr-text { font-size: 13px; line-height: 1.65; color: #5b3a44; margin: 10px 0 14px; text-align: left; }
+
     html::-webkit-scrollbar-button,
     body::-webkit-scrollbar-button,
     .invite-shell::-webkit-scrollbar-button {
@@ -2114,11 +2135,25 @@
       <section id="amplop" class="sec rose-tint-sec">
         <div class="reveal">
           <span class="sec-eyebrow">Wedding Gift</span>
-          <h2 class="sec-title">Amplop Digital</h2>
+          <h2 class="sec-title">Tanda Kasih</h2>
           <p class="sec-lead">Kehadiran dan doa restu Anda adalah hadiah terindah. Bagi yang ingin mengirimkan tanda
-            kasih, dapat melalui rekening berikut:</p>
+            kasih, dapat memilih fitur berikut:</p>
         </div>
 
+        <div style="text-align:center;">
+          <div class="gift-switcher" role="tablist" aria-label="Pilih metode tanda kasih">
+            <button type="button" class="gift-tab-btn is-active" data-gift-tab="eamplop" role="tab" aria-selected="true">
+              <svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+              <span>E-AMPLOP</span>
+            </button>
+            <button type="button" class="gift-tab-btn" data-gift-tab="sendgift" role="tab" aria-selected="false">
+              <svg viewBox="0 0 24 24"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><path d="M12 22V7M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
+              <span>SEND GIFT</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="gift-panel" id="panel-eamplop">
         <div class="gift-stack">
           <div class="gift-card reveal">
             <div class="gift-top">
@@ -2153,6 +2188,28 @@
                 </svg>
                 <span>Salin</span>
               </button>
+            </div>
+          </div>
+        </div>
+        </div>
+
+        <div class="gift-panel" id="panel-sendgift" hidden>
+          <div class="gift-stack">
+            <div class="gift-card">
+              <div class="gift-top">
+                <span class="gift-bank">ALAMAT PENGIRIMAN KADO</span>
+              </div>
+              <p class="gift-addr-text">Jl. A. P. Pettarani No. 3, Kec. Panakkukang, Kota Makassar, Sulawesi Selatan 90222</p>
+              <div class="gift-foot">
+                <span class="gift-holder">Ardi &amp; Sitti</span>
+                <button type="button" class="btn-copy" data-copy="Jl. A. P. Pettarani No. 3, Kec. Panakkukang, Kota Makassar, Sulawesi Selatan 90222">
+                  <svg class="sf-icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="9" y="9" width="11" height="11" rx="2" />
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                  </svg>
+                  <span>Salin Alamat</span>
+                </button>
+              </div>
             </div>
           </div>
         </div>
@@ -2651,6 +2708,20 @@
           if (br) br.style.transform = `scaleX(-1) translateY(${(-p * 12).toFixed(1)}px)`;
         }
       }, { passive: true });
+
+      document.querySelectorAll('[data-gift-tab]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = btn.getAttribute('data-gift-tab');
+          document.querySelectorAll('[data-gift-tab]').forEach((b) => {
+            const active = b === btn;
+            b.classList.toggle('is-active', active);
+            b.setAttribute('aria-selected', String(active));
+          });
+          document.querySelectorAll('.gift-panel').forEach((p) => {
+            p.hidden = p.id !== `panel-${target}`;
+          });
+        });
+      });
     })();
   </script>
   <script src="../../js/client-bridge.js" defer></script>
