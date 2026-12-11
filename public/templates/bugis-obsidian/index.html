@@ -35,7 +35,7 @@
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     [hidden] { display: none !important; }
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: auto; }
     body {
       background: var(--bg-deep);
       color: var(--ivory);
@@ -286,10 +286,9 @@
        ========================================================================= */
     [data-anim] {
       opacity: 0;
-      will-change: transform, opacity;
       transition:
-        opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0ms),
-        transform 0.85s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0ms);
+        opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0ms),
+        transform 0.78s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0ms);
     }
     [data-anim="bottom"] { transform: translateY(34px); }
     [data-anim="top"]    { transform: translateY(-28px); }
@@ -1131,9 +1130,9 @@
       z-index: 65;
       padding: 6px 8px;
       border-radius: 999px;
-      background: rgba(18, 18, 21, 0.9);
+      background: rgba(16, 16, 19, 0.96);
       border: 1px solid rgba(229, 193, 88, 0.32);
-      backdrop-filter: blur(16px);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.52);
       display: grid;
       grid-template-columns: repeat(6, 1fr);
       gap: 2px;
@@ -1338,7 +1337,7 @@
   <div class="inv-layout">
     <!-- DESKTOP LEFT STICKY SHOWCASE (>= 860px) -->
     <aside class="desktop-showcase" aria-label="Showcase Desktop">
-      <video class="desk-bg-video" src="assets/cover-video.mp4" poster="assets/obsidian-seated.jpg" autoplay muted loop playsinline></video>
+      <video class="desk-bg-video" src="assets/cover-video.mp4" poster="assets/obsidian-seated.jpg" muted loop playsinline preload="none"></video>
       <div class="desk-scrim" aria-hidden="true"></div>
       <div class="desk-stage">
         <div class="desk-arch">
@@ -1881,9 +1880,31 @@
         autoBtn.classList.add("visible");
         nav.classList.add("visible");
         playAudio();
-        syncActiveVideoPlayback();
+        // Pause & detach cover video after curtain slides up so mobile GPU isn't decoding hidden video
+        setTimeout(() => {
+          const cv = document.getElementById("coverVideo");
+          if (cv) { try { cv.pause(); } catch {} }
+          cover.style.display = "none";
+        }, 1000);
         clearTimeout(autoScrollTimer);
         autoScrollTimer = setTimeout(startAutoScroll, 750);
+      });
+
+      // Only play desktop split-screen background video on desktop viewports (>= 860px)
+      const deskVid = document.querySelector(".desk-bg-video");
+      if (deskVid && window.innerWidth >= 860) {
+        deskVid.play().catch(() => {});
+      }
+
+      // Smooth scroll only when clicking navbar links (keeps programmatic auto-scroll 100% jitter-free)
+      document.querySelectorAll(".nav-pill-item[href^='#']").forEach((a) => {
+        a.addEventListener("click", (e) => {
+          const target = document.querySelector(a.getAttribute("href"));
+          if (!target) return;
+          e.preventDefault();
+          stopAutoScroll();
+          target.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
       });
 
       musicBtn.addEventListener("click", () => {
@@ -2023,6 +2044,7 @@
       const isMultiVideo = vidSlides.length > 1;
       let vidIdx = 0;
       let vidPlaying = true;
+      let vidInView = false;
 
       if (!isMultiVideo) {
         if (vidPrev) vidPrev.hidden = true;
@@ -2035,12 +2057,24 @@
         vidSlides.forEach((sl, i) => {
           const v = sl.querySelector("video");
           if (!v) return;
-          if (i === vidIdx && vidPlaying) {
+          if (i === vidIdx && vidPlaying && vidInView) {
             v.play().catch(() => {});
           } else {
             v.pause();
           }
         });
+      }
+
+      const vidStageEl = document.getElementById("videoSlideshow");
+      if (vidStageEl) {
+        const vidIO = new IntersectionObserver(
+          (entries) => {
+            vidInView = Boolean(entries[0] && entries[0].isIntersecting);
+            syncActiveVideoPlayback();
+          },
+          { threshold: 0.15 }
+        );
+        vidIO.observe(vidStageEl);
       }
 
       function setVideoSlide(next) {
