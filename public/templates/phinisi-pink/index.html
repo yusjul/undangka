@@ -2586,7 +2586,7 @@
       document.querySelectorAll("[data-copy]").forEach((b) => {
         b.addEventListener("click", () => {
           navigator.clipboard?.writeText(b.getAttribute("data-copy")).catch(() => { });
-          showToast("Nomor rekening disalin");
+          showToast(b.closest("#panel-sendgift") ? "Alamat pengiriman disalin" : "Nomor rekening disalin");
         });
       });
 

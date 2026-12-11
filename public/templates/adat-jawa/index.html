@@ -3254,7 +3254,7 @@
       document.querySelectorAll("[data-copy]").forEach((btn) => {
         btn.addEventListener("click", () => {
           navigator.clipboard?.writeText(btn.getAttribute("data-copy")).catch(() => { });
-          showToast("Nomor rekening berhasil disalin");
+          showToast(btn.closest("#panel-sendgift") ? "Alamat pengiriman berhasil disalin" : "Nomor rekening berhasil disalin");
         });
       });
 

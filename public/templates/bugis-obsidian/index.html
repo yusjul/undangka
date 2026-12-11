@@ -1709,10 +1709,6 @@
                 <span class="bank-field-lbl">Atas Nama</span>
                 <span class="bank-holder">Fadhil Pratama</span>
               </div>
-              <div style="text-align:right;">
-                <span class="bank-field-lbl">Pernikahan</span>
-                <span class="bank-holder">24/07/2027</span>
-              </div>
             </div>
           </article>
 
@@ -1735,10 +1731,6 @@
               <div>
                 <span class="bank-field-lbl">Atas Nama</span>
                 <span class="bank-holder">Alya Ramadhani</span>
-              </div>
-              <div style="text-align:right;">
-                <span class="bank-field-lbl">Pernikahan</span>
-                <span class="bank-holder">24/07/2027</span>
               </div>
             </div>
           </article>
@@ -2137,7 +2129,7 @@
       document.querySelectorAll("[data-copy]").forEach((btn) => {
         btn.addEventListener("click", () => {
           navigator.clipboard?.writeText(btn.getAttribute("data-copy"));
-          showToast("Nomor rekening tersalin");
+          showToast(btn.closest("#panel-sendgift") ? "Alamat pengiriman tersalin" : "Nomor rekening tersalin");
         });
       });
 

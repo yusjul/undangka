@@ -2614,10 +2614,11 @@
       document.querySelectorAll('[data-copy]').forEach((btn) => {
         btn.addEventListener('click', () => {
           const val = btn.getAttribute('data-copy');
+          const label = btn.closest('#panel-sendgift') ? 'Alamat pengiriman disalin' : ('Nomor rekening disalin: ' + val);
           if (navigator.clipboard) {
-            navigator.clipboard.writeText(val).then(() => showToast('Nomor rekening disalin: ' + val));
+            navigator.clipboard.writeText(val).then(() => showToast(label));
           } else {
-            showToast('Nomor rekening: ' + val);
+            showToast(label);
           }
         });
       });
