@@ -15,6 +15,8 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import cmsData from '../../data/cms.json';
 
 export function getStaticPaths() {
+  // On Vercel, let /u/:slug always route dynamically to api/u.js (live data, live OG tags, zero stale static shadow!)
+  if (process.env.VERCEL) return [];
   const clients = Array.isArray(cmsData.clients) ? cmsData.clients : [];
   return clients.map((client) => ({
     params: { slug: client.slug },
@@ -48,7 +50,7 @@ const defaultMusicUrl = client.musicUrl || (matchedTheme && matchedTheme.musicUr
         src={resolvedTplSrc}
         title={pageTitle}
         allow="autoplay; clipboard-write; fullscreen"
-        style="width:100%;height:100%;border:none;display:block;"
+        style="width:100%;height:100%;border:none;display:block;opacity:0;transition:opacity 0.24s ease;"
       ></iframe>
     </div>
   ) : (
@@ -123,6 +125,16 @@ const defaultMusicUrl = client.musicUrl || (matchedTheme && matchedTheme.musicUr
       }
       const qs = forwardParams.toString();
       frame.setAttribute("src", qs ? `${baseSrc}${baseSrc.includes("?") ? "&" : "?"}${qs}` : baseSrc);
+      let revealed = false;
+      const revealFrame = () => {
+        if (revealed) return;
+        revealed = true;
+        frame.style.opacity = "1";
+      };
+      window.addEventListener("message", (e) => {
+        if (e && e.data && e.data.type === "UNDANGKA_HYDRATED") revealFrame();
+      });
+      setTimeout(revealFrame, 1800);
     }
   </script>
 </BaseLayout>

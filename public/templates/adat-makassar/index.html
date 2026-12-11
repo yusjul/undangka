@@ -3280,14 +3280,20 @@
       }, { passive: true });
       updateScrollEffects();
 
-      /* 8. Intersection Observer for Zig-Zag Editorial Reveals & Active Dock Nav */
+      /* 8. Intersection Observer for Zig-Zag Editorial Reveals & Active Dock Nav (with 48px off-screen hysteresis) */
+      const isFarOffscreen = (r) => {
+        const vh = window.innerHeight || 800;
+        return r.bottom < -48 || r.top > vh + 48;
+      };
       const io = new IntersectionObserver(
         (entries) => {
           entries.forEach((entry) => {
-            entry.target.classList.toggle("is-visible", entry.isIntersecting);
+            if (entry.target.hasAttribute("data-anim")) return; // handled cleanly by mkChoreo without double-toggle
+            if (entry.isIntersecting) entry.target.classList.add("is-visible");
+            else if (isFarOffscreen(entry.boundingClientRect)) entry.target.classList.remove("is-visible");
           });
         },
-        { threshold: 0.08 }
+        { threshold: [0, 0.08] }
       );
       document.querySelectorAll(".reveal-up, .reveal-left, .reveal-right").forEach((el) => io.observe(el));
 
@@ -3526,13 +3532,13 @@
             if (entry.isIntersecting) {
               entry.target.style.transitionDelay = entry.target.dataset.stagger || "0ms";
               entry.target.classList.add("anim-in", "is-visible");
-            } else {
+            } else if (isFarOffscreen(entry.boundingClientRect)) {
               entry.target.style.transitionDelay = "0ms";
               entry.target.classList.remove("anim-in", "is-visible");
             }
           });
         },
-        { threshold: 0.08, rootMargin: "0px 0px -12px 0px" }
+        { threshold: [0, 0.08] }
       );
       document.querySelectorAll("[data-anim]").forEach((el) => mkChoreo.observe(el));
 
@@ -3592,8 +3598,11 @@
         sec.prepend(f);
       });
       const mkEdgeObs = new IntersectionObserver((entries) => {
-        entries.forEach((e) => e.target.classList.toggle("edge-in", e.isIntersecting));
-      }, { threshold: 0.08, rootMargin: "0px 0px -10px 0px" });
+        entries.forEach((e) => {
+          if (e.isIntersecting) e.target.classList.add("edge-in");
+          else if (isFarOffscreen(e.boundingClientRect)) e.target.classList.remove("edge-in");
+        });
+      }, { threshold: [0, 0.08] });
       mkEdgeSecs.forEach((s) => mkEdgeObs.observe(s));
 
       window.addEventListener("scroll", () => {

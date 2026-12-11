@@ -2558,6 +2558,10 @@
       setInterval(updateCountdown, 1000);
 
       // 6. Scroll Reveal & Bottom Nav Active Spy
+      const isFarOffscreen = (r) => {
+        const vh = window.innerHeight || 800;
+        return r.bottom < -48 || r.top > vh + 48;
+      };
       const revealEls = document.querySelectorAll(".reveal");
       const revObs = new IntersectionObserver(
         (entries) => {
@@ -2565,13 +2569,13 @@
             if (entry.isIntersecting) {
               entry.target.style.transitionDelay = entry.target.dataset.stagger || "0ms";
               entry.target.classList.add("in-view");
-            } else {
+            } else if (isFarOffscreen(entry.boundingClientRect)) {
               entry.target.style.transitionDelay = "0ms";
               entry.target.classList.remove("in-view");
             }
           });
         },
-        { threshold: 0.08, rootMargin: "0px 0px -12px 0px" }
+        { threshold: [0, 0.08] }
       );
       revealEls.forEach((el) => revObs.observe(el));
 
@@ -2765,8 +2769,11 @@
         sec.prepend(f);
       });
       const anEdgeObs = new IntersectionObserver((entries) => {
-        entries.forEach((e) => e.target.classList.toggle("edge-in", e.isIntersecting));
-      }, { threshold: 0.08, rootMargin: "0px 0px -10px 0px" });
+        entries.forEach((e) => {
+          if (e.isIntersecting) e.target.classList.add("edge-in");
+          else if (isFarOffscreen(e.boundingClientRect)) e.target.classList.remove("edge-in");
+        });
+      }, { threshold: [0, 0.08] });
       anEdgeSecs.forEach((s) => anEdgeObs.observe(s));
 
       window.addEventListener("scroll", () => {

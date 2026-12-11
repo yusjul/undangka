@@ -2542,18 +2542,22 @@
       tickCd();
       setInterval(tickCd, 1000);
 
-      // Reveal & Nav Spy
+      // Reveal & Nav Spy (with 48px off-screen hysteresis to prevent boundary flicker)
+      const isFarOffscreen = (r) => {
+        const vh = window.innerHeight || 800;
+        return r.bottom < -48 || r.top > vh + 48;
+      };
       const obs = new IntersectionObserver(
         (entries) => entries.forEach((e) => {
           if (e.isIntersecting) {
             e.target.style.transitionDelay = e.target.dataset.stagger || "0ms";
             e.target.classList.add("in-view");
-          } else {
+          } else if (isFarOffscreen(e.boundingClientRect)) {
             e.target.style.transitionDelay = "0ms";
             e.target.classList.remove("in-view");
           }
         }),
-        { threshold: 0.08, rootMargin: "0px 0px -12px 0px" }
+        { threshold: [0, 0.08] }
       );
       document.querySelectorAll(".reveal").forEach((el) => obs.observe(el));
 
@@ -2688,8 +2692,11 @@
         sec.prepend(f);
       });
       const phEdgeObs = new IntersectionObserver((entries) => {
-        entries.forEach((e) => e.target.classList.toggle("edge-in", e.isIntersecting));
-      }, { threshold: 0.08, rootMargin: "0px 0px -10px 0px" });
+        entries.forEach((e) => {
+          if (e.isIntersecting) e.target.classList.add("edge-in");
+          else if (isFarOffscreen(e.boundingClientRect)) e.target.classList.remove("edge-in");
+        });
+      }, { threshold: [0, 0.08] });
       phEdgeSecs.forEach((s) => phEdgeObs.observe(s));
 
       window.addEventListener("scroll", () => {

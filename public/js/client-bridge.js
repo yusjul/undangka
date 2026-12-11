@@ -323,15 +323,45 @@
     return { groomShort, brideShort, displayCouple };
   }
 
+  function detachCountdownNode(id, key) {
+    const existingLive = document.querySelector(`[data-undangka-cd="${key}"]`);
+    if (existingLive) return existingLive;
+    const orig = document.getElementById(id);
+    if (!orig || !orig.parentNode) return null;
+
+    // Replace visible node with a clone (no id) so template's hardcoded setInterval
+    // can NEVER overwrite the visible countdown anymore!
+    const clone = orig.cloneNode(true);
+    clone.removeAttribute("id");
+    clone.setAttribute("data-undangka-cd", key);
+    orig.parentNode.replaceChild(clone, orig);
+
+    // Move original id into a hidden decoy container so template's getElementById(id).textContent
+    // writes silently off-screen with zero console errors.
+    let decoyBox = document.getElementById("undangkaCdDecoy");
+    if (!decoyBox) {
+      decoyBox = document.createElement("div");
+      decoyBox.id = "undangkaCdDecoy";
+      decoyBox.hidden = true;
+      decoyBox.style.display = "none";
+      decoyBox.setAttribute("aria-hidden", "true");
+      document.body.appendChild(decoyBox);
+    }
+    const decoy = document.createElement("span");
+    decoy.id = id;
+    decoyBox.appendChild(decoy);
+    return clone;
+  }
+
   function hydrateCountdown(isoDateStr) {
     if (!isoDateStr) return;
     const targetMs = Date.parse(isoDateStr);
     if (Number.isNaN(targetMs)) return;
 
-    const dEl = document.getElementById("cdDays");
-    const hEl = document.getElementById("cdHours");
-    const mEl = document.getElementById("cdMins");
-    const sEl = document.getElementById("cdSecs");
+    const dEl = detachCountdownNode("cdDays", "d");
+    const hEl = detachCountdownNode("cdHours", "h");
+    const mEl = detachCountdownNode("cdMins", "m");
+    const sEl = detachCountdownNode("cdSecs", "s");
     if (!dEl || !hEl || !mEl || !sEl) return;
 
     const pad = (n) => String(Math.max(0, Math.floor(n))).padStart(2, "0");
@@ -348,9 +378,8 @@
     }
 
     tick();
-    // Run every 300ms so it overrides any hardcoded template setInterval cleanly
     if (window.__UNDANGKA_CD_TIMER__) clearInterval(window.__UNDANGKA_CD_TIMER__);
-    window.__UNDANGKA_CD_TIMER__ = setInterval(tick, 300);
+    window.__UNDANGKA_CD_TIMER__ = setInterval(tick, 1000);
   }
 
   // ---------------------------------------------------------------------
@@ -1124,12 +1153,20 @@
     });
   }
 
+  function notifyHydrated() {
+    try {
+      if (window.parent && window.parent !== window) {
+        window.parent.postMessage({ type: "UNDANGKA_HYDRATED", slug: clientSlug }, "*");
+      }
+    } catch {}
+  }
+
   async function boot() {
     // Always wire live server wishes immediately
     initLiveWishes();
     await loadSchema();
 
-    // 1. If parent page was served live by /api/u, hydrate synchronously (0ms, no extra fetch)
+    // 1. If parent page was served live by /api/u, hydrate immediately & reveal iframe with zero demo-name flash
     let parentClient = null;
     let parentIsLive = false;
     try {
@@ -1139,6 +1176,7 @@
 
     if (parentIsLive && parentClient && String(parentClient.slug || "").toLowerCase() === clientSlug) {
       hydrateClientContent(parentClient);
+      requestAnimationFrame(() => notifyHydrated());
       return;
     }
 
@@ -1150,6 +1188,7 @@
         const json = await res.json();
         if (json && json.ok && json.client) {
           hydrateClientContent(json.client);
+          requestAnimationFrame(() => notifyHydrated());
           return;
         }
       }
@@ -1159,6 +1198,7 @@
     if (parentClient && String(parentClient.slug || "").toLowerCase() === clientSlug) {
       hydrateClientContent(parentClient);
     }
+    requestAnimationFrame(() => notifyHydrated());
   }
 
   if (document.readyState === "loading") {

@@ -3099,18 +3099,22 @@
       updateCountdown();
       setInterval(updateCountdown, 1000);
 
-      // 8. Multi-Directional Reversible Choreography (Left, Right, Top, Bottom + Reverse on Scroll!)
+      // 8. Multi-Directional Reversible Choreography (with 48px off-screen hysteresis to prevent boundary flicker)
+      const isFarOffscreen = (r) => {
+        const vh = window.innerHeight || 800;
+        return r.bottom < -48 || r.top > vh + 48;
+      };
       const revObs = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             entry.target.style.transitionDelay = entry.target.dataset.stagger || "0ms";
             entry.target.classList.add("in-view");
-          } else {
+          } else if (isFarOffscreen(entry.boundingClientRect)) {
             entry.target.style.transitionDelay = "0ms";
             entry.target.classList.remove("in-view");
           }
         });
-      }, { threshold: 0.08, rootMargin: "0px 0px -12px 0px" });
+      }, { threshold: [0, 0.08] });
 
       function assignJawaAnim(selector, pattern, staggerStep) {
         const list = Array.isArray(pattern) ? pattern : [pattern];
@@ -3188,9 +3192,9 @@
       const edgeObs = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) entry.target.classList.add("edge-in");
-          else entry.target.classList.remove("edge-in");
+          else if (isFarOffscreen(entry.boundingClientRect)) entry.target.classList.remove("edge-in");
         });
-      }, { threshold: 0.08, rootMargin: "0px 0px -10px 0px" });
+      }, { threshold: [0, 0.08] });
       edgeSections.forEach((sec) => edgeObs.observe(sec));
 
       // Subtle Live Scroll Parallax Drift on Visible Edge Ornaments

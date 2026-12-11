@@ -2705,26 +2705,30 @@
       assignAnim('#amplop .bank-card', ['left', 'right'], 100);
       assignAnim('#ucapan .wish-form', 'bottom', 60);
 
+      const isFarOffscreen = (r) => {
+        const vh = window.innerHeight || 800;
+        return r.bottom < -48 || r.top > vh + 48;
+      };
       const choreoEls = Array.from(document.querySelectorAll('[data-anim]'));
       const cardIo = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             entry.target.style.transitionDelay = entry.target.dataset.stagger || '0ms';
             entry.target.classList.add('card-in');
-          } else {
+          } else if (isFarOffscreen(entry.boundingClientRect)) {
             entry.target.style.transitionDelay = '0ms';
             entry.target.classList.remove('card-in');
           }
         });
-      }, { threshold: 0.08, rootMargin: '0px 0px -12px 0px' });
+      }, { threshold: [0, 0.08] });
       choreoEls.forEach((el) => cardIo.observe(el));
 
       const gardenEdgeIo = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) entry.target.classList.add('edge-in');
-          else entry.target.classList.remove('edge-in');
+          else if (isFarOffscreen(entry.boundingClientRect)) entry.target.classList.remove('edge-in');
         });
-      }, { threshold: 0.08, rootMargin: '0px 0px -12px 0px' });
+      }, { threshold: [0, 0.08] });
       document.querySelectorAll('.px-sec').forEach((sec) => gardenEdgeIo.observe(sec));
 
       document.querySelectorAll('[data-gift-tab]').forEach((btn) => {

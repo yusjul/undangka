@@ -2497,31 +2497,37 @@
       const animNodes = Array.from(document.querySelectorAll("[data-anim], .lux-card"));
       const navItems = Array.from(document.querySelectorAll(".nav-pill-item"));
 
+      const isFarOffscreen = (r) => {
+        const vh = window.innerHeight || 800;
+        return r.bottom < -48 || r.top > vh + 48;
+      };
       const revObserver = new IntersectionObserver(
         (entries) => {
           entries.forEach((entry) => {
             if (entry.isIntersecting) {
               entry.target.classList.add("is-visible");
-            } else {
+            } else if (isFarOffscreen(entry.boundingClientRect)) {
               entry.target.classList.remove("is-visible");
             }
           });
         },
-        { threshold: 0.14, rootMargin: "0px 0px -6% 0px" }
+        { threshold: [0, 0.08] }
       );
       animNodes.forEach((el) => revObserver.observe(el));
 
       const secObserver = new IntersectionObserver(
         (entries) => {
           entries.forEach((entry) => {
-            entry.target.classList.toggle("is-inview", entry.isIntersecting);
             if (entry.isIntersecting) {
+              entry.target.classList.add("is-inview");
               const id = entry.target.id;
               navItems.forEach((a) => a.classList.toggle("active", a.getAttribute("data-nav") === id));
+            } else if (isFarOffscreen(entry.boundingClientRect)) {
+              entry.target.classList.remove("is-inview");
             }
           });
         },
-        { threshold: 0.18 }
+        { threshold: [0, 0.16] }
       );
       sections.forEach((sec) => secObserver.observe(sec));
 

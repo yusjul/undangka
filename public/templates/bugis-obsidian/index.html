@@ -1922,31 +1922,40 @@
         }, { passive: true });
       });
 
-      // Reversible 4-Direction Scroll Reveal & Edge Ornaments
+      // Reversible 4-Direction Scroll Reveal & Edge Ornaments (with 48px off-screen hysteresis to prevent boundary flicker)
+      const isFarOffscreen = (r) => {
+        const vh = window.innerHeight || 800;
+        return r.bottom < -48 || r.top > vh + 48;
+      };
       const animIO = new IntersectionObserver(
         (entries) => {
           entries.forEach((entry) => {
-            if (entry.isIntersecting) entry.target.classList.add("in-view");
-            else entry.target.classList.remove("in-view");
+            if (entry.isIntersecting) {
+              entry.target.classList.add("in-view");
+            } else if (isFarOffscreen(entry.boundingClientRect)) {
+              entry.target.classList.remove("in-view");
+            }
           });
         },
-        { threshold: 0.14 }
+        { threshold: [0, 0.08] }
       );
       document.querySelectorAll("[data-anim]").forEach((el) => animIO.observe(el));
 
       const secIO = new IntersectionObserver(
         (entries) => {
           entries.forEach((entry) => {
-            entry.target.classList.toggle("sec-active", entry.isIntersecting);
             if (entry.isIntersecting) {
+              entry.target.classList.add("sec-active");
               const id = entry.target.id;
               document.querySelectorAll(".nav-pill-item").forEach((a) => {
                 a.classList.toggle("active", a.getAttribute("data-sec") === id);
               });
+            } else if (isFarOffscreen(entry.boundingClientRect)) {
+              entry.target.classList.remove("sec-active");
             }
           });
         },
-        { threshold: 0.22 }
+        { threshold: [0, 0.16] }
       );
       document.querySelectorAll(".inv-sec").forEach((s) => secIO.observe(s));
 

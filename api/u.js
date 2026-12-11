@@ -166,11 +166,37 @@ export default async function handler(req, res) {
   <meta name="twitter:title" content="${escapeHtml(pageTitle)}" />
   <meta name="twitter:description" content="${escapeHtml(pageDesc)}" />
   <meta name="twitter:image" content="${escapeHtml(absOgImg)}" />
-  <style>html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#05060c;}iframe{width:100%;height:100%;border:0;display:block;}</style>
+  <style>
+    html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#09090b;}
+    #invFrame{width:100%;height:100%;border:0;display:block;opacity:0;transition:opacity 0.24s ease;}
+    #invFrame.is-ready{opacity:1;}
+    #invLoader{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#09090b;color:rgba(250,250,250,0.72);font-family:Inter,system-ui,sans-serif;font-size:13px;letter-spacing:0.08em;transition:opacity 0.24s ease;pointer-events:none;z-index:10;}
+    #invLoader.is-done{opacity:0;}
+    .inv-spin{width:22px;height:22px;border-radius:50%;border:2px solid rgba(250,250,250,0.18);border-top-color:#fafafa;animation:invSpin 0.7s linear infinite;}
+    @keyframes invSpin{to{transform:rotate(360deg);}}
+  </style>
   <script>window.__UNDANGKA_CLIENT_LIVE__ = true; window.__UNDANGKA_CLIENT__ = ${safeClientJson};</script>
 </head>
 <body>
-  <iframe src="${escapeHtml(iframeSrc)}" title="${escapeHtml(pageTitle)}" allow="autoplay; clipboard-write; fullscreen"></iframe>
+  <div id="invLoader" aria-hidden="true"><div class="inv-spin"></div></div>
+  <iframe id="invFrame" src="${escapeHtml(iframeSrc)}" title="${escapeHtml(pageTitle)}" allow="autoplay; clipboard-write; fullscreen"></iframe>
+  <script>
+    (function(){
+      var shown = false;
+      function reveal(){
+        if(shown) return;
+        shown = true;
+        var f = document.getElementById('invFrame');
+        var l = document.getElementById('invLoader');
+        if(f) f.classList.add('is-ready');
+        if(l) l.classList.add('is-done');
+      }
+      window.addEventListener('message', function(e){
+        if(e && e.data && e.data.type === 'UNDANGKA_HYDRATED') reveal();
+      });
+      setTimeout(reveal, 1800);
+    })();
+  </script>
 </body>
 </html>`);
 }
