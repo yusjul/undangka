@@ -1882,6 +1882,8 @@
         nav.classList.add("visible");
         playAudio();
         syncActiveVideoPlayback();
+        clearTimeout(autoScrollTimer);
+        autoScrollTimer = setTimeout(startAutoScroll, 750);
       });
 
       musicBtn.addEventListener("click", () => {
@@ -1895,33 +1897,67 @@
         }
       });
 
-      // Auto-Scroll
+      // Smooth Time-Based Auto-Scroll (matches Themes 1–7, works on mobile & desktop)
       let autoScrolling = false;
       let autoRaf = null;
-      function stepScroll() {
-        if (!autoScrolling) return;
-        window.scrollBy(0, 0.75);
-        if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 4) {
-          autoScrolling = false;
-          return;
-        }
-        autoRaf = requestAnimationFrame(stepScroll);
-      }
-      autoBtn.addEventListener("click", () => {
-        autoScrolling = !autoScrolling;
+      let autoLastTs = 0;
+      let autoPos = 0;
+      let autoScrollTimer = null;
+      const AUTO_SCROLL_SPEED = 44;
+
+      function syncAutoBtn() {
+        autoBtn.innerHTML = autoScrolling
+          ? '<svg viewBox="0 0 24 24"><line x1="9" y1="6" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="18"/></svg>'
+          : '<svg viewBox="0 0 24 24"><path d="M12 5v14"/><path d="M7 14l5 5 5-5"/></svg>';
         autoBtn.style.background = autoScrolling ? "var(--gold)" : "rgba(24,24,27,0.9)";
         autoBtn.style.color = autoScrolling ? "#161410" : "var(--gold-bright)";
-        if (autoScrolling) stepScroll();
-        else cancelAnimationFrame(autoRaf);
+        autoBtn.setAttribute("aria-label", autoScrolling ? "Jeda Auto Scroll" : "Mulai Auto Scroll");
+      }
+
+      function stopAutoScroll() {
+        clearTimeout(autoScrollTimer);
+        autoScrollTimer = null;
+        autoScrolling = false;
+        if (autoRaf) cancelAnimationFrame(autoRaf);
+        autoRaf = null;
+        syncAutoBtn();
+      }
+
+      function stepScroll(ts) {
+        if (!autoScrolling) return;
+        if (!autoLastTs) autoLastTs = ts;
+        const dt = Math.min(0.05, (ts - autoLastTs) / 1000);
+        autoLastTs = ts;
+        const maxY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+        if (autoPos >= maxY - 1) {
+          stopAutoScroll();
+          return;
+        }
+        autoPos = Math.min(maxY, autoPos + AUTO_SCROLL_SPEED * dt);
+        window.scrollTo({ top: autoPos, behavior: "instant" });
+        autoRaf = requestAnimationFrame(stepScroll);
+      }
+
+      function startAutoScroll() {
+        if (autoScrolling) return;
+        autoPos = window.scrollY;
+        autoScrolling = true;
+        autoLastTs = 0;
+        syncAutoBtn();
+        autoRaf = requestAnimationFrame(stepScroll);
+      }
+
+      syncAutoBtn();
+      autoBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        if (autoScrolling) stopAutoScroll();
+        else startAutoScroll();
       });
-      ["wheel", "touchstart", "mousedown"].forEach((ev) => {
-        window.addEventListener(ev, () => {
-          if (autoScrolling) {
-            autoScrolling = false;
-            autoBtn.style.background = "rgba(24,24,27,0.9)";
-            autoBtn.style.color = "var(--gold-bright)";
-            cancelAnimationFrame(autoRaf);
-          }
+      ["wheel", "touchstart", "pointerdown", "keydown"].forEach((ev) => {
+        window.addEventListener(ev, (e) => {
+          if (e.target && (e.target === autoBtn || autoBtn.contains(e.target))) return;
+          if (e.target && (e.target === openBtn || openBtn.contains(e.target))) return;
+          if (autoScrolling || autoScrollTimer) stopAutoScroll();
         }, { passive: true });
       });
 
