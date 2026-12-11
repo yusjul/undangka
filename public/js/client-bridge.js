@@ -643,6 +643,38 @@
     hydrateEventSectionLegacy(client, c);
   }
 
+  function hydrateBankSection(c) {
+    const panelEa = document.getElementById("panel-eamplop") || document.getElementById("amplop");
+    if (!panelEa) return;
+    const bankCards = [...panelEa.querySelectorAll(".silver-bank-card, .bronze-pass-card, .bank-card, .gift-card")];
+    const banks = [
+      { name: String(c.bank1Name || "").trim(), num: String(c.bank1Number || "").trim(), holder: String(c.bank1Holder || "").trim() },
+      { name: String(c.bank2Name || "").trim(), num: String(c.bank2Number || "").trim(), holder: String(c.bank2Holder || "").trim() }
+    ];
+    banks.forEach((b, i) => {
+      const card = bankCards[i];
+      if (!card) return;
+      if (b.name) {
+        const nameEl = card.querySelector(".bank-logo-pill, .pass-bank-name, .bank-name-open, .bank-name, .gift-bank");
+        if (nameEl) nameEl.textContent = b.name;
+      }
+      if (b.num) {
+        const numEl = card.querySelector(".bank-num-val, .pass-acc-num, .bank-number, .gift-number, .gift-num");
+        if (numEl) numEl.textContent = b.num;
+        const copyBtn = card.querySelector("[data-copy]");
+        if (copyBtn) copyBtn.setAttribute("data-copy", b.num.replace(/\s+/g, ""));
+      }
+      if (b.holder) {
+        const holderEl = card.querySelector(".bank-holder, .pass-holder, .bank-holder-name, .gift-holder");
+        if (holderEl) {
+          const orig = (holderEl.textContent || "").trim();
+          const hasAn = /^a\.n\.\s*/i.test(orig);
+          holderEl.textContent = hasAn && !/^a\.n\.\s*/i.test(b.holder) ? `a.n. ${b.holder}` : b.holder;
+        }
+      }
+    });
+  }
+
   function hydrateGiftAddress(c) {
     const addr = String(c.giftAddress || "").trim();
     if (!addr) return;
@@ -888,31 +920,13 @@
       profile.dates.forEach((from) => reps.push({ from, to: client.eventDate }));
     }
 
-    // Bank 1 & Bank 2 + Gift Address
-    if (c.bank1Name && profile.bank1Name) {
-      profile.bank1Name.forEach((from) => reps.push({ from, to: c.bank1Name }));
-    }
-    if (c.bank1Number && profile.bank1Num) {
-      profile.bank1Num.forEach((from) => reps.push({ from, to: c.bank1Number }));
-    }
-    if (c.bank1Holder && profile.bank1Holder) {
-      profile.bank1Holder.forEach((from) => reps.push({ from, to: c.bank1Holder }));
-    }
-    if (c.bank2Name && profile.bank2Name) {
-      profile.bank2Name.forEach((from) => reps.push({ from, to: c.bank2Name }));
-    }
-    if (c.bank2Number && profile.bank2Num) {
-      profile.bank2Num.forEach((from) => reps.push({ from, to: c.bank2Number }));
-    }
-    if (c.bank2Holder && profile.bank2Holder) {
-      profile.bank2Holder.forEach((from) => reps.push({ from, to: c.bank2Holder }));
-    }
     if (c.giftAddress && profile.giftAddr) {
       profile.giftAddr.forEach((from) => reps.push({ from, to: c.giftAddress }));
     }
 
-    // Acara dulu (per kartu), baru penggantian global agar tanggal kartu tidak tertimpa
+    // Acara & Kartu Bank dulu (langsung per kartu agar nama pemilik rekening tidak tertimpa Nama Lengkap Mempelai)
     hydrateEventSection(client, c);
+    hydrateBankSection(c);
     replaceTextNodes(document.body, reps);
 
     // Update parent bio paragraphs inside #mempelai even if template parent text differed
