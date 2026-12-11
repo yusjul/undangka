@@ -148,7 +148,7 @@ export default async function handler(req, res) {
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>${escapeHtml(pageTitle)}</title>
   <meta name="description" content="${escapeHtml(pageDesc)}" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -167,8 +167,8 @@ export default async function handler(req, res) {
   <meta name="twitter:description" content="${escapeHtml(pageDesc)}" />
   <meta name="twitter:image" content="${escapeHtml(absOgImg)}" />
   <style>
-    html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#09090b;}
-    #invFrame{width:100%;height:100%;border:0;display:block;opacity:0;transition:opacity 0.24s ease;}
+    html,body{margin:0;padding:0;width:100%;height:100%;height:100dvh;overflow:hidden;background:#09090b;}
+    #invFrame{position:fixed;inset:0;width:100%;height:100%;height:100dvh;border:0;display:block;opacity:0;transition:opacity 0.24s ease;}
     #invFrame.is-ready{opacity:1;}
     #invLoader{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#09090b;color:rgba(250,250,250,0.72);font-family:Inter,system-ui,sans-serif;font-size:13px;letter-spacing:0.08em;transition:opacity 0.24s ease;pointer-events:none;z-index:10;}
     #invLoader.is-done{opacity:0;}
@@ -182,11 +182,24 @@ export default async function handler(req, res) {
   <iframe id="invFrame" src="${escapeHtml(iframeSrc)}" title="${escapeHtml(pageTitle)}" allow="autoplay; clipboard-write; fullscreen"></iframe>
   <script>
     (function(){
+      var f = document.getElementById('invFrame');
+      function fitViewport(){
+        var h = (window.visualViewport && window.visualViewport.height) || window.innerHeight;
+        if(h && f){
+          document.documentElement.style.height = h + 'px';
+          document.body.style.height = h + 'px';
+          f.style.height = h + 'px';
+        }
+      }
+      fitViewport();
+      window.addEventListener('resize', fitViewport, { passive: true });
+      if(window.visualViewport){
+        window.visualViewport.addEventListener('resize', fitViewport, { passive: true });
+      }
       var shown = false;
       function reveal(){
         if(shown) return;
         shown = true;
-        var f = document.getElementById('invFrame');
         var l = document.getElementById('invLoader');
         if(f) f.classList.add('is-ready');
         if(l) l.classList.add('is-done');
